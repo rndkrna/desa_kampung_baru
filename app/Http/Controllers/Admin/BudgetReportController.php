@@ -1,0 +1,147 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
+use App\Models\BudgetReport;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+
+class BudgetReportController extends Controller
+{
+    /**
+     * Tampilkan Daftar Laporan APBDes
+     */
+    public function index(): View
+    {
+        $reports = BudgetReport::orderBy('tahun_anggaran', 'desc')->paginate(15);
+        return view('admin.budget.index', compact('reports'));
+    }
+
+    /**
+     * Form Tambah Laporan APBDes Baru
+     */
+    public function create(): View
+    {
+        return view('admin.budget.create');
+    }
+
+    /**
+     * Simpan Laporan APBDes Baru
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'tahun_anggaran'    => 'required|integer|min:2010|max:2050|unique:budget_reports,tahun_anggaran',
+            'total_pendapatan'  => 'required|numeric|min:0',
+            'total_belanja'     => 'required|numeric|min:0',
+            'pembiayaan'        => 'nullable|numeric|min:0',
+            'realisasi_persen'  => 'nullable|numeric|between:0,100',
+            'keterangan'        => 'nullable|string',
+            'is_published'      => 'nullable|boolean',
+            'file_pdf'          => 'nullable|file|mimes:pdf|max:10240', // 10MB max
+        ], [
+            'tahun_anggaran.required' => 'Tahun anggaran wajib diisi.',
+            'tahun_anggaran.unique'   => 'Laporan APBDes tahun ini sudah ada.',
+            'tahun_anggaran.min'      => 'Tahun anggaran tidak valid.',
+            'total_pendapatan.required' => 'Total pendapatan wajib diisi.',
+            'total_belanja.required'    => 'Total belanja wajib diisi.',
+            'file_pdf.mimes'          => 'Berkas dokumen APBDes harus berformat PDF.',
+            'file_pdf.max'            => 'Ukuran PDF maksimal 10MB.',
+        ]);
+
+        $validated['is_published'] = $request->boolean('is_published', true);
+        $validated['pembiayaan'] = $validated['pembiayaan'] ?? 0;
+        $validated['realisasi_persen'] = $validated['realisasi_persen'] ?? 0;
+
+        if ($request->hasFile('file_pdf')) {
+            $validated['file_pdf'] = $request->file('file_pdf')->store('budget_reports', 'public');
+        }
+
+        $report = BudgetReport::create($validated);
+        AuditLog::record('create', $report, "Mengunggah laporan APBDes tahun anggaran {$report->tahun_anggaran}");
+
+        return redirect()->route('admin.budget.index')
+            ->with('success', "Laporan APBDes TA {$report->tahun_anggaran} berhasil disimpan.");
+    }
+
+    /**
+     * Form Edit Laporan APBDes
+     */
+    public function edit(BudgetReport $budget): View
+    {
+        return view('admin.budget.edit', compact('budget'));
+    }
+
+    /**
+     * Perbarui Laporan APBDes
+     */
+    public function update(Request $request, BudgetReport $budget): RedirectResponse
+    {
+        $validated = $request->validate([
+            'total_pendapatan'  => 'required|numeric|min:0',
+            'total_belanja'     => 'required|numeric|min:0',
+            'pembiayaan'        => 'nullable|numeric|min:0',
+            'realisasi_persen'  => 'nullable|numeric|between:0,100',
+            'keterangan'        => 'nullable|string',
+            'is_published'      => 'nullable|boolean',
+            'file_pdf'          => 'nullable|file|mimes:pdf|max:10240',
+        ], [
+            'total_pendapatan.required' => 'Total pendapatan wajib diisi.',
+            'total_belanja.required'    => 'Total belanja wajib diisi.',
+            'file_pdf.mimes'          => 'Berkas dokumen APBDes harus berformat PDF.',
+            'file_pdf.max'            => 'Ukuran PDF maksimal 10MB.',
+        ]);
+
+        $validated['is_published'] = $request->boolean('is_published');
+        $validated['pembiayaan'] = $validated['pembiayaan'] ?? 0;
+        $validated['realisasi_persen'] = $validated['realisasi_persen'] ?? 0;
+
+        if ($request->hasFile('file_pdf')) {
+            // Hapus file lama
+            if ($budget->file_pdf && Storage::disk('public')->exists($budget->file_pdf)) {
+                Storage::disk('public')->delete($budget->file_pdf);
+            }
+            $validated['file_pdf'] = $request->file('file_pdf')->store('budget_reports', 'public');
+        }
+
+        $budget->update($validated);
+        AuditLog::record('update', $budget, "Memperbarui laporan APBDes tahun anggaran {$budget->tahun_anggaran}");
+
+        return redirect()->route('admin.budget.index')
+            ->with('success', "Laporan APBDes TA {$budget->tahun_anggaran} berhasil diperbarui.");
+    }
+
+    /**
+     * Hapus Laporan APBDes (dan file PDF-nya)
+     */
+    public function destroy(BudgetReport $budget): RedirectResponse
+    {
+        $tahun = $budget->tahun_anggaran;
+
+        if ($budget->file_pdf && Storage::disk('public')->exists($budget->file_pdf)) {
+            Storage::disk('public')->delete($budget->file_pdf);
+        }
+
+        AuditLog::record('delete', $budget, "Menghapus laporan APBDes tahun anggaran {$tahun}");
+        $budget->delete();
+
+        return redirect()->route('admin.budget.index')
+            ->with('success', "Laporan APBDes TA {$tahun} berhasil dihapus.");
+    }
+
+    /**
+     * Quick Action: Toggle Status Publikasi
+     */
+    public function togglePublish(BudgetReport $budget): RedirectResponse
+    {
+        $budget->update(['is_published' => ! $budget->is_published]);
+        $status = $budget->is_published ? 'dipublikasikan' : 'disembunyikan';
+        AuditLog::record('update', $budget, "Status publikasi APBDes TA {$budget->tahun_anggaran} kini {$status}");
+
+        return back()->with('success', "Laporan APBDes TA {$budget->tahun_anggaran} kini {$status} di portal publik.");
+    }
+}
