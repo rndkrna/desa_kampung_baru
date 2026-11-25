@@ -24,11 +24,11 @@
             </div>
 
             <div class="flex items-center gap-3 flex-wrap">
-                <a href="{{ url('/admin/berita/create') }}" class="btn bg-village-accent text-village-dark hover:brightness-110 font-heading font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 shadow">
+                <a href="{{ route('admin.news.create') }}" class="btn bg-village-accent text-village-dark hover:brightness-110 font-heading font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 shadow">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                     <span>Tulis Berita Baru</span>
                 </a>
-                <a href="{{ url('/admin/pengajuan-layanan') }}" class="btn bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 backdrop-blur-sm">
+                <a href="{{ route('admin.service-requests.index') }}" class="btn bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 backdrop-blur-sm">
                     <i data-lucide="inbox" class="w-4 h-4"></i>
                     <span>Periksa Surat Masuk</span>
                 </a>
@@ -141,7 +141,7 @@
                         <i data-lucide="inbox" class="w-5 h-5 text-village-primary"></i>
                         <h3 class="font-heading font-bold text-base text-village-primary">Pengajuan Surat Terbaru</h3>
                     </div>
-                    <a href="{{ url('/admin/pengajuan-layanan') }}" class="text-xs font-semibold text-village-primary hover:underline">
+                    <a href="{{ route('admin.service-requests.index') }}" class="text-xs font-semibold text-village-primary hover:underline">
                         Lihat Semua →
                     </a>
                 </div>
@@ -160,7 +160,7 @@
                             @forelse($recentServiceRequests as $req)
                                 <tr class="hover:bg-gray-50/60 transition-colors">
                                     <td class="py-3 px-3 font-mono font-bold text-village-primary">
-                                        <a href="{{ url('/admin/pengajuan-layanan/' . $req->id) }}" class="hover:underline">
+                                        <a href="{{ route('admin.service-requests.show', $req) }}" class="hover:underline">
                                             {{ $req->nomor_tiket }}
                                         </a>
                                     </td>
@@ -197,7 +197,7 @@
                         <i data-lucide="message-square" class="w-5 h-5 text-village-primary"></i>
                         <h3 class="font-heading font-bold text-base text-village-primary">Aspirasi Warga Terbaru</h3>
                     </div>
-                    <a href="{{ url('/admin/aspirasi') }}" class="text-xs font-semibold text-village-primary hover:underline">
+                    <a href="{{ route('admin.aspirations.index') }}" class="text-xs font-semibold text-village-primary hover:underline">
                         Lihat Semua →
                     </a>
                 </div>
@@ -216,7 +216,7 @@
                             @forelse($recentAspirations as $asp)
                                 <tr class="hover:bg-gray-50/60 transition-colors">
                                     <td class="py-3 px-3 font-mono font-bold text-village-primary">
-                                        <a href="{{ url('/admin/aspirasi/' . $asp->id) }}" class="hover:underline">
+                                        <a href="{{ route('admin.aspirations.show', $asp) }}" class="hover:underline">
                                             {{ $asp->nomor_referensi }}
                                         </a>
                                     </td>

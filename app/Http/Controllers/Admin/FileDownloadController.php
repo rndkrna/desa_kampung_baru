@@ -20,14 +20,11 @@ class FileDownloadController extends Controller
         abort_unless($file->path && Storage::disk('private')->exists($file->path), 404, 'File tidak ditemukan.');
 
         // Write audit log
-        AuditLog::create([
-            'user_id'    => auth()->id(),
-            'action'     => 'download_file',
-            'model_type' => ServiceRequestFile::class,
-            'model_id'   => $file->id,
-            'keterangan' => 'Download file permohonan: ' . $file->nama_file,
-            'ip_address' => request()->ip(),
-        ]);
+        AuditLog::record(
+            aksi: 'download_file',
+            model: $file,
+            deskripsi: 'Download file permohonan: ' . ($file->nama_file ?? basename($file->path))
+        );
 
         return Storage::disk('private')->download(
             $file->path,

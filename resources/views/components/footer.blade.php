@@ -7,15 +7,18 @@
             <!-- Kolom 1: Profil & Identitas -->
             <div class="space-y-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-village-secondary text-village-accent flex items-center justify-center font-heading font-black text-xl">
-                        <i data-lucide="landmark" class="w-6 h-6"></i>
+                    <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm">
+                        <img src="{{ $profile?->logo_url ?? asset('images/logo-desa.png') }}" 
+                             alt="Logo {{ $profile?->nama_desa ?? 'Kampung Baru' }}" 
+                             onerror="this.onerror=null; this.src='{{ asset('images/logo-desa.png') }}';"
+                             class="w-full h-full object-contain">
                     </div>
                     <div>
                         <h3 class="font-heading font-bold text-lg text-white leading-tight">
-                            {{ $profile?->nama_desa ?? 'Desa Kampung Baru' }}
+                            {{ $profile?->nama_desa ?? 'Kampung Baru' }}
                         </h3>
                         <p class="text-xs text-white/70">
-                            {{ $profile?->kecamatan ?? 'Kecamatan Makmur' }}, {{ $profile?->kabupaten ?? 'Kabupaten Sejahtera' }}
+                            {{ $profile?->kecamatan ?? 'Singkil Utara' }}, {{ $profile?->kabupaten ?? 'Aceh Singkil' }}
                         </p>
                     </div>
                 </div>

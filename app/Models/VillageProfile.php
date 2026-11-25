@@ -50,43 +50,60 @@ class VillageProfile extends Model
      */
     public static function current(): self
     {
+        $defaults = [
+            'nama_desa'     => 'Kampung Baru',
+            'kecamatan'     => 'Singkil Utara',
+            'kabupaten'     => 'Aceh Singkil',
+            'provinsi'      => 'Aceh',
+            'kode_pos'      => '24787',
+            'alamat_kantor' => 'Ketapang Indah, Kec. Singkil Utara, Kab. Aceh Singkil, Aceh 24787',
+            'latitude'      => 2.2805100,
+            'longitude'     => 97.9631350,
+            'zoom_level'    => 15,
+            'logo'          => 'logo/logo-aceh-singkil.png',
+        ];
+
         try {
-            return static::first() ?? new static([
-                'nama_desa' => 'Desa Kampung Baru',
-                'latitude' => -6.2000000,
-                'longitude' => 106.8000000,
-                'zoom_level' => 15,
-            ]);
+            return static::first() ?? new static($defaults);
         } catch (\Throwable $e) {
-            return new static([
-                'nama_desa' => 'Desa Kampung Baru',
-                'latitude' => -6.2000000,
-                'longitude' => 106.8000000,
-                'zoom_level' => 15,
-            ]);
+            return new static($defaults);
         }
     }
 
     public function getLogoUrlAttribute(): string
     {
-        if ($this->logo && Storage::disk('public')->exists($this->logo)) {
-            return Storage::disk('public')->url($this->logo);
+        // 1. Jika ada logo custom yang diupload admin (bukan logo default aceh singkil)
+        if ($this->logo && $this->logo !== 'logo/logo-aceh-singkil.png' && $this->logo !== 'images/logo-desa.png') {
+            if (file_exists(public_path('storage/' . $this->logo)) || Storage::disk('public')->exists($this->logo)) {
+                return asset('storage/' . ltrim($this->logo, '/'));
+            }
         }
+
+        // 2. Prioritaskan aset statis resmi Desa Aceh Singkil di public/images/logo-desa.png
+        if (file_exists(public_path('images/logo-desa.png'))) {
+            return asset('images/logo-desa.png');
+        }
+
+        // 3. Fallback jika ada di storage public
+        if ($this->logo && (file_exists(public_path('storage/' . $this->logo)) || Storage::disk('public')->exists($this->logo))) {
+            return asset('storage/' . ltrim($this->logo, '/'));
+        }
+
         return asset('images/default-logo.png');
     }
 
     public function getFotoKantorUrlAttribute(): ?string
     {
-        if ($this->foto_kantor && Storage::disk('public')->exists($this->foto_kantor)) {
-            return Storage::disk('public')->url($this->foto_kantor);
+        if ($this->foto_kantor && (file_exists(public_path('storage/' . $this->foto_kantor)) || Storage::disk('public')->exists($this->foto_kantor))) {
+            return asset('storage/' . ltrim($this->foto_kantor, '/'));
         }
         return null;
     }
 
     public function getFotoKadesUrlAttribute(): ?string
     {
-        if ($this->foto_kades && Storage::disk('public')->exists($this->foto_kades)) {
-            return Storage::disk('public')->url($this->foto_kades);
+        if ($this->foto_kades && (file_exists(public_path('storage/' . $this->foto_kades)) || Storage::disk('public')->exists($this->foto_kades))) {
+            return asset('storage/' . ltrim($this->foto_kades, '/'));
         }
         return null;
     }

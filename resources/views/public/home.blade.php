@@ -895,8 +895,8 @@
         <div class="card p-3 rounded-2xl overflow-hidden border border-village-border shadow-card bg-white">
             <div
                 id="village-map"
-                data-lat="{{ $profile?->latitude ?? -6.2000000 }}"
-                data-lng="{{ $profile?->longitude ?? 106.8000000 }}"
+                data-lat="{{ $profile?->latitude ?? 2.28051 }}"
+                data-lng="{{ $profile?->longitude ?? 97.963135 }}"
                 data-zoom="{{ $profile?->zoom_level ?? 15 }}"
                 data-label="{{ $profile?->nama_desa ?? 'Kantor Desa Kampung Baru' }}"
                 data-facilities='@json($facilities)'
@@ -914,7 +914,7 @@
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Ibadah</span>
             </div>
             <a
-                href="https://www.google.com/maps/search/?api=1&query={{ $profile?->latitude ?? -6.2 }},{{ $profile?->longitude ?? 106.8 }}"
+                href="https://www.google.com/maps/search/?api=1&query={{ $profile?->latitude ?? 2.28051 }},{{ $profile?->longitude ?? 97.963135 }}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-outline text-xs py-2 px-3.5 rounded-lg flex items-center gap-1.5 shrink-0"

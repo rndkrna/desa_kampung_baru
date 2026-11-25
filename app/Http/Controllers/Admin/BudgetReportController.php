@@ -17,8 +17,11 @@ class BudgetReportController extends Controller
      */
     public function index(): View
     {
-        $reports = BudgetReport::orderBy('tahun_anggaran', 'desc')->paginate(15);
-        return view('admin.budget.index', compact('reports'));
+        $budgets = BudgetReport::orderBy('tahun_anggaran', 'desc')->paginate(15);
+        return view('admin.budget.index', [
+            'budgets' => $budgets,
+            'reports' => $budgets,
+        ]);
     }
 
     /**

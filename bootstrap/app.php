@@ -11,6 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Global web security headers
+        $middleware->web(append: [
+            \App\Http\Middleware\SecurityHeaders::class,
+        ]);
+
         // Alias middleware untuk Spatie Permission
         $middleware->alias([
             'role'       => \Spatie\Permission\Middleware\RoleMiddleware::class,

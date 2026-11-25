@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AspirationController as AdminAspirationController;
+use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
 use App\Http\Controllers\Admin\BudgetReportController as AdminBudgetReportController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Admin\OfficialController as AdminOfficialController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\ServiceRequestController as AdminServiceRequestController;
 use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
 use App\Http\Controllers\ProfileController as AuthProfileController;
 use App\Http\Controllers\Public\AspirationController;
@@ -64,8 +66,12 @@ Route::get('/transparansi/{tahun}', [BudgetController::class, 'show'])->name('bu
 // UMKM & Lapak Warga
 Route::get('/lapak', [MarketController::class, 'index'])->name('market.index');
 
-// Layanan Administrasi & Cek Tiket
+// Layanan Administrasi (Manual, Penduduk Tidak Tetap, Rekap Layanan)
 Route::get('/layanan', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/layanan/manual', [ServiceController::class, 'manual'])->name('services.manual');
+Route::get('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'pendudukTidakTetap'])->name('services.penduduk-tidak-tetap');
+Route::post('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'storePendudukTidakTetap'])->name('services.penduduk-tidak-tetap.store')->middleware('throttle:5,60');
+Route::get('/layanan/rekap', [ServiceController::class, 'rekap'])->name('services.rekap');
 Route::get('/layanan/cek-status', [ServiceController::class, 'checkStatus'])->name('services.check');
 Route::get('/layanan/{slug}', [ServiceController::class, 'show'])->name('services.show');
 
@@ -145,6 +151,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::resource('layanan-admin', AdminServiceController::class)
         ->names('admin-services')
         ->parameters(['layanan-admin' => 'service']);
+    Route::get('layanan', fn () => redirect()->route('admin.admin-services.index'));
 
     // Permohonan Layanan (hanya index, show, update status)
     Route::get('permohonan/{request}/file/{file}', [FileDownloadController::class, 'download'])->name('service-requests.file.download');
@@ -152,12 +159,27 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         ->names('service-requests')
         ->parameters(['permohonan' => 'serviceRequest'])
         ->only(['index', 'show', 'update']);
+    Route::get('pengajuan-layanan', fn () => redirect()->route('admin.service-requests.index'));
+    Route::get('pengajuan-layanan/{serviceRequest}', fn ($id) => redirect()->route('admin.service-requests.show', $id));
+
+    // Aliases Navigasi Admin
+    Route::get('fasilitas', fn () => redirect()->route('admin.profile.edit'));
+    Route::get('pengaturan', fn () => redirect()->route('admin.profile.edit'));
 
     // Lapak UMKM
     Route::patch('lapak/{marketListing}/toggle-publish', [AdminMarketListingController::class, 'togglePublish'])->name('market-listings.toggle-publish');
     Route::resource('lapak', AdminMarketListingController::class)
         ->names('market-listings')
         ->parameters(['lapak' => 'marketListing']);
+
+    // Manajemen Pengguna & Hak Akses (hanya super_admin)
+    Route::resource('pengguna', AdminUserController::class)
+        ->names('users')
+        ->parameters(['pengguna' => 'pengguna']);
+
+    // Log Aktivitas Sistem (Read-Only)
+    Route::get('log-aktivitas', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
+    Route::get('log-aktivitas/{auditLog}', [AdminAuditLogController::class, 'show'])->name('audit-logs.show');
 });
 
 // Redirect default Breeze /dashboard ke /admin/dashboard

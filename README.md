@@ -1,59 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Resmi & Portal Pelayanan Desa Kampung Baru
+**Kecamatan Singkil Utara, Kabupaten Aceh Singkil, Provinsi Aceh (24787)**
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal digital modern terintegrasi untuk Pemerintah Desa Kampung Baru dengan moto *"Sekata Sepekat"*. Menghadirkan keterbukaan informasi publik, transparansi APBDes, statistik kependudukan, lapak UMKM warga, dan pelayanan administrasi kependudukan terpadu.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🔐 Kredensial Login Administrator
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Peran (Role) | Email | Password | Akses & Kewenangan |
+|---|---|---|---|
+| **Super Admin** | `admin@desakampungbaru.id` | `password` | Akses penuh seluruh modul (Profil, Berita, APBDes, Aparatur, Pengguna, Audit Log) |
+| **Operator Layanan** | `operator@desakampungbaru.id` | `password` | Penanganan aspirasi warga, permohonan surat, dan rekap layanan |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> **Catatan:** Pada halaman login (`/login`), terdapat tombol **"Isi Otomatis"** untuk langsung mengisi kredensial Administrator dengan satu klik.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🚀 Panduan Menjalankan Sistem Lokal
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Prasyarat
+- PHP >= 8.2 (dengan ekstensi `pdo_mysql`, `mbstring`, `fileinfo`, `gd`/`imagick`, `intl`)
+- Composer >= 2.5
+- Node.js >= 18 & NPM
+- MySQL / MariaDB
 
-## Laravel Sponsors
+### 2. Langkah Instalasi
+```bash
+# Masuk ke direktori proyek
+cd desa-kampung-baru
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Salin berkas lingkungan
+cp .env.example .env
 
-### Premium Partners
+# Instal dependensi PHP & JS
+composer install
+npm install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Buat database MySQL 'desa_kampung_baru', lalu migrasi & seeding
+php artisan migrate --seed
 
-## Contributing
+# Buat simlink storage aset publik
+php artisan storage:link
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Bangun aset frontend
+npm run build
 
-## Code of Conduct
+# Jalankan server pengembangan
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🗺️ Fitur Utama Portal
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. **Beranda & Profil Desa:**
+   - Sambutan Kepala Desa, Sejarah, Visi & Misi, Struktur Organisasi Aparatur Desa.
+   - Peta Interaktif Kantor Desa Kampung Baru di Ketapang Indah (`2.28051, 97.963135`).
+2. **Layanan Publik:**
+   - **Layanan Manual:** Panduan resmi 11 layanan kependudukan Disdukcapil Kab. Aceh Singkil & Desa Kampung Baru (KIA, Akta Lahir/Mati/Nikah/Cerai, KK, KTP-el, SKTT WNA, SKPWNI, Kutipan Kedua Akta, SKU, SKTM).
+   - **Layanan Penduduk Tidak Tetap:** Formulir lapor diri penduduk pendatang dengan tiket `PTT-YYYYMM-XXXX`.
+   - **Aspirasi Masyarakat:** Pengaduan & saran warga dengan pelacakan tiket `ASP-YYYYMM-XXXX`.
+   - **Rekap Pelayanan:** Statistik transparansi permohonan layanan & form pencarian tiket publik.
+3. **Lapak & Jasa Warga (UMKM):** Promosi produk hasil laut, kelapa sawit, kuliner khas Aceh Singkil dengan tombol WhatsApp langsung ke pedagang.
+4. **Album Dokumentasi & Berita:** Galeri kegiatan desa beresolusi tinggi dengan Lightbox serta warta resmi gampong.
+5. **Transparansi & Akuntabilitas:** Publikasi APBDes terperinci dan statistik kependudukan.
+6. **Panel Admin & Keamanan:** Role & Permission (Spatie), Audit Trail, validasi MIME finfo, pembatasan upload dokumen pribadi.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📜 Lisensi
+Dikembangkan untuk Pemerintah Desa Kampung Baru, Kecamatan Singkil Utara, Kabupaten Aceh Singkil.

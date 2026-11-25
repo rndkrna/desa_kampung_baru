@@ -121,15 +121,15 @@
                             <i data-lucide="bar-chart-3" class="w-4 h-4 text-village-accent"></i>
                             <span>Data Statistik</span>
                         </a>
-                        <a href="{{ url('/admin/apbdes') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.budget.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <i data-lucide="landmark" class="w-4 h-4 text-village-accent"></i>
                             <span>Laporan APBDes</span>
                         </a>
-                        <a href="{{ url('/admin/fasilitas') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <i data-lucide="map-pin" class="w-4 h-4 text-village-accent"></i>
                             <span>Peta & Fasilitas</span>
                         </a>
-                        <a href="{{ url('/admin/lapak') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.market-listings.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <i data-lucide="store" class="w-4 h-4 text-village-accent"></i>
                             <span>Lapak Warga</span>
                         </a>
@@ -140,7 +140,7 @@
                 <div>
                     <span class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-2">Pelayanan Publik</span>
                     <div class="space-y-1">
-                        <a href="{{ url('/admin/layanan') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.admin-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <i data-lucide="clipboard-list" class="w-4 h-4 text-blue-300"></i>
                             <span>Katalog Layanan</span>
                         </a>
@@ -150,7 +150,7 @@
                             $newAspCount = \App\Models\Aspiration::where('status', 'baru')->count();
                         @endphp
 
-                        <a href="{{ url('/admin/pengajuan-layanan') }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.service-requests.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="inbox" class="w-4 h-4 text-blue-300"></i>
                                 <span>Pengajuan Surat</span>
@@ -162,7 +162,7 @@
                             @endif
                         </a>
 
-                        <a href="{{ url('/admin/aspirasi') }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.aspirations.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="message-square" class="w-4 h-4 text-rose-300"></i>
                                 <span>Aspirasi Warga</span>
@@ -181,18 +181,18 @@
                     <span class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-2">Sistem</span>
                     <div class="space-y-1">
                         @if(auth()->user()?->hasRole('super_admin'))
-                            <a href="{{ url('/admin/pengguna') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                            <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                                 <i data-lucide="shield-check" class="w-4 h-4 text-purple-300"></i>
                                 <span>Pengguna & Role</span>
                             </a>
                         @endif
-                        <a href="{{ url('/admin/log-aktivitas') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <i data-lucide="activity" class="w-4 h-4 text-gray-300"></i>
                             <span>Log Aktivitas</span>
                         </a>
-                        <a href="{{ url('/admin/pengaturan') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
                             <i data-lucide="settings" class="w-4 h-4 text-gray-300"></i>
-                            <span>Pengaturan</span>
+                            <span>Pengaturan Desa</span>
                         </a>
                     </div>
                 </div>

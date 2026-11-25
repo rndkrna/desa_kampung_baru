@@ -2,7 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Aspiration;
+use App\Models\News;
+use App\Models\ServiceRequest;
 use App\Models\VillageProfile;
+use App\Observers\AspirationObserver;
+use App\Observers\NewsObserver;
+use App\Observers\ServiceRequestObserver;
 use Illuminate\Database\Schema\Builder;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -35,5 +41,10 @@ class AppServiceProvider extends ServiceProvider
         View::composer('*', function ($view) {
             $view->with('villageProfile', VillageProfile::current());
         });
+
+        // Register Eloquent Observers for Audit Logging
+        News::observe(NewsObserver::class);
+        Aspiration::observe(AspirationObserver::class);
+        ServiceRequest::observe(ServiceRequestObserver::class);
     }
 }
