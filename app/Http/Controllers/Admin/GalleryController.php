@@ -21,6 +21,7 @@ class GalleryController extends Controller
     public function index(Request $request): View
     {
         $galleries = Gallery::withCount('items')
+            ->with(['items' => fn ($q) => $q->orderBy('urutan', 'asc')->limit(1)])
             ->orderBy('created_at', 'desc')
             ->paginate(12);
 
@@ -58,7 +59,7 @@ class GalleryController extends Controller
         }
 
         $validated['slug'] = $slug;
-        $validated['is_published'] = $request->boolean('is_published', true);
+        $validated['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('foto_sampul')) {
             $validated['foto_sampul'] = $request->file('foto_sampul')->store('galleries/covers', 'public');

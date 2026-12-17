@@ -30,7 +30,7 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Total Pendapatan (Rp) <span class="text-red-500">*</span></label>
                     <input type="number" name="total_pendapatan"
-                           value="{{ old('total_pendapatan', $budget->total_pendapatan) }}" min="0" step="1" required
+                           value="{{ old('total_pendapatan', $budget->total_pendapatan) }}" min="0" step="0.01" required
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('total_pendapatan') border-red-400 @enderror">
                     @error('total_pendapatan') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -38,7 +38,7 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Total Belanja (Rp) <span class="text-red-500">*</span></label>
                     <input type="number" name="total_belanja"
-                           value="{{ old('total_belanja', $budget->total_belanja) }}" min="0" step="1" required
+                           value="{{ old('total_belanja', $budget->total_belanja) }}" min="0" step="0.01" required
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('total_belanja') border-red-400 @enderror">
                     @error('total_belanja') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -46,7 +46,7 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Pembiayaan (Rp)</label>
                     <input type="number" name="pembiayaan"
-                           value="{{ old('pembiayaan', $budget->pembiayaan) }}" min="0" step="1"
+                           value="{{ old('pembiayaan', $budget->pembiayaan) }}" min="0" step="0.01"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                 </div>
 

@@ -55,11 +55,11 @@
                     Pelayanan Warga
                 </h4>
                 <ul class="space-y-2 text-sm text-white/80">
-                    <li><a href="{{ url('/layanan') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="file-check" class="w-3.5 h-3.5 text-village-accent"></i> Persyaratan Dokumen</a></li>
-                    <li><a href="{{ url('/layanan') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="send" class="w-3.5 h-3.5 text-village-accent"></i> Pengajuan Surat Online</a></li>
-                    <li><a href="{{ url('/layanan/cek-status') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5 text-village-accent"></i> Cek Progres Surat</a></li>
-                    <li><a href="{{ url('/aspirasi') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="message-square" class="w-3.5 h-3.5 text-village-accent"></i> Kirim Aspirasi / Saran</a></li>
-                    <li><a href="{{ url('/aspirasi/cek') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="inbox" class="w-3.5 h-3.5 text-village-accent"></i> Cek Status Pengaduan</a></li>
+                    <li><a href="{{ route('services.manual') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="file-check" class="w-3.5 h-3.5 text-village-accent"></i> Persyaratan Dokumen</a></li>
+                    <li><a href="{{ route('services.penduduk-tidak-tetap') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="user-check" class="w-3.5 h-3.5 text-village-accent"></i> Lapor Penduduk Tidak Tetap</a></li>
+                    <li><a href="{{ route('services.rekap') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5 text-village-accent"></i> Rekap & Cek Tiket Surat</a></li>
+                    <li><a href="{{ route('aspirations.index') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="message-square" class="w-3.5 h-3.5 text-village-accent"></i> Kirim Aspirasi / Saran</a></li>
+                    <li><a href="{{ route('aspirations.check') }}" class="hover:text-village-accent transition-colors flex items-center gap-2"><i data-lucide="inbox" class="w-3.5 h-3.5 text-village-accent"></i> Cek Status Pengaduan</a></li>
                 </ul>
                 <div class="pt-2 text-xs text-white/60">
                     Petugas desa siap melayani pengajuan Anda sesuai SOP yang berlaku.
@@ -90,18 +90,17 @@
                     </p>
                 </div>
 
-                <!-- Media Sosial -->
+                <!-- Akses Cepat Kontak -->
                 <div class="pt-3">
-                    <span class="text-xs text-white/60 block mb-2">Media Sosial Resmi:</span>
-                    <div class="flex items-center gap-3">
-                        <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-village-accent hover:text-village-dark flex items-center justify-center transition-colors" aria-label="Facebook">
-                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                    <span class="text-xs text-white/60 block mb-2">Saluran Resmi Desa:</span>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <a href="{{ route('contact.index') }}" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-village-accent hover:text-village-dark text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>Lokasi Kantor</span>
                         </a>
-                        <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-village-accent hover:text-village-dark flex items-center justify-center transition-colors" aria-label="Instagram">
-                            <i data-lucide="instagram" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-village-accent hover:text-village-dark flex items-center justify-center transition-colors" aria-label="YouTube">
-                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        <a href="{{ route('sitemap') }}" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-village-accent hover:text-village-dark text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                            <span>Sitemap</span>
                         </a>
                     </div>
                 </div>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class VillageProfile extends Model
@@ -11,6 +12,12 @@ class VillageProfile extends Model
     use HasFactory;
 
     protected $table = 'village_profiles';
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('village_profile_current'));
+        static::deleted(fn () => Cache::forget('village_profile_current'));
+    }
 
     protected $fillable = [
         'nama_desa',
@@ -64,7 +71,9 @@ class VillageProfile extends Model
         ];
 
         try {
-            return static::first() ?? new static($defaults);
+            return Cache::remember('village_profile_current', 300, function () {
+                return static::first();
+            }) ?? new static($defaults);
         } catch (\Throwable $e) {
             return new static($defaults);
         }

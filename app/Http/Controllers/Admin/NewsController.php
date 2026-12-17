@@ -63,10 +63,12 @@ class NewsController extends Controller
      */
     public function store(StoreNewsRequest $request): RedirectResponse
     {
-        $slug = Str::slug($request->judul);
-        $count = News::where('slug', 'like', "{$slug}%")->count();
-        if ($count > 0) {
-            $slug .= '-' . ($count + 1);
+        $baseSlug = Str::slug($request->judul) ?: 'berita';
+        $slug = $baseSlug;
+        $counter = 2;
+        while (News::withTrashed()->where('slug', $slug)->exists()) {
+            $slug = "{$baseSlug}-{$counter}";
+            $counter++;
         }
 
         $fotoPath = null;
@@ -90,8 +92,6 @@ class NewsController extends Controller
             'status'           => $request->status,
             'published_at'     => $publishedAt,
         ]);
-
-        AuditLog::record('create', $news, "Menerbitkan/membuat berita baru: {$news->judul}");
 
         return redirect()->route('admin.news.index')
             ->with('success', "Berita '{$news->judul}' berhasil disimpan.");
@@ -121,12 +121,12 @@ class NewsController extends Controller
 
         // Update slug jika judul berubah
         if ($news->judul !== $request->judul) {
-            $slug = Str::slug($request->judul);
-            $count = News::where('slug', 'like', "{$slug}%")
-                ->where('id', '!=', $news->id)
-                ->count();
-            if ($count > 0) {
-                $slug .= '-' . ($count + 1);
+            $baseSlug = Str::slug($request->judul) ?: 'berita';
+            $slug = $baseSlug;
+            $counter = 2;
+            while (News::withTrashed()->where('slug', $slug)->where('id', '!=', $news->id)->exists()) {
+                $slug = "{$baseSlug}-{$counter}";
+                $counter++;
             }
             $data['slug'] = $slug;
         }
@@ -146,9 +146,12 @@ class NewsController extends Controller
             $data['published_at'] = null;
         }
 
+        $statusChanged = $news->status !== $request->status;
         $news->update($data);
 
-        AuditLog::record('update', $news, "Memperbarui berita: {$news->judul}");
+        if (!$statusChanged) {
+            AuditLog::record('update', $news, "Memperbarui berita: {$news->judul}");
+        }
 
         return redirect()->route('admin.news.index')
             ->with('success', "Berita '{$news->judul}' berhasil diperbarui.");
@@ -160,7 +163,6 @@ class NewsController extends Controller
     public function destroy(News $news): RedirectResponse
     {
         $judul = $news->judul;
-        AuditLog::record('delete', $news, "Menghapus berita '{$judul}'");
         $news->delete();
 
         return redirect()->route('admin.news.index')
@@ -177,8 +179,6 @@ class NewsController extends Controller
             'published_at' => $news->published_at ?? now(),
         ]);
 
-        AuditLog::record('publish', $news, "Mempublikasikan berita: {$news->judul}");
-
         return back()->with('success', "Berita '{$news->judul}' sekarang telah diterbitkan.");
     }
 
@@ -188,8 +188,6 @@ class NewsController extends Controller
     public function archive(News $news): RedirectResponse
     {
         $news->update(['status' => 'archived']);
-
-        AuditLog::record('archive', $news, "Mengarsipkan berita: {$news->judul}");
 
         return back()->with('success', "Berita '{$news->judul}' telah diarsipkan.");
     }

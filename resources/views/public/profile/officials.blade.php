@@ -48,6 +48,7 @@
                                 <img
                                     src="{{ asset('storage/' . $official->foto) }}"
                                     alt="{{ $official->nama }}"
+                                    onerror="this.onerror=null; this.src='{{ asset('images/default-avatar.png') }}';"
                                     loading="lazy"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-350"
                                 >
@@ -125,6 +126,36 @@
                                     Periode: {{ $official->periode_mulai }} – {{ $official->periode_selesai ?? 'Sekarang' }}
                                 </p>
                             @endif
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
+        @if($lpm->isNotEmpty())
+            <section data-reveal>
+                <div class="border-b border-village-border pb-4 mb-8">
+                    <span class="badge-green mb-1">Partisipasi & Pembangunan</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-village-primary">
+                        Lembaga Pemberdayaan Masyarakat (LPM)
+                    </h2>
+                    <p class="text-village-muted text-sm mt-1">
+                        Mitra pemerintah desa dalam menyusun rencana pembangunan partisipatif dan menggerakkan swadaya masyarakat.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    @foreach($lpm as $official)
+                        <div class="card p-5 border border-village-border text-center card-hover">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-village-primary/10 text-village-primary flex items-center justify-center mb-3">
+                                <i data-lucide="users" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-village-primary">
+                                {{ $official->nama }}
+                            </h3>
+                            <p class="text-xs font-semibold text-village-secondary mt-1">
+                                {{ $official->jabatan }}
+                            </p>
                         </div>
                     @endforeach
                 </div>

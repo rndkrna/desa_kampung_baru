@@ -67,6 +67,7 @@
                 ['name' => 'data_usia', 'label' => 'Data Usia', 'placeholder' => '[{"label":"0-14 tahun","jumlah":520},{"label":"15-64 tahun","jumlah":1850},{"label":"65+ tahun","jumlah":130}]'],
                 ['name' => 'data_pendidikan', 'label' => 'Data Pendidikan', 'placeholder' => '[{"label":"SD","jumlah":600},{"label":"SMP","jumlah":400},{"label":"SMA","jumlah":700},{"label":"S1","jumlah":200}]'],
                 ['name' => 'data_pekerjaan', 'label' => 'Data Pekerjaan', 'placeholder' => '[{"label":"Petani","jumlah":800},{"label":"PNS","jumlah":120},{"label":"Wiraswasta","jumlah":350}]'],
+                ['name' => 'data_agama', 'label' => 'Data Agama', 'placeholder' => '[{"label":"Islam","jumlah":2400},{"label":"Kristen","jumlah":50}]'],
             ] as $field)
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">{{ $field['label'] }}</label>

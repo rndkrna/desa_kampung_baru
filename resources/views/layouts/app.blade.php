@@ -14,16 +14,12 @@
     <meta property="og:description" content="@yield('meta_description', 'Portal resmi pelayanan dan informasi publik Pemerintah Desa Kampung Baru.')">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
+    @yield('head')
 
     <!-- Google Fonts: Poppins (Heading) & Inter (Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Leaflet & Swiper CSS via CDN untuk fleksibilitas -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 
     <!-- Scripts & Styles via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -54,7 +50,7 @@
                     <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
                     <span>{{ session('success') }}</span>
                 </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-green-700 hover:text-green-900">&times;</button>
+                <button type="button" onclick="this.parentElement.remove()" aria-label="Tutup notifikasi sukses" class="text-green-700 hover:text-green-900">&times;</button>
             </div>
         </div>
     @endif
@@ -66,7 +62,7 @@
                     <i data-lucide="alert-circle" class="w-5 h-5 text-red-600"></i>
                     <span>{{ session('error') }}</span>
                 </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-red-700 hover:text-red-900">&times;</button>
+                <button type="button" onclick="this.parentElement.remove()" aria-label="Tutup notifikasi galat" class="text-red-700 hover:text-red-900">&times;</button>
             </div>
         </div>
     @endif

@@ -23,7 +23,19 @@
 </div>
 
 <!-- Konten Utama Profil (Tab Alpine.js + Sidebar Info Ringkas) -->
-<div class="py-12 md:py-16 bg-white" x-data="{ activeTab: window.location.hash ? window.location.hash.substring(1) : 'sejarah' }">
+<div class="py-12 md:py-16 bg-white"
+     x-data="{
+         validTabs: ['sejarah', 'visi-misi', 'geografis', 'potensi', 'program'],
+         activeTab: 'sejarah',
+         init() {
+             const syncHash = () => {
+                 const h = window.location.hash.replace('#', '');
+                 if (this.validTabs.includes(h)) this.activeTab = h;
+             };
+             syncHash();
+             window.addEventListener('hashchange', syncHash);
+         }
+     }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
@@ -88,7 +100,7 @@
                     </div>
                     <div class="prose-desa text-sm sm:text-base leading-relaxed">
                         @if($profile?->sejarah)
-                            {!! $profile->sejarah !!}
+                            {!! \App\Helpers\HtmlSanitizer::clean($profile->sejarah) !!}
                         @else
                             <p>Desa Kampung Baru terbentuk dari persatuan masyarakat yang berpegang teguh pada nilai-nilai kebersamaan dan gotong royong.</p>
                         @endif
@@ -105,7 +117,11 @@
                             <h2 class="font-heading font-extrabold text-2xl text-village-primary">Visi Desa</h2>
                         </div>
                         <div class="p-5 rounded-xl bg-village-bg border-l-4 border-village-accent text-village-dark font-medium italic text-base sm:text-lg">
-                            {!! $profile?->visi ?? '"Terwujudnya Desa Kampung Baru yang Maju, Mandiri, Religius, Sejahtera, dan Berbasis Digital."' !!}
+                            @if($profile?->visi)
+                                {!! \App\Helpers\HtmlSanitizer::clean($profile->visi) !!}
+                            @else
+                                "Terwujudnya Desa Kampung Baru yang Maju, Mandiri, Religius, Sejahtera, dan Berbasis Digital."
+                            @endif
                         </div>
                     </div>
 
@@ -118,7 +134,7 @@
                         </div>
                         <div class="prose-desa text-sm sm:text-base leading-relaxed">
                             @if($profile?->misi)
-                                {!! $profile->misi !!}
+                                {!! \App\Helpers\HtmlSanitizer::clean($profile->misi) !!}
                             @else
                                 <ul class="list-disc list-inside space-y-2">
                                     <li>Mewujudkan tata kelola pemerintahan yang bersih dan transparan.</li>
@@ -140,7 +156,7 @@
                     </div>
                     <div class="prose-desa text-sm sm:text-base leading-relaxed">
                         @if($profile?->kondisi_geografis)
-                            {!! $profile->kondisi_geografis !!}
+                            {!! \App\Helpers\HtmlSanitizer::clean($profile->kondisi_geografis) !!}
                         @else
                             <p>Desa Kampung Baru terletak pada wilayah dataran subur yang strategis untuk pertanian dan pemukiman.</p>
                         @endif
@@ -157,7 +173,7 @@
                     </div>
                     <div class="prose-desa text-sm sm:text-base leading-relaxed">
                         @if($profile?->potensi_desa)
-                            {!! $profile->potensi_desa !!}
+                            {!! \App\Helpers\HtmlSanitizer::clean($profile->potensi_desa) !!}
                         @else
                             <p>Potensi utama desa meliputi sektor pertanian organik, peternakan, serta kerajinan dan kuliner UMKM lokal.</p>
                         @endif
@@ -174,7 +190,7 @@
                     </div>
                     <div class="prose-desa text-sm sm:text-base leading-relaxed">
                         @if($profile?->program_kerja)
-                            {!! $profile->program_kerja !!}
+                            {!! \App\Helpers\HtmlSanitizer::clean($profile->program_kerja) !!}
                         @else
                             <p>Program prioritas difokuskan pada peningkatan infrastruktur jalan lingkungan, pelayanan terpadu, dan pemberdayaan ekonomi masyarakat.</p>
                         @endif

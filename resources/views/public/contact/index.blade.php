@@ -2,8 +2,6 @@
 
 @section('head')
     <x-seo title="Kontak & Lokasi Kantor Desa" description="Informasi kontak resmi, lokasi kantor, jam pelayanan, dan fasilitas umum Pemerintah Desa Kampung Baru."/>
-    {{-- Leaflet Map CSS --}}
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 @endsection
 
 @section('content')
@@ -171,13 +169,16 @@
 @endsection
 
 @push('scripts')
-{{-- Leaflet JS --}}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const lat = {{ $profile->latitude ?? -6.200000 }};
-        const lng = {{ $profile->longitude ?? 106.800000 }};
-        const zoom = {{ $profile->zoom_level ?? 15 }};
+        if (typeof L === 'undefined') return;
+        const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const lat = {{ (float) ($profile->latitude ?? 2.28051) }};
+        const lng = {{ (float) ($profile->longitude ?? 97.963135) }};
+        const zoom = {{ (int) ($profile->zoom_level ?? 15) }};
+        const villageName = @json($profile->nama_desa ?? 'Kampung Baru');
+        const villageAddress = @json($profile->alamat_kantor ?? 'Balai Desa');
+        const facilities = @json($facilities ?? []);
 
         const map = L.map('contactMap').setView([lat, lng], zoom);
 
@@ -185,7 +186,6 @@
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        // Marker Kantor Desa
         const villageIcon = L.icon({
             iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
             shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
@@ -195,18 +195,15 @@
         });
 
         const marker = L.marker([lat, lng], { icon: villageIcon }).addTo(map);
-        marker.bindPopup("<b>Kantor Desa {{ $profile->nama_desa ?? 'Kampung Baru' }}</b><br>{{ $profile->alamat_kantor ?? 'Balai Desa' }}").openPopup();
+        marker.bindPopup(`<b>Kantor Desa ${esc(villageName)}</b><br>${esc(villageAddress)}`).openPopup();
 
-        // Marker Fasilitas bila ada koordinat
-        @if(isset($facilities))
-            @foreach($facilities as $f)
-                @if($f->latitude && $f->longitude)
-                    L.marker([{{ $f->latitude }}, {{ $f->longitude }}])
-                        .addTo(map)
-                        .bindPopup("<b>{{ $f->nama }}</b><br>{{ $f->kategori ?? 'Fasilitas Desa' }}");
-                @endif
-            @endforeach
-        @endif
+        facilities.forEach(f => {
+            if (f.latitude && f.longitude) {
+                L.marker([f.latitude, f.longitude])
+                    .addTo(map)
+                    .bindPopup(`<b>${esc(f.nama)}</b><br>${esc(f.kategori || 'Fasilitas Desa')}`);
+            }
+        });
     });
 </script>
 @endpush

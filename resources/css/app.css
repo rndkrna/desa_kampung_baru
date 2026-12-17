@@ -302,3 +302,6 @@
     @apply border-l-4 border-village-accent pl-4 italic text-village-muted my-4;
 }
 .prose-desa img { @apply rounded-xl shadow-card my-6 w-full; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

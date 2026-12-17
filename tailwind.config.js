@@ -24,6 +24,7 @@ export default {
                     primary:   '#174B3A', // Hijau tua  — Header, navigasi, tombol primer
                     secondary: '#2E7658', // Hijau sedang — Aksen hover, sub-header
                     accent:    '#D6A84B', // Emas hangat — Highlight, lencana, badge
+                    light:     '#D8E6DF', // Hijau pucat — Teks lembut di atas bg gelap
                     bg:        '#F7F8F5', // Putih gading — Background utama halaman
                     dark:      '#26332D', // Abu gelap — Teks utama / body
                     muted:     '#66736C', // Abu sedang — Teks sekunder / metadata

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\BudgetReport;
+use App\Models\VillageProfile;
 use Illuminate\View\View;
 
 class BudgetController extends Controller
@@ -13,10 +14,11 @@ class BudgetController extends Controller
      */
     public function index(): View
     {
+        $profile = VillageProfile::current();
         $latestBudget = BudgetReport::published()->first();
         $budgetReports = BudgetReport::published()->get();
 
-        return view('public.budget.index', compact('latestBudget', 'budgetReports'));
+        return view('public.budget.index', compact('profile', 'latestBudget', 'budgetReports'));
     }
 
     /**
@@ -24,7 +26,8 @@ class BudgetController extends Controller
      */
     public function show(int $tahun): View
     {
+        $profile = VillageProfile::current();
         $budget = BudgetReport::where('tahun_anggaran', $tahun)->published()->firstOrFail();
-        return view('public.budget.show', compact('budget'));
+        return view('public.budget.show', compact('profile', 'budget'));
     }
 }

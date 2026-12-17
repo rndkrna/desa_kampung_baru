@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Permohonan Layanan')
+@section('page_title', 'Permohonan Layanan')
 
 @section('content')
 <div class="space-y-6">
@@ -8,10 +9,6 @@
         <h1 class="text-2xl font-bold text-gray-900">Permohonan Layanan</h1>
         <p class="text-sm text-gray-500 mt-1">Kelola pengajuan layanan administrasi dari warga</p>
     </div>
-
-    @if(session('success'))
-    <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
 
     {{-- Filter --}}
     <form method="GET" class="flex flex-wrap gap-3">
@@ -45,34 +42,21 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($serviceRequests as $req)
-                    @php
-                        $statusColors = [
-                            'menunggu'     => 'bg-yellow-100 text-yellow-700',
-                            'diproses'     => 'bg-blue-100 text-blue-700',
-                            'selesai'      => 'bg-green-100 text-green-700',
-                            'ditolak'      => 'bg-red-100 text-red-700',
-                            'perlu_revisi' => 'bg-orange-100 text-orange-700',
-                        ];
-                        $statusLabels = [
-                            'menunggu'     => 'Menunggu',
-                            'diproses'     => 'Diproses',
-                            'selesai'      => 'Selesai',
-                            'ditolak'      => 'Ditolak',
-                            'perlu_revisi' => 'Perlu Revisi',
-                        ];
-                    @endphp
                     <tr class="hover:bg-gray-50 transition-colors">
                         <td class="px-4 py-3 font-mono text-xs text-gray-700">{{ $req->nomor_tiket ?? '#' . $req->id }}</td>
                         <td class="px-4 py-3">
                             <div class="font-medium text-gray-800">{{ $req->nama_pemohon }}</div>
+                            @if($req->kontak)
+                            <div class="text-xs text-gray-400">{{ $req->kontak }}</div>
+                            @endif
                         </td>
-                        <td class="px-4 py-3 text-gray-600">{{ $req->service->nama ?? '—' }}</td>
+                        <td class="px-4 py-3 text-gray-600">{{ $req->service->nama_layanan ?? '—' }}</td>
                         <td class="px-4 py-3 text-center">
-                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium {{ $statusColors[$req->status] ?? 'bg-gray-100 text-gray-600' }}">
-                                {{ $statusLabels[$req->status] ?? $req->status }}
+                            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium {{ $req->status_badge_color }}">
+                                {{ $req->status_label }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-xs text-gray-500">{{ $req->created_at->format('d M Y') }}</td>
+                        <td class="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">{{ $req->created_at->format('d M Y') }}</td>
                         <td class="px-4 py-3 text-center">
                             <a href="{{ route('admin.service-requests.show', $req) }}"
                                class="inline-flex items-center gap-1 px-3 py-1.5 bg-village-primary text-white rounded-lg text-xs font-medium hover:bg-village-secondary transition-colors">

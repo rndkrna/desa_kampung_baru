@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Edit Lapak — ' . $marketListing->nama_usaha)
+@section('page_title', 'Edit Lapak UMKM')
 
 @section('content')
 <div class="max-w-2xl mx-auto space-y-6">
@@ -25,21 +26,29 @@
                     @error('nama_usaha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Pemilik</label>
-                    <input type="text" name="pemilik" value="{{ old('pemilik', $marketListing->pemilik) }}"
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pemilik <span class="text-red-500">*</span></label>
+                    <input type="text" name="nama_pemilik" value="{{ old('nama_pemilik', $marketListing->nama_pemilik) }}" required
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('nama_pemilik') border-red-400 @enderror">
+                    @error('nama_pemilik') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kategori <span class="text-red-500">*</span></label>
+                    <input type="text" name="kategori" value="{{ old('kategori', $marketListing->kategori) }}" required
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('kategori') border-red-400 @enderror">
+                    @error('kategori') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kontak WhatsApp <span class="text-red-500">*</span></label>
+                    <input type="text" name="kontak_wa" value="{{ old('kontak_wa', $marketListing->kontak_wa) }}" required
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('kontak_wa') border-red-400 @enderror">
+                    @error('kontak_wa') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Info Harga</label>
+                    <input type="text" name="harga_info" value="{{ old('harga_info', $marketListing->harga_info) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
-                    <input type="text" name="kategori" value="{{ old('kategori', $marketListing->kategori) }}"
-                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Kontak</label>
-                    <input type="text" name="kontak" value="{{ old('kontak', $marketListing->kontak) }}"
-                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
-                </div>
-                <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
                     <input type="text" name="alamat" value="{{ old('alamat', $marketListing->alamat) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
@@ -50,6 +59,11 @@
                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('deskripsi', $marketListing->deskripsi) }}</textarea>
                 </div>
                 <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Catatan Moderasi</label>
+                    <input type="text" name="moderasi_catatan" value="{{ old('moderasi_catatan', $marketListing->moderasi_catatan) }}"
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
+                </div>
+                <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Ganti Foto</label>
                     @if($marketListing->foto)
                     <div class="mb-3">
@@ -58,7 +72,7 @@
                         <p class="text-xs text-gray-400 mt-1">Foto saat ini</p>
                     </div>
                     @endif
-                    <input type="file" name="foto" accept="image/*"
+                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
                            class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto') border-red-400 @enderror">
                     <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 2 MB.</p>
                     @error('foto') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror

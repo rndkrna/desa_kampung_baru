@@ -41,8 +41,10 @@ class Gallery extends Model
         if ($this->foto_sampul && Storage::disk('public')->exists($this->foto_sampul)) {
             return Storage::disk('public')->url($this->foto_sampul);
         }
-        // Fallback ke foto pertama di item jika sampul kosong
-        $firstItem = $this->items()->first();
+        // Fallback ke foto pertama di item jika sampul kosong (hindari N+1 bila relation sudah dimuat)
+        $firstItem = $this->relationLoaded('items')
+            ? $this->items->first()
+            : $this->items()->first();
         if ($firstItem) {
             return $firstItem->foto_url;
         }

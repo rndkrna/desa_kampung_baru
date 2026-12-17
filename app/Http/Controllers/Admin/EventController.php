@@ -74,7 +74,7 @@ class EventController extends Controller
             'foto.max'                       => 'Ukuran foto maksimal 2MB.',
         ]);
 
-        $validated['is_published'] = $request->boolean('is_published', true);
+        $validated['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('foto')) {
             $validated['foto'] = $request->file('foto')->store('events', 'public');

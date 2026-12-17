@@ -6,20 +6,46 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
 import Swiper from 'swiper/bundle';
+import 'swiper/css/bundle';
 import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.min.css';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import Chart from 'chart.js/auto';
 
-// ============================================================
-// Alpine.js — Reactive UI
-// ============================================================
+// Ekspos ke global agar inline script Blade dapat menggunakannya tanpa CDN terpisah
 window.Alpine = Alpine;
+window.Swiper = Swiper;
+window.GLightbox = GLightbox;
+window.L = L;
+window.Chart = Chart;
+
+// Fix default Leaflet marker icon paths untuk Vite bundle (berlaku untuk peta publik & admin)
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+    iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+});
+
 Alpine.start();
 
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // ============================================================
-// Scroll Reveal — IntersectionObserver (tanpa library tambahan)
+// Scroll Reveal — IntersectionObserver
 // ============================================================
 function initScrollReveal() {
     const revealItems = document.querySelectorAll('[data-reveal]');
+    if (!revealItems.length) return;
     if (!('IntersectionObserver' in window)) {
         revealItems.forEach(item => item.classList.add('is-visible'));
         return;
@@ -28,7 +54,6 @@ function initScrollReveal() {
         (entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    // Stagger delay berdasarkan posisi elemen dalam parent
                     const index = Array.from(entry.target.parentElement?.children ?? [])
                         .indexOf(entry.target);
                     entry.target.style.transitionDelay = `${Math.min(index * 80, 400)}ms`;
@@ -48,12 +73,10 @@ function initScrollReveal() {
 function countUp(el, target, duration = 1800) {
     const start = 0;
     const startTime = performance.now();
-    const isDecimal = target % 1 !== 0;
 
     function step(currentTime) {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // Easing: easeOutQuart
         const eased = 1 - Math.pow(1 - progress, 4);
         const current = Math.floor(start + (target - start) * eased);
         el.textContent = current.toLocaleString('id-ID');
@@ -71,7 +94,7 @@ function initCountUp() {
         (entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const target = parseInt(entry.target.dataset.count, 10);
+                    const target = parseInt(entry.target.dataset.count, 10) || 0;
                     countUp(entry.target, target);
                     obs.unobserve(entry.target);
                 }
@@ -89,7 +112,7 @@ function initHeroSwiper() {
     const heroEl = document.querySelector('.hero-swiper');
     if (!heroEl) return;
 
-    new Swiper('.hero-swiper', {
+    new Swiper(heroEl, {
         loop: true,
         autoplay: {
             delay: 5000,
@@ -99,12 +122,12 @@ function initHeroSwiper() {
         effect: 'fade',
         fadeEffect: { crossFade: true },
         pagination: {
-            el: '.swiper-pagination',
+            el: heroEl.querySelector('.swiper-pagination'),
             clickable: true,
         },
         navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
+            nextEl: heroEl.querySelector('.swiper-button-next'),
+            prevEl: heroEl.querySelector('.swiper-button-prev'),
         },
         a11y: {
             prevSlideMessage: 'Slide sebelumnya',
@@ -121,14 +144,14 @@ function initNewsSwiper() {
     const newsEl = document.querySelector('.news-swiper');
     if (!newsEl) return;
 
-    new Swiper('.news-swiper', {
+    new Swiper(newsEl, {
         slidesPerView: 1,
         spaceBetween: 16,
         breakpoints: {
             640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
         },
-        pagination: { el: '.news-swiper-pagination', clickable: true },
+        pagination: { el: newsEl.querySelector('.news-swiper-pagination'), clickable: true },
         a11y: { prevSlideMessage: 'Berita sebelumnya', nextSlideMessage: 'Berita berikutnya' },
     });
 }
@@ -141,6 +164,7 @@ function initGalleryLightbox() {
     if (!hasGallery) return;
 
     GLightbox({
+        selector: '.glightbox',
         touchNavigation: true,
         loop: true,
         autoplayVideos: false,
@@ -156,12 +180,11 @@ function initVillageMap() {
     const mapEl = document.getElementById('village-map');
     if (!mapEl) return;
 
-    const lat  = parseFloat(mapEl.dataset.lat  || '-6.2');
-    const lng  = parseFloat(mapEl.dataset.lng  || '106.8');
+    const lat  = parseFloat(mapEl.dataset.lat  || '2.28051');
+    const lng  = parseFloat(mapEl.dataset.lng  || '97.963135');
     const zoom = parseInt(mapEl.dataset.zoom || '15', 10);
-    const label = mapEl.dataset.label || 'Kantor Desa Kampung Baru';
+    const label = escapeHtml(mapEl.dataset.label || 'Kantor Desa Kampung Baru');
 
-    // Fix Leaflet default icon path saat bundle via Vite
     delete L.Icon.Default.prototype._getIconUrl;
     L.Icon.Default.mergeOptions({
         iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
@@ -185,15 +208,17 @@ function initVillageMap() {
         .bindPopup(`<strong>${label}</strong><br><small class="text-xs text-gray-500">Kantor Pemerintah Desa</small>`)
         .openPopup();
 
-    // Render penanda fasilitas umum jika tersedia
     if (mapEl.dataset.facilities) {
         try {
             const facilities = JSON.parse(mapEl.dataset.facilities);
             facilities.forEach(fac => {
                 if (fac.latitude && fac.longitude) {
+                    const nama = escapeHtml(fac.nama);
+                    const kategori = escapeHtml(fac.kategori);
+                    const alamat = fac.alamat ? `<br><small class="text-xs text-gray-600 mt-1 block">${escapeHtml(fac.alamat)}</small>` : '';
                     L.marker([fac.latitude, fac.longitude])
                         .addTo(map)
-                        .bindPopup(`<strong>${fac.nama}</strong><br><span class="inline-block px-1.5 py-0.5 rounded text-[11px] bg-emerald-100 text-emerald-800 font-medium">${fac.kategori}</span>${fac.alamat ? '<br><small class="text-xs text-gray-600 mt-1 block">' + fac.alamat + '</small>' : ''}`);
+                        .bindPopup(`<strong>${nama}</strong><br><span class="inline-block px-1.5 py-0.5 rounded text-[11px] bg-emerald-100 text-emerald-800 font-medium">${kategori}</span>${alamat}`);
                 }
             });
         } catch (e) {
@@ -201,20 +226,7 @@ function initVillageMap() {
         }
     }
 
-    // Aktifkan scroll wheel hanya setelah klik peta
     map.once('click', () => map.scrollWheelZoom.enable());
-}
-
-// ============================================================
-// Navbar Sticky Shadow (Alpine.js digunakan di Blade,
-// fallback JS jika Alpine tidak tersedia)
-// ============================================================
-function initNavbarScroll() {
-    const navbar = document.getElementById('main-navbar');
-    if (!navbar) return;
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('shadow-nav', window.scrollY > 10);
-    }, { passive: true });
 }
 
 // ============================================================
@@ -240,5 +252,4 @@ document.addEventListener('DOMContentLoaded', () => {
     initNewsSwiper();
     initGalleryLightbox();
     initVillageMap();
-    initNavbarScroll();
 });

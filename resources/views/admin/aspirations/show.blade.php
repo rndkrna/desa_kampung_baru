@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Detail Aspirasi — ' . $aspiration->nomor_referensi)
+@section('page_title', 'Detail Aspirasi')
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-6">
@@ -16,24 +17,12 @@
         </div>
     </div>
 
-    @if(session('success'))
-    <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg text-sm">
-        {{ session('success') }}
-    </div>
-    @endif
-
     @php
-        $statusColors = [
-            'menunggu'  => 'bg-yellow-100 text-yellow-700 border-yellow-200',
-            'diproses'  => 'bg-blue-100 text-blue-700 border-blue-200',
-            'selesai'   => 'bg-green-100 text-green-700 border-green-200',
-            'ditolak'   => 'bg-red-100 text-red-700 border-red-200',
-        ];
         $statusLabels = [
-            'menunggu'  => 'Menunggu',
-            'diproses'  => 'Diproses',
-            'selesai'   => 'Selesai',
-            'ditolak'   => 'Ditolak',
+            'baru'     => 'Baru',
+            'ditinjau' => 'Ditinjau',
+            'diproses' => 'Sedang Diproses',
+            'selesai'  => 'Selesai',
         ];
     @endphp
 
@@ -41,26 +30,20 @@
     <div class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
         <div class="flex items-start justify-between gap-4">
             <h2 class="text-lg font-semibold text-gray-900">{{ $aspiration->judul }}</h2>
-            <span class="flex-shrink-0 inline-flex px-3 py-1 rounded-full text-sm font-medium border {{ $statusColors[$aspiration->status] ?? 'bg-gray-100 text-gray-600 border-gray-200' }}">
-                {{ $statusLabels[$aspiration->status] ?? $aspiration->status }}
+            <span class="flex-shrink-0 inline-flex px-3 py-1 rounded-full text-sm font-medium {{ $aspiration->status_badge_color }}">
+                {{ $aspiration->status_label }}
             </span>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
             <div>
                 <p class="text-xs text-gray-400 uppercase tracking-wide">Pengirim</p>
-                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->nama_pengirim }}</p>
+                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->display_name }}</p>
             </div>
-            @if($aspiration->email)
+            @if($aspiration->kontak)
             <div>
-                <p class="text-xs text-gray-400 uppercase tracking-wide">Email</p>
-                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->email }}</p>
-            </div>
-            @endif
-            @if($aspiration->telepon)
-            <div>
-                <p class="text-xs text-gray-400 uppercase tracking-wide">Telepon</p>
-                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->telepon }}</p>
+                <p class="text-xs text-gray-400 uppercase tracking-wide">Kontak</p>
+                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->kontak }}</p>
             </div>
             @endif
             <div>
@@ -73,7 +56,7 @@
             </div>
             <div>
                 <p class="text-xs text-gray-400 uppercase tracking-wide">Anonim</p>
-                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->is_anonymous ? 'Ya' : 'Tidak' }}</p>
+                <p class="font-medium text-gray-800 mt-1">{{ $aspiration->is_anonim ? 'Ya' : 'Tidak' }}</p>
             </div>
         </div>
 
@@ -82,10 +65,20 @@
             <div class="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{{ $aspiration->isi }}</div>
         </div>
 
-        @if($aspiration->balasan)
+        @if($aspiration->lampiran_url)
+        <div>
+            <p class="text-xs text-gray-400 uppercase tracking-wide mb-2">Lampiran Warga</p>
+            <a href="{{ $aspiration->lampiran_url }}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-village-primary hover:bg-gray-100">
+                Lihat Lampiran
+            </a>
+        </div>
+        @endif
+
+        @if($aspiration->respon_publik)
         <div class="border-t pt-4">
-            <p class="text-xs text-gray-400 uppercase tracking-wide mb-2">Balasan Admin</p>
-            <div class="bg-village-primary/5 border border-village-primary/20 rounded-lg p-4 text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{{ $aspiration->balasan }}</div>
+            <p class="text-xs text-gray-400 uppercase tracking-wide mb-2">Tanggapan Publik</p>
+            <div class="bg-village-primary/5 border border-village-primary/20 rounded-lg p-4 text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{{ $aspiration->respon_publik }}</div>
         </div>
         @endif
     </div>
@@ -99,8 +92,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Ubah Status <span class="text-red-500">*</span></label>
-                    <select name="status" required
+                    <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Ubah Status <span class="text-red-500">*</span></label>
+                    <select id="status" name="status" required
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                         @foreach($statusLabels as $key => $label)
                         <option value="{{ $key }}" {{ $aspiration->status === $key ? 'selected' : '' }}>{{ $label }}</option>
@@ -110,11 +103,19 @@
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Balasan / Tanggapan</label>
-                <textarea name="balasan" rows="5"
-                          placeholder="Tulis balasan atau keterangan untuk warga..."
-                          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('balasan', $aspiration->balasan) }}</textarea>
-                @error('balasan') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <label for="respon_publik" class="block text-sm font-medium text-gray-700 mb-1">Tanggapan Publik (ditampilkan ke warga)</label>
+                <textarea id="respon_publik" name="respon_publik" rows="4"
+                          placeholder="Tulis balasan atau keterangan tindak lanjut untuk warga..."
+                          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('respon_publik', $aspiration->respon_publik) }}</textarea>
+                @error('respon_publik') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <div>
+                <label for="catatan_internal" class="block text-sm font-medium text-gray-700 mb-1">Catatan Internal Staf (opsional, tidak tampil publik)</label>
+                <textarea id="catatan_internal" name="catatan_internal" rows="3"
+                          placeholder="Catatan koordinasi internal perangkat desa..."
+                          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('catatan_internal', $aspiration->catatan_internal) }}</textarea>
+                @error('catatan_internal') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex justify-end gap-3">

@@ -16,11 +16,16 @@
     @if($galleries->count())
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($galleries as $gallery)
+        @php
+            $coverPath = $gallery->foto_sampul ?: $gallery->items->first()?->path_foto;
+        @endphp
         <a href="{{ route('gallery.show', $gallery->slug) }}"
            class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                @if($gallery->items->count() && $gallery->items->first()->path)
-                <img src="{{ Storage::url($gallery->items->first()->path) }}" alt="{{ $gallery->nama_album }}"
+                @if($coverPath)
+                <img src="{{ Storage::url($coverPath) }}" alt="{{ $gallery->nama_album }}"
+                     onerror="this.onerror=null; this.src='{{ asset('images/default-gallery.jpg') }}';"
+                     loading="lazy"
                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                 @else
                 <div class="w-full h-full flex items-center justify-center">
@@ -30,9 +35,8 @@
                     </svg>
                 </div>
                 @endif
-                {{-- Photo count badge --}}
                 <span class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
-                    {{ $gallery->items->count() }} foto
+                    {{ $gallery->items_count ?? $gallery->items->count() }} foto
                 </span>
             </div>
             <div class="p-4">

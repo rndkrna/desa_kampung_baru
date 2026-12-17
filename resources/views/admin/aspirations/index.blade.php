@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Aspirasi & Pengaduan Warga')
+@section('page_title', 'Aspirasi & Pengaduan')
 
 @section('content')
 <div class="space-y-6">
@@ -8,12 +9,6 @@
         <h1 class="text-2xl font-bold text-gray-900">Aspirasi & Pengaduan Warga</h1>
         <p class="text-sm text-gray-500 mt-1">Kelola dan tanggapi aspirasi dari warga desa</p>
     </div>
-
-    @if(session('success'))
-    <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg text-sm">
-        {{ session('success') }}
-    </div>
-    @endif
 
     {{-- Filter --}}
     <form method="GET" class="flex flex-wrap gap-3">
@@ -56,38 +51,24 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($aspirations as $asp)
-                    @php
-                        $statusColors = [
-                            'menunggu'  => 'bg-yellow-100 text-yellow-700',
-                            'diproses'  => 'bg-blue-100 text-blue-700',
-                            'selesai'   => 'bg-green-100 text-green-700',
-                            'ditolak'   => 'bg-red-100 text-red-700',
-                        ];
-                        $statusLabels = [
-                            'menunggu'  => 'Menunggu',
-                            'diproses'  => 'Diproses',
-                            'selesai'   => 'Selesai',
-                            'ditolak'   => 'Ditolak',
-                        ];
-                    @endphp
                     <tr class="hover:bg-gray-50 transition-colors">
                         <td class="px-4 py-3 font-mono text-xs font-medium text-gray-700">{{ $asp->nomor_referensi }}</td>
                         <td class="px-4 py-3">
-                            <div class="font-medium text-gray-800">{{ $asp->nama_pengirim }}</div>
-                            @if($asp->email)
-                            <div class="text-xs text-gray-400">{{ $asp->email }}</div>
+                            <div class="font-medium text-gray-800">{{ $asp->display_name }}</div>
+                            @if($asp->kontak && !$asp->is_anonim)
+                            <div class="text-xs text-gray-400">{{ $asp->kontak }}</div>
                             @endif
                         </td>
-                        <td class="px-4 py-3 max-w-[200px]">
+                        <td class="px-4 py-3 max-w-[220px]">
                             <p class="line-clamp-2 text-gray-700">{{ $asp->judul }}</p>
                         </td>
                         <td class="px-4 py-3 text-xs text-gray-500">{{ $asp->kategori ?? '—' }}</td>
                         <td class="px-4 py-3 text-center">
-                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium {{ $statusColors[$asp->status] ?? 'bg-gray-100 text-gray-600' }}">
-                                {{ $statusLabels[$asp->status] ?? $asp->status }}
+                            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium {{ $asp->status_badge_color }}">
+                                {{ $asp->status_label }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-xs text-gray-500">{{ $asp->created_at->format('d M Y') }}</td>
+                        <td class="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">{{ $asp->created_at->format('d M Y') }}</td>
                         <td class="px-4 py-3 text-center">
                             <a href="{{ route('admin.aspirations.show', $asp) }}"
                                class="inline-flex items-center gap-1 px-3 py-1.5 bg-village-primary text-white rounded-lg text-xs font-medium hover:bg-village-secondary transition-colors">

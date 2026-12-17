@@ -17,7 +17,8 @@
     <div class="bg-village-accent/10 border border-village-accent/30 rounded-2xl p-6 mb-10">
         <h2 class="font-semibold text-gray-900 mb-3">Cek Status Permohonan</h2>
         <form method="GET" action="{{ route('services.check') }}" class="flex flex-wrap gap-3">
-            <input type="text" name="nomor_tiket" value="{{ request('nomor_tiket') }}"
+            <label for="tiket-index" class="sr-only">Nomor tiket permohonan</label>
+            <input id="tiket-index" type="text" name="tiket" value="{{ request('tiket') }}"
                    placeholder="Nomor tiket permohonan"
                    class="flex-1 min-w-[180px] border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-accent focus:border-transparent">
             <button type="submit"

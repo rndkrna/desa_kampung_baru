@@ -155,5 +155,43 @@
         </div>
     </div>
     @endif
+
+    {{-- 4. Tren Permohonan 6 Bulan Terakhir --}}
+    @if(isset($monthlyLabels) && count($monthlyLabels))
+    <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+        <h3 class="text-lg font-bold text-gray-900 mb-1">Tren Permohonan 6 Bulan Terakhir</h3>
+        <p class="text-xs text-gray-500 mb-4">Grafik volume permohonan layanan yang tercatat setiap bulan</p>
+        <div class="relative h-64">
+            <canvas id="rekapMonthlyChart"></canvas>
+        </div>
+    </div>
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof Chart === 'undefined') return;
+            const ctx = document.getElementById('rekapMonthlyChart')?.getContext('2d');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: @json($monthlyLabels),
+                    datasets: [{
+                        label: 'Jumlah Permohonan',
+                        data: @json($monthlyCounts),
+                        backgroundColor: '#174B3A',
+                        borderRadius: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+        });
+    </script>
+    @endpush
+    @endif
 </section>
 @endsection

@@ -79,9 +79,10 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Nomor Kartu Keluarga (KK)</label>
-                    <input type="text" name="nomor_kk" value="{{ old('nomor_kk') }}" maxlength="16" placeholder="16 digit No. KK (opsional)"
-                           class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-village-primary focus:border-transparent">
+                    <label for="nomor_kk" class="block text-sm font-medium text-gray-700 mb-1">Nomor Kartu Keluarga (KK)</label>
+                    <input id="nomor_kk" type="text" name="nomor_kk" value="{{ old('nomor_kk') }}" maxlength="16" placeholder="16 digit No. KK (opsional)"
+                           class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-village-primary focus:border-transparent @error('nomor_kk') border-red-400 @enderror">
+                    @error('nomor_kk') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
@@ -120,9 +121,10 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Estimasi Lama Tinggal <span class="text-red-500">*</span></label>
-                    <input type="text" name="estimasi_tinggal" value="{{ old('estimasi_tinggal', '6 Bulan') }}" required placeholder="cth: 3 Bulan, 1 Tahun, dsb."
-                           class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
+                    <label for="estimasi_tinggal" class="block text-sm font-medium text-gray-700 mb-1">Estimasi Lama Tinggal <span class="text-red-500">*</span></label>
+                    <input id="estimasi_tinggal" type="text" name="estimasi_tinggal" value="{{ old('estimasi_tinggal', '6 Bulan') }}" required placeholder="cth: 3 Bulan, 1 Tahun, dsb."
+                           class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('estimasi_tinggal') border-red-400 @enderror">
+                    @error('estimasi_tinggal') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="sm:col-span-2">

@@ -27,6 +27,7 @@ use App\Http\Controllers\Public\MarketController;
 use App\Http\Controllers\Public\NewsController;
 use App\Http\Controllers\Public\ProfileController;
 use App\Http\Controllers\Public\ServiceController;
+use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\StatisticController;
 use Illuminate\Support\Facades\Route;
 
@@ -71,120 +72,152 @@ Route::get('/layanan', [ServiceController::class, 'index'])->name('services.inde
 Route::get('/layanan/manual', [ServiceController::class, 'manual'])->name('services.manual');
 Route::get('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'pendudukTidakTetap'])->name('services.penduduk-tidak-tetap');
 Route::post('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'storePendudukTidakTetap'])->name('services.penduduk-tidak-tetap.store')->middleware('throttle:5,60');
-Route::get('/layanan/rekap', [ServiceController::class, 'rekap'])->name('services.rekap');
-Route::get('/layanan/cek-status', [ServiceController::class, 'checkStatus'])->name('services.check');
+Route::get('/layanan/rekap', [ServiceController::class, 'rekap'])->name('services.rekap')->middleware('throttle:30,1');
+Route::get('/layanan/cek-status', [ServiceController::class, 'checkStatus'])->name('services.check')->middleware('throttle:30,1');
 Route::get('/layanan/{slug}', [ServiceController::class, 'show'])->name('services.show');
+Route::post('/layanan/{slug}', [ServiceController::class, 'submit'])->name('services.submit')->middleware('throttle:5,60');
 
 // Aspirasi & Pengaduan Warga (Dilindungi Rate-Limiting: maks 5 kiriman per 60 menit)
 Route::get('/aspirasi', [AspirationController::class, 'index'])->name('aspirations.index');
 Route::post('/aspirasi', [AspirationController::class, 'store'])->name('aspirations.store')->middleware('throttle:5,60');
-Route::get('/aspirasi/cek', [AspirationController::class, 'check'])->name('aspirations.check');
+Route::get('/aspirasi/cek', [AspirationController::class, 'check'])->name('aspirations.check')->middleware('throttle:30,1');
 
 // Kontak Kantor Desa
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index');
+
+// SEO Sitemap XML
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 
 // =====================================================================
 // 2. PANEL ADMIN & DASHBOARD STAF (TERPROTEKSI AUTH & ROLE)
 // =====================================================================
-Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'role:super_admin|admin_desa|operator_layanan'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Manajemen Berita & Kategori
-    Route::resource('kategori-berita', NewsCategoryController::class)
-        ->names('news-categories')
-        ->parameters(['kategori-berita' => 'category'])
-        ->except(['show']);
+    Route::middleware('permission:kelola-berita')->group(function () {
+        Route::resource('kategori-berita', NewsCategoryController::class)
+            ->names('news-categories')
+            ->parameters(['kategori-berita' => 'category'])
+            ->except(['show']);
 
-    Route::patch('berita/{news}/publish', [AdminNewsController::class, 'publish'])->name('news.publish');
-    Route::patch('berita/{news}/archive', [AdminNewsController::class, 'archive'])->name('news.archive');
-    Route::resource('berita', AdminNewsController::class)
-        ->names('news')
-        ->parameters(['berita' => 'news']);
+        Route::patch('berita/{news}/publish', [AdminNewsController::class, 'publish'])->name('news.publish');
+        Route::patch('berita/{news}/archive', [AdminNewsController::class, 'archive'])->name('news.archive');
+        Route::resource('berita', AdminNewsController::class)
+            ->names('news')
+            ->parameters(['berita' => 'news']);
+    });
 
     // Manajemen Agenda Kegiatan
-    Route::patch('agenda/{event}/toggle-publish', [AdminEventController::class, 'togglePublish'])->name('events.toggle-publish');
-    Route::resource('agenda', AdminEventController::class)
-        ->names('events')
-        ->parameters(['agenda' => 'event']);
+    Route::middleware('permission:kelola-agenda')->group(function () {
+        Route::patch('agenda/{event}/toggle-publish', [AdminEventController::class, 'togglePublish'])->name('events.toggle-publish');
+        Route::resource('agenda', AdminEventController::class)
+            ->names('events')
+            ->parameters(['agenda' => 'event']);
+    });
 
     // Manajemen Galeri Foto
-    Route::post('galeri/{gallery}/upload-photos', [AdminGalleryController::class, 'uploadPhotos'])->name('galleries.upload-photos');
-    Route::delete('galeri/{gallery}/photos/{item}', [AdminGalleryController::class, 'destroyPhoto'])->name('galleries.photos.destroy');
-    Route::patch('galeri/{gallery}/photos/{item}/caption', [AdminGalleryController::class, 'updateCaption'])->name('galleries.photos.caption');
-    Route::patch('galeri/{gallery}/photos/{item}/move', [AdminGalleryController::class, 'movePhoto'])->name('galleries.photos.move');
-    Route::resource('galeri', AdminGalleryController::class)
-        ->names('galleries')
-        ->parameters(['galeri' => 'gallery']);
+    Route::middleware('permission:kelola-galeri')->group(function () {
+        Route::post('galeri/{gallery}/upload-photos', [AdminGalleryController::class, 'uploadPhotos'])->name('galleries.upload-photos');
+        Route::delete('galeri/{gallery}/photos/{item}', [AdminGalleryController::class, 'destroyPhoto'])->name('galleries.photos.destroy');
+        Route::patch('galeri/{gallery}/photos/{item}/caption', [AdminGalleryController::class, 'updateCaption'])->name('galleries.photos.caption');
+        Route::patch('galeri/{gallery}/photos/{item}/move', [AdminGalleryController::class, 'movePhoto'])->name('galleries.photos.move');
+        Route::resource('galeri', AdminGalleryController::class)
+            ->names('galleries')
+            ->parameters(['galeri' => 'gallery']);
+    });
 
     // Manajemen Profil Desa (Singleton)
-    Route::get('profil', [AdminVillageProfileController::class, 'edit'])->name('profile.edit');
-    Route::put('profil', [AdminVillageProfileController::class, 'update'])->name('profile.update');
+    Route::middleware('permission:kelola-profil-desa')->group(function () {
+        Route::get('profil', [AdminVillageProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('profil', [AdminVillageProfileController::class, 'update'])->name('profile.update');
+    });
 
     // Manajemen Pejabat & Aparatur Desa
-    Route::patch('pejabat/{official}/toggle-active', [AdminOfficialController::class, 'toggleActive'])->name('officials.toggle-active');
-    Route::patch('pejabat/{official}/move', [AdminOfficialController::class, 'move'])->name('officials.move');
-    Route::resource('pejabat', AdminOfficialController::class)
-        ->names('officials')
-        ->parameters(['pejabat' => 'official']);
+    Route::middleware('permission:kelola-pejabat')->group(function () {
+        Route::patch('pejabat/{official}/toggle-active', [AdminOfficialController::class, 'toggleActive'])->name('officials.toggle-active');
+        Route::patch('pejabat/{official}/move', [AdminOfficialController::class, 'move'])->name('officials.move');
+        Route::resource('pejabat', AdminOfficialController::class)
+            ->names('officials')
+            ->parameters(['pejabat' => 'official']);
+    });
 
     // Statistik Kependudukan
-    Route::resource('statistik', AdminStatisticController::class)
-        ->names('statistics')
-        ->parameters(['statistik' => 'statistic'])
-        ->except(['show']);
+    Route::middleware('permission:kelola-statistik')->group(function () {
+        Route::resource('statistik', AdminStatisticController::class)
+            ->names('statistics')
+            ->parameters(['statistik' => 'statistic'])
+            ->except(['show']);
+    });
 
     // Laporan APBDes
-    Route::patch('apbdes/{budget}/toggle-publish', [AdminBudgetReportController::class, 'togglePublish'])->name('budget.toggle-publish');
-    Route::get('apbdes/{budget}/download-pdf', [AdminBudgetReportController::class, 'downloadPdf'])->name('budget.download-pdf');
-    Route::resource('apbdes', AdminBudgetReportController::class)
-        ->names('budget')
-        ->parameters(['apbdes' => 'budget']);
+    Route::middleware('permission:kelola-apbdes')->group(function () {
+        Route::patch('apbdes/{budget}/toggle-publish', [AdminBudgetReportController::class, 'togglePublish'])->name('budget.toggle-publish');
+        Route::get('apbdes/{budget}/download-pdf', [AdminBudgetReportController::class, 'downloadPdf'])->name('budget.download-pdf');
+        Route::resource('apbdes', AdminBudgetReportController::class)
+            ->names('budget')
+            ->parameters(['apbdes' => 'budget']);
+    });
 
     // Manajemen Aspirasi Warga
-    Route::resource('aspirasi', AdminAspirationController::class)
-        ->names('aspirations')
-        ->parameters(['aspirasi' => 'aspiration'])
-        ->only(['index', 'show', 'update']);
+    Route::middleware('permission:kelola-aspirasi')->group(function () {
+        Route::resource('aspirasi', AdminAspirationController::class)
+            ->names('aspirations')
+            ->parameters(['aspirasi' => 'aspiration'])
+            ->only(['index', 'show', 'update']);
+    });
 
     // Manajemen Layanan Administrasi
-    Route::resource('layanan-admin', AdminServiceController::class)
-        ->names('admin-services')
-        ->parameters(['layanan-admin' => 'service']);
-    Route::get('layanan', fn () => redirect()->route('admin.admin-services.index'));
+    Route::middleware('permission:kelola-layanan')->group(function () {
+        Route::resource('layanan-admin', AdminServiceController::class)
+            ->names('admin-services')
+            ->parameters(['layanan-admin' => 'service']);
+        Route::get('layanan', fn () => redirect()->route('admin.admin-services.index'));
+    });
 
     // Permohonan Layanan (hanya index, show, update status)
-    Route::get('permohonan/{request}/file/{file}', [FileDownloadController::class, 'download'])->name('service-requests.file.download');
-    Route::resource('permohonan', AdminServiceRequestController::class)
-        ->names('service-requests')
-        ->parameters(['permohonan' => 'serviceRequest'])
-        ->only(['index', 'show', 'update']);
-    Route::get('pengajuan-layanan', fn () => redirect()->route('admin.service-requests.index'));
-    Route::get('pengajuan-layanan/{serviceRequest}', fn ($id) => redirect()->route('admin.service-requests.show', $id));
+    Route::middleware('permission:proses-pengajuan-layanan')->group(function () {
+        Route::get('permohonan/{request}/file/{file}', [FileDownloadController::class, 'download'])->name('service-requests.file.download');
+        Route::resource('permohonan', AdminServiceRequestController::class)
+            ->names('service-requests')
+            ->parameters(['permohonan' => 'serviceRequest'])
+            ->only(['index', 'show', 'update']);
+        Route::get('pengajuan-layanan', fn () => redirect()->route('admin.service-requests.index'));
+        Route::get('pengajuan-layanan/{serviceRequest}', fn ($id) => redirect()->route('admin.service-requests.show', $id));
+    });
 
     // Aliases Navigasi Admin
-    Route::get('fasilitas', fn () => redirect()->route('admin.profile.edit'));
-    Route::get('pengaturan', fn () => redirect()->route('admin.profile.edit'));
+    Route::get('fasilitas', fn () => redirect()->route('admin.profile.edit'))->middleware('permission:kelola-profil-desa');
+    Route::get('pengaturan', fn () => redirect()->route('admin.profile.edit'))->middleware('permission:kelola-profil-desa');
 
     // Lapak UMKM
-    Route::patch('lapak/{marketListing}/toggle-publish', [AdminMarketListingController::class, 'togglePublish'])->name('market-listings.toggle-publish');
-    Route::resource('lapak', AdminMarketListingController::class)
-        ->names('market-listings')
-        ->parameters(['lapak' => 'marketListing']);
+    Route::middleware('permission:moderasi-lapak')->group(function () {
+        Route::patch('lapak/{marketListing}/toggle-publish', [AdminMarketListingController::class, 'togglePublish'])->name('market-listings.toggle-publish');
+        Route::resource('lapak', AdminMarketListingController::class)
+            ->names('market-listings')
+            ->parameters(['lapak' => 'marketListing']);
+    });
 
     // Manajemen Pengguna & Hak Akses (hanya super_admin)
-    Route::resource('pengguna', AdminUserController::class)
-        ->names('users')
-        ->parameters(['pengguna' => 'pengguna']);
+    Route::middleware('role:super_admin')->group(function () {
+        Route::resource('pengguna', AdminUserController::class)
+            ->names('users')
+            ->parameters(['pengguna' => 'pengguna']);
 
-    // Log Aktivitas Sistem (Read-Only)
-    Route::get('log-aktivitas', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
-    Route::get('log-aktivitas/{auditLog}', [AdminAuditLogController::class, 'show'])->name('audit-logs.show');
+        Route::get('log-aktivitas', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::get('log-aktivitas/{auditLog}', [AdminAuditLogController::class, 'show'])->name('audit-logs.show');
+    });
 });
 
-// Redirect default Breeze /dashboard ke /admin/dashboard
+// Redirect default Breeze /dashboard sesuai role
 Route::get('/dashboard', function () {
-    return redirect()->route('admin.dashboard');
+    $user = auth()->user();
+    if ($user && $user->hasAnyRole(['super_admin', 'admin_desa', 'operator_layanan'])) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect()->route('home');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

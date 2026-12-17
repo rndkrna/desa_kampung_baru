@@ -11,27 +11,6 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    {{-- Info Kredensial Default --}}
-    <div class="mb-5 p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-1.5">
-        <div class="flex items-center justify-between font-bold text-emerald-950">
-            <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                Akun Default Administrator
-            </span>
-            <button type="button" 
-                    onclick="fillAdminCredentials()" 
-                    class="text-[11px] bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-2 py-0.5 rounded shadow-sm transition-colors">
-                Isi Otomatis
-            </button>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-[11px] text-emerald-800 pt-1 border-t border-emerald-200/60 font-mono">
-            <div><span class="text-gray-500 font-sans">Email:</span> admin@desakampungbaru.id</div>
-            <div><span class="text-gray-500 font-sans">Password:</span> password</div>
-        </div>
-    </div>
-
     <form method="POST" action="{{ route('login') }}" id="loginForm">
         @csrf
 
@@ -42,11 +21,11 @@
                           class="block mt-1 w-full text-sm rounded-xl border-gray-300 focus:border-village-primary focus:ring-village-primary" 
                           type="email" 
                           name="email" 
-                          :value="old('email', 'admin@desakampungbaru.id')" 
+                          :value="old('email')" 
                           required 
                           autofocus 
                           autocomplete="username" 
-                          placeholder="admin@desakampungbaru.id" />
+                          placeholder="nama@desakampungbaru.id" />
             <x-input-error :messages="$errors->get('email')" class="mt-2 text-xs font-medium text-red-600" />
         </div>
 
@@ -101,12 +80,6 @@
     </form>
 
     <script>
-        function fillAdminCredentials() {
-            document.getElementById('email').value = 'admin@desakampungbaru.id';
-            document.getElementById('password').value = 'password';
-            document.getElementById('password').focus();
-        }
-
         function togglePasswordVisibility() {
             const pwd = document.getElementById('password');
             if (pwd.type === 'password') {

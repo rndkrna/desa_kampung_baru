@@ -368,7 +368,7 @@
                         </div>
                         <input type="file" 
                                name="logo" 
-                               accept="image/jpeg,image/png,image/webp,image/svg+xml"
+                               accept="image/jpeg,image/png,image/webp"
                                @change="const f = $el.files[0]; if(f) logoPreview = URL.createObjectURL(f)"
                                class="text-xs text-village-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-village-primary file:text-white cursor-pointer w-full">
                     </div>

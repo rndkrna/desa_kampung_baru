@@ -39,44 +39,44 @@ class NewsCategoryController extends Controller
             ->with('success', "Kategori '{$category->nama}' berhasil ditambahkan.");
     }
 
-    public function update(UpdateNewsCategoryRequest $request, NewsCategory $newsCategory): RedirectResponse
+    public function update(UpdateNewsCategoryRequest $request, NewsCategory $category): RedirectResponse
     {
-        $oldName = $newsCategory->nama;
+        $oldName = $category->nama;
         $slug = Str::slug($request->nama);
 
-        if ($newsCategory->nama !== $request->nama) {
+        if ($category->nama !== $request->nama) {
             $count = NewsCategory::where('slug', 'like', "{$slug}%")
-                ->where('id', '!=', $newsCategory->id)
+                ->where('id', '!=', $category->id)
                 ->count();
             if ($count > 0) {
                 $slug .= '-' . ($count + 1);
             }
         } else {
-            $slug = $newsCategory->slug;
+            $slug = $category->slug;
         }
 
-        $newsCategory->update([
+        $category->update([
             'nama'      => $request->nama,
             'slug'      => $slug,
             'deskripsi' => $request->deskripsi,
         ]);
 
-        AuditLog::record('update', $newsCategory, "Memperbarui kategori berita '{$oldName}' menjadi '{$newsCategory->nama}'");
+        AuditLog::record('update', $category, "Memperbarui kategori berita '{$oldName}' menjadi '{$category->nama}'");
 
         return redirect()->route('admin.news-categories.index')
-            ->with('success', "Kategori '{$newsCategory->nama}' berhasil diperbarui.");
+            ->with('success', "Kategori '{$category->nama}' berhasil diperbarui.");
     }
 
-    public function destroy(NewsCategory $newsCategory): RedirectResponse
+    public function destroy(NewsCategory $category): RedirectResponse
     {
-        if ($newsCategory->news()->count() > 0) {
+        if ($category->news()->count() > 0) {
             return redirect()->route('admin.news-categories.index')
-                ->with('error', "Kategori '{$newsCategory->nama}' tidak dapat dihapus karena masih memuat {$newsCategory->news()->count()} artikel berita.");
+                ->with('error', "Kategori '{$category->nama}' tidak dapat dihapus karena masih memuat {$category->news()->count()} artikel berita.");
         }
 
-        $name = $newsCategory->nama;
-        AuditLog::record('delete', $newsCategory, "Menghapus kategori berita '{$name}'");
-        $newsCategory->delete();
+        $name = $category->nama;
+        AuditLog::record('delete', $category, "Menghapus kategori berita '{$name}'");
+        $category->delete();
 
         return redirect()->route('admin.news-categories.index')
             ->with('success', "Kategori '{$name}' berhasil dihapus.");

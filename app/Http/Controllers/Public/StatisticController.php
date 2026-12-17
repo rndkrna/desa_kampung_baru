@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\PopulationStatistic;
+use App\Models\VillageProfile;
 use Illuminate\View\View;
 
 class StatisticController extends Controller
@@ -13,6 +14,7 @@ class StatisticController extends Controller
      */
     public function index(): View
     {
+        $profile = VillageProfile::current();
         $statistics = PopulationStatistic::latestRecord()->first();
 
         // Data JSON siap untuk Chart.js di Blade
@@ -41,6 +43,7 @@ class StatisticController extends Controller
         ];
 
         return view('public.statistic.index', compact(
+            'profile',
             'statistics',
             'chartGender',
             'chartUsia',

@@ -40,7 +40,7 @@
                             </h2>
                         </div>
                         @if($latestBudget->file_pdf)
-                            <a href="{{ asset('storage/' . $latestBudget->file_pdf) }}" target="_blank" class="btn bg-village-accent text-village-dark font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 hover:brightness-110 shadow shrink-0">
+                            <a href="{{ asset('storage/' . $latestBudget->file_pdf) }}" target="_blank" rel="noopener noreferrer" class="btn bg-village-accent text-village-dark font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 hover:brightness-110 shadow shrink-0">
                                 <i data-lucide="download" class="w-4 h-4"></i>
                                 <span>Unduh PDF Resmi</span>
                             </a>
@@ -90,9 +90,9 @@
         <div data-reveal>
             <div class="border-b border-village-border pb-4 mb-8">
                 <span class="badge-green mb-1">Arsip APBDes</span>
-                <h3 class="font-heading font-extrabold text-2xl text-village-primary">
+                <h2 class="font-heading font-extrabold text-2xl text-village-primary">
                     Riwayat Laporan Keuangan Desa
-                </h3>
+                </h2>
                 <p class="text-village-muted text-sm mt-1">
                     Daftar laporan APBDes tahunan yang telah diverifikasi dan disahkan dalam musyawarah desa.
                 </p>
@@ -121,7 +121,7 @@
 
                         <div class="flex items-center gap-3 shrink-0">
                             @if($report->file_pdf)
-                                <a href="{{ asset('storage/' . $report->file_pdf) }}" target="_blank" class="btn-outline text-xs py-2 px-3.5 rounded-lg flex items-center gap-1.5">
+                                <a href="{{ asset('storage/' . $report->file_pdf) }}" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs py-2 px-3.5 rounded-lg flex items-center gap-1.5">
                                     <i data-lucide="file-text" class="w-4 h-4"></i>
                                     <span>Unduh PDF</span>
                                 </a>

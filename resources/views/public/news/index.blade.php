@@ -14,21 +14,35 @@
 </section>
 
 <section class="max-w-6xl mx-auto px-4 py-10">
-    {{-- Filter Kategori --}}
-    @if($categories->count())
-    <div class="flex flex-wrap gap-2 mb-8">
-        <a href="{{ route('news.index') }}"
-           class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors {{ !request('kategori') ? 'bg-village-primary text-white border-village-primary' : 'border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
-            Semua
-        </a>
-        @foreach($categories as $cat)
-        <a href="{{ route('news.index', ['kategori' => $cat->slug]) }}"
-           class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors {{ request('kategori') === $cat->slug ? 'bg-village-primary text-white border-village-primary' : 'border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
-            {{ $cat->nama }}
-        </a>
-        @endforeach
+    {{-- Filter Kategori & Pencarian --}}
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        @if($categories->count())
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('news.index', request()->only('q')) }}"
+               class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors {{ !request('kategori') ? 'bg-village-primary text-white border-village-primary' : 'border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
+                Semua
+            </a>
+            @foreach($categories as $cat)
+            <a href="{{ route('news.index', array_filter(['kategori' => $cat->slug, 'q' => request('q')])) }}"
+               class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors {{ request('kategori') === $cat->slug ? 'bg-village-primary text-white border-village-primary' : 'border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
+                {{ $cat->nama }}
+            </a>
+            @endforeach
+        </div>
+        @endif
+
+        <form method="GET" action="{{ route('news.index') }}" class="flex gap-2">
+            @if(request('kategori'))
+                <input type="hidden" name="kategori" value="{{ request('kategori') }}">
+            @endif
+            <label for="search-news" class="sr-only">Cari berita desa</label>
+            <input id="search-news" type="search" name="q" value="{{ request('q') }}" placeholder="Cari berita..."
+                   class="border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
+            <button type="submit" class="px-4 py-2 bg-village-primary text-white rounded-xl text-sm font-medium hover:bg-village-secondary transition-colors">
+                Cari
+            </button>
+        </form>
     </div>
-    @endif
 
     {{-- News Grid --}}
     @if($newsList->count())
@@ -38,6 +52,8 @@
             <a href="{{ route('news.show', $article->slug) }}" class="block aspect-[16/9] overflow-hidden">
                 @if($article->foto_utama)
                 <img src="{{ Storage::url($article->foto_utama) }}" alt="{{ $article->judul }}"
+                     onerror="this.onerror=null; this.src='{{ asset('images/default-news.jpg') }}';"
+                     loading="lazy"
                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                 @else
                 <div class="w-full h-full bg-village-primary/10 flex items-center justify-center">

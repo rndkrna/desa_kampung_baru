@@ -104,7 +104,7 @@
                         <div class="flex items-center gap-4 pt-4 flex-wrap">
                             <a href="{{ url('/transparansi') }}" class="btn bg-village-accent text-village-dark hover:brightness-110 shadow-lg px-6 py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base flex items-center gap-2 transition-all">
                                 <i data-lucide="pie-chart" class="w-5 h-5"></i>
-                                <span>Lihat APBDes 2026</span>
+                                <span>Lihat APBDes {{ $budget?->tahun_anggaran ?? date('Y') }}</span>
                             </a>
                             <a href="{{ url('/aspirasi') }}" class="btn border-2 border-white/80 text-white hover:bg-white hover:text-village-primary px-6 py-3.5 rounded-xl font-heading font-semibold text-sm sm:text-base flex items-center gap-2 transition-all">
                                 <i data-lucide="message-square" class="w-5 h-5"></i>
@@ -425,6 +425,7 @@
                                 <img
                                     src="{{ asset('storage/' . $item->foto_utama) }}"
                                     alt="{{ $item->judul }}"
+                                    onerror="this.onerror=null; this.src='{{ asset('images/default-news.jpg') }}';"
                                     loading="lazy"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-350"
                                 >
@@ -504,7 +505,10 @@
                     <div class="relative shrink-0">
                         <div class="w-32 h-40 sm:w-36 sm:h-44 rounded-2xl overflow-hidden border-4 border-white shadow-card-hover bg-village-primary/10">
                             @if($profile?->foto_kades)
-                                <img src="{{ asset('storage/' . $profile->foto_kades) }}" alt="{{ $profile->nama_kades }}" class="w-full h-full object-cover">
+                                <img src="{{ asset('storage/' . $profile->foto_kades) }}"
+                                     alt="{{ $profile->nama_kades ?: 'Kepala Desa Kampung Baru' }}"
+                                     onerror="this.onerror=null; this.src='{{ asset('images/default-avatar.png') }}';"
+                                     class="w-full h-full object-cover">
                             @else
                                 <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-village-primary to-village-secondary text-white">
                                     <i data-lucide="user" class="w-14 h-14 text-village-accent"></i>
@@ -538,7 +542,7 @@
                 <!-- Kutipan Sambutan -->
                 <div class="relative pl-6 border-l-2 border-village-accent/60 italic text-village-dark text-sm sm:text-base leading-relaxed space-y-3">
                     @if($profile?->sambutan_kades)
-                        {!! Str::limit($profile->sambutan_kades, 420) !!}
+                        <p>{{ \App\Helpers\HtmlSanitizer::excerpt($profile->sambutan_kades, 420) }}</p>
                     @else
                         <p>
                             "Selamat datang di website resmi Pemerintah Desa Kampung Baru. Website ini kami hadirkan sebagai wujud transparansi, pelayanan yang prima, dan jembatan aspirasi bagi seluruh masyarakat."
@@ -617,7 +621,7 @@
                 <!-- Footer Card Agenda -->
                 <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-village-muted">
                     <span>Diperbarui oleh Bagian Umum</span>
-                    <a href="{{ url('/berita') }}" class="font-semibold text-village-primary hover:underline flex items-center gap-1">
+                    <a href="{{ route('events.index') }}" class="font-semibold text-village-primary hover:underline flex items-center gap-1">
                         <span>Lihat Semua Agenda</span>
                         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                     </a>
@@ -664,6 +668,7 @@
                                 <img
                                     src="{{ asset('storage/' . $item->foto) }}"
                                     alt="{{ $item->nama_usaha }}"
+                                    onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
                                     loading="lazy"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-350"
                                 >
@@ -831,37 +836,47 @@
             </a>
         </div>
 
-        <!-- Grid 8 Foto Galeri (GLightbox support) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            @php
-                $samplePhotos = [
-                    ['title' => 'Musrenbangdes Penetapan RKPDes', 'cat' => 'Pemerintahan'],
-                    ['title' => 'Pengecoran Rabat Beton Sukamaju', 'cat' => 'Pembangunan'],
-                    ['title' => 'Pelayanan Posyandu Balita & Lansia', 'cat' => 'Kesehatan'],
-                    ['title' => 'Panen Raya Padi Organik Gapoktan', 'cat' => 'Pertanian'],
-                    ['title' => 'Peringatan Hari Kemerdekaan Desa', 'cat' => 'Kebudayaan'],
-                    ['title' => 'Kerja Bakti Saluran Irigasi Blok Barat', 'cat' => 'Gotong Royong'],
-                    ['title' => 'Pelatihan Digital Marketing UMKM', 'cat' => 'Ekonomi'],
-                    ['title' => 'Penyaluran Bantuan Sosial Warga', 'cat' => 'Sosial'],
-                ];
-            @endphp
+        <!-- Grid Foto Galeri dari Database (GLightbox support) -->
+        @php
+            $galleryCards = collect();
+            foreach ($galleries as $album) {
+                $firstItem = $album->items->first();
+                $imgPath = $firstItem?->path_foto ?: $album->foto_sampul;
+                if ($imgPath) {
+                    $galleryCards->push([
+                        'url'   => asset('storage/' . $imgPath),
+                        'title' => $firstItem?->caption ?: $album->nama_album,
+                        'album' => $album->nama_album,
+                        'href'  => route('gallery.show', $album->slug),
+                    ]);
+                }
+                if ($galleryCards->count() >= 8) break;
+            }
+        @endphp
 
-            @foreach($samplePhotos as $idx => $photo)
+        @if($galleryCards->isNotEmpty())
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            @foreach($galleryCards as $photo)
                 <a
-                    href="{{ asset('images/gallery-' . ($idx + 1) . '.jpg') }}"
+                    href="{{ $photo['url'] }}"
                     class="glightbox group relative aspect-square rounded-2xl overflow-hidden bg-village-primary/10 block shadow-sm border border-village-border"
                     data-gallery="desa-gallery"
                     data-title="{{ $photo['title'] }}"
-                    data-description="Dokumentasi resmi Pemerintah Desa Kampung Baru"
+                    data-description="{{ $photo['album'] }}"
                 >
-                    <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-village-primary/80 to-village-secondary text-white p-4 text-center group-hover:scale-105 transition-transform duration-350">
-                        <i data-lucide="image" class="w-8 h-8 text-village-accent mb-2"></i>
-                        <span class="text-xs font-heading font-bold text-white line-clamp-2">{{ $photo['title'] }}</span>
-                        <span class="text-[10px] text-white/70 mt-1 uppercase tracking-wider">{{ $photo['cat'] }}</span>
+                    <img src="{{ $photo['url'] }}"
+                         alt="{{ $photo['title'] }}"
+                         onerror="this.onerror=null; this.src='{{ asset('images/default-gallery.jpg') }}';"
+                         loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-350">
+
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 text-white">
+                        <span class="text-xs font-heading font-bold line-clamp-1 block">{{ $photo['title'] }}</span>
+                        <span class="text-[10px] text-white/80 line-clamp-1 block">{{ $photo['album'] }}</span>
                     </div>
 
                     <!-- Overlay Hover Icon -->
-                    <div class="absolute inset-0 bg-village-primary/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-250">
+                    <div class="absolute inset-0 bg-village-primary/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-250">
                         <div class="w-10 h-10 rounded-full bg-village-accent text-village-dark flex items-center justify-center shadow-lg">
                             <i data-lucide="zoom-in" class="w-5 h-5"></i>
                         </div>
@@ -869,6 +884,16 @@
                 </a>
             @endforeach
         </div>
+        @else
+        <div class="card p-10 text-center border border-village-border text-village-muted">
+            <i data-lucide="images" class="w-10 h-10 mx-auto text-gray-300 mb-2"></i>
+            <p class="text-sm font-medium">Dokumentasi kegiatan desa akan segera ditampilkan di sini.</p>
+            <a href="{{ route('gallery.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-village-primary hover:underline mt-2">
+                <span>Kunjungi Halaman Galeri</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+        @endif
     </div>
 </section>
 
@@ -899,7 +924,7 @@
                 data-lng="{{ $profile?->longitude ?? 97.963135 }}"
                 data-zoom="{{ $profile?->zoom_level ?? 15 }}"
                 data-label="{{ $profile?->nama_desa ?? 'Kantor Desa Kampung Baru' }}"
-                data-facilities='@json($facilities)'
+                data-facilities='@json($facilities, JSON_HEX_APOS | JSON_HEX_QUOT)'
                 class="w-full h-[420px] sm:h-[480px] rounded-xl z-10"
             ></div>
         </div>

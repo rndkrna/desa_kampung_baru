@@ -68,9 +68,10 @@ class UserController extends Controller
         ]);
 
         $user = User::create([
-            'name'     => $validated['name'],
-            'email'    => $validated['email'],
-            'password' => Hash::make($validated['password']),
+            'name'              => $validated['name'],
+            'email'             => $validated['email'],
+            'password'          => Hash::make($validated['password']),
+            'email_verified_at' => now(),
         ]);
 
         $user->assignRole($validated['role']);
@@ -109,9 +110,14 @@ class UserController extends Controller
             'role'     => 'required|string|exists:roles,name',
         ]);
 
-        // Proteksi: Super admin tidak boleh mendowngrade rolenya sendiri jika hanya tersisa 1
-        if (auth()->id() === $user->id && $validated['role'] !== 'super_admin' && $user->hasRole('super_admin')) {
-            return back()->withErrors(['role' => 'Anda tidak dapat menghapus hak akses Super Admin dari akun Anda sendiri.']);
+        // Proteksi: Super admin terakhir tidak boleh didowngrade
+        if ($user->hasRole('super_admin') && $validated['role'] !== 'super_admin') {
+            if (auth()->id() === $user->id) {
+                return back()->withErrors(['role' => 'Anda tidak dapat menghapus hak akses Super Admin dari akun Anda sendiri.']);
+            }
+            if (User::role('super_admin')->count() <= 1) {
+                return back()->withErrors(['role' => 'Minimal harus ada satu pengguna dengan peran Super Admin.']);
+            }
         }
 
         $dataToUpdate = [
@@ -145,6 +151,10 @@ class UserController extends Controller
 
         if (auth()->id() === $user->id) {
             return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+        }
+
+        if ($user->hasRole('super_admin') && User::role('super_admin')->count() <= 1) {
+            return back()->with('error', 'Tidak dapat menghapus Super Admin terakhir di sistem.');
         }
 
         $userName = $user->name;

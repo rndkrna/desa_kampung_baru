@@ -83,7 +83,7 @@
             <div class="card p-6 sm:p-8 border border-village-border">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary">Proporsi Jenis Kelamin</h3>
+                        <h2 class="font-heading font-bold text-lg text-village-primary">Proporsi Jenis Kelamin</h2>
                         <p class="text-xs text-village-muted">Perbandingan jumlah warga pria dan wanita</p>
                     </div>
                     <i data-lucide="pie-chart" class="w-5 h-5 text-village-secondary"></i>
@@ -97,7 +97,7 @@
             <div class="card p-6 sm:p-8 border border-village-border">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary">Piramida Kelompok Usia</h3>
+                        <h2 class="font-heading font-bold text-lg text-village-primary">Piramida Kelompok Usia</h2>
                         <p class="text-xs text-village-muted">Rentang usia produktif dan non-produktif</p>
                     </div>
                     <i data-lucide="bar-chart-2" class="w-5 h-5 text-village-secondary"></i>
@@ -111,7 +111,7 @@
             <div class="card p-6 sm:p-8 border border-village-border">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary">Tingkat Pendidikan Terakhir</h3>
+                        <h2 class="font-heading font-bold text-lg text-village-primary">Tingkat Pendidikan Terakhir</h2>
                         <p class="text-xs text-village-muted">Jenjang pendidikan masyarakat terdata</p>
                     </div>
                     <i data-lucide="graduation-cap" class="w-5 h-5 text-village-secondary"></i>
@@ -125,7 +125,7 @@
             <div class="card p-6 sm:p-8 border border-village-border">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary">Mata Pencaharian & Profesi</h3>
+                        <h2 class="font-heading font-bold text-lg text-village-primary">Mata Pencaharian & Profesi</h2>
                         <p class="text-xs text-village-muted">Komposisi bidang pekerjaan warga desa</p>
                     </div>
                     <i data-lucide="briefcase" class="w-5 h-5 text-village-secondary"></i>
@@ -143,7 +143,7 @@
                 <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
             <div class="text-xs sm:text-sm text-emerald-950 space-y-1">
-                <h4 class="font-heading font-bold text-emerald-900">Keterbukaan Data & Perlindungan Privasi (UU PDP)</h4>
+                <h2 class="font-heading font-bold text-emerald-900 text-base">Keterbukaan Data & Perlindungan Privasi (UU PDP)</h2>
                 <p>
                     Seluruh data yang dipublikasikan pada halaman ini merupakan data agregat murni hasil rekapitulasi statistik resmi. Pemerintah Desa Kampung Baru tidak mempublikasikan identitas pribadi (seperti NIK, nomor KK, nomor kontak, maupun alamat rumah warga) demi menjunjung tinggi kerahasiaan dan privasi masyarakat.
                 </p>

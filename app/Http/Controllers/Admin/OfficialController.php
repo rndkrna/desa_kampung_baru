@@ -69,7 +69,7 @@ class OfficialController extends Controller
             'foto.max'          => 'Ukuran foto maksimal 2MB.',
         ]);
 
-        $validated['is_active'] = $request->boolean('is_active', true);
+        $validated['is_active'] = $request->boolean('is_active');
         $validated['urutan_tampil'] = $validated['urutan_tampil'] ?? ((Official::max('urutan_tampil') ?? 0) + 1);
 
         if ($request->hasFile('foto')) {

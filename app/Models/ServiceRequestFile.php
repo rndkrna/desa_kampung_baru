@@ -41,7 +41,10 @@ class ServiceRequestFile extends Model
      */
     public function downloadUrl(): string
     {
-        return route('admin.service-requests.download-file', $this->id);
+        return route('admin.service-requests.file.download', [
+            'request' => $this->service_request_id,
+            'file'    => $this->id,
+        ]);
     }
 
     public function getFormattedSizeAttribute(): string

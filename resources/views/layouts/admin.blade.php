@@ -12,9 +12,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Leaflet & Chart.js -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-
     <!-- Scripts & Styles via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -82,75 +79,97 @@
                     </a>
                 </div>
 
+                @php
+                    $authUser = auth()->user();
+                @endphp
+
                 <!-- Grup 2: Kelola Informasi Desa -->
+                @if($authUser?->hasAnyPermission(['kelola-profil-desa', 'kelola-pejabat', 'kelola-berita', 'kelola-agenda', 'kelola-galeri']))
                 <div>
                     <span class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-2">Konten & Informasi</span>
                     <div class="space-y-1">
-                        <a href="{{ url('/admin/profil') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @if($authUser->can('kelola-profil-desa'))
+                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.profile.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="building-2" class="w-4 h-4 text-emerald-300"></i>
                             <span>Profil Desa</span>
                         </a>
-                        <a href="{{ url('/admin/pejabat') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @endif
+                        @if($authUser->can('kelola-pejabat'))
+                        <a href="{{ route('admin.officials.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.officials.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="users" class="w-4 h-4 text-emerald-300"></i>
                             <span>Pemerintahan</span>
                         </a>
-                        <a href="{{ url('/admin/berita') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @endif
+                        @if($authUser->can('kelola-berita'))
+                        <a href="{{ route('admin.news.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.news.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="newspaper" class="w-4 h-4 text-emerald-300"></i>
                             <span>Berita & Artikel</span>
                         </a>
-                        <a href="{{ url('/admin/kategori-berita') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.news-categories.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.news-categories.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="tag" class="w-4 h-4 text-emerald-300"></i>
                             <span>Kategori Berita</span>
                         </a>
-                        <a href="{{ url('/admin/agenda') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @endif
+                        @if($authUser->can('kelola-agenda'))
+                        <a href="{{ route('admin.events.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.events.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="calendar" class="w-4 h-4 text-emerald-300"></i>
                             <span>Agenda Kegiatan</span>
                         </a>
-                        <a href="{{ url('/admin/galeri') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @endif
+                        @if($authUser->can('kelola-galeri'))
+                        <a href="{{ route('admin.galleries.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.galleries.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="image" class="w-4 h-4 text-emerald-300"></i>
                             <span>Galeri Foto</span>
                         </a>
+                        @endif
                     </div>
                 </div>
+                @endif
 
                 <!-- Grup 3: Transparansi & Data -->
+                @if($authUser?->hasAnyPermission(['kelola-statistik', 'kelola-apbdes', 'kelola-profil-desa', 'moderasi-lapak']))
                 <div>
                     <span class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-2">Transparansi Data</span>
                     <div class="space-y-1">
-                        <a href="{{ url('/admin/statistik') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @if($authUser->can('kelola-statistik'))
+                        <a href="{{ route('admin.statistics.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.statistics.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="bar-chart-3" class="w-4 h-4 text-village-accent"></i>
                             <span>Data Statistik</span>
                         </a>
-                        <a href="{{ route('admin.budget.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @endif
+                        @if($authUser->can('kelola-apbdes'))
+                        <a href="{{ route('admin.budget.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.budget.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="landmark" class="w-4 h-4 text-village-accent"></i>
                             <span>Laporan APBDes</span>
                         </a>
-                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-village-accent"></i>
-                            <span>Peta & Fasilitas</span>
-                        </a>
-                        <a href="{{ route('admin.market-listings.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @endif
+                        @if($authUser->can('moderasi-lapak'))
+                        <a href="{{ route('admin.market-listings.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.market-listings.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="store" class="w-4 h-4 text-village-accent"></i>
                             <span>Lapak Warga</span>
                         </a>
+                        @endif
                     </div>
                 </div>
+                @endif
 
                 <!-- Grup 4: Layanan & Warga (Dengan Badge Counter) -->
+                @if($authUser?->hasAnyPermission(['kelola-layanan', 'proses-pengajuan-layanan', 'kelola-aspirasi']))
                 <div>
                     <span class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-2">Pelayanan Publik</span>
                     <div class="space-y-1">
-                        <a href="{{ route('admin.admin-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @if($authUser->can('kelola-layanan'))
+                        <a href="{{ route('admin.admin-services.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.admin-services.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="clipboard-list" class="w-4 h-4 text-blue-300"></i>
                             <span>Katalog Layanan</span>
                         </a>
+                        @endif
 
+                        @if($authUser->can('proses-pengajuan-layanan'))
                         @php
                             $pendingReqCount = \App\Models\ServiceRequest::where('status', 'diajukan')->count();
-                            $newAspCount = \App\Models\Aspiration::where('status', 'baru')->count();
                         @endphp
-
-                        <a href="{{ route('admin.service-requests.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        <a href="{{ route('admin.service-requests.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.service-requests.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="inbox" class="w-4 h-4 text-blue-300"></i>
                                 <span>Pengajuan Surat</span>
@@ -161,8 +180,13 @@
                                 </span>
                             @endif
                         </a>
+                        @endif
 
-                        <a href="{{ route('admin.aspirations.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @if($authUser->can('kelola-aspirasi'))
+                        @php
+                            $newAspCount = \App\Models\Aspiration::where('status', 'baru')->count();
+                        @endphp
+                        <a href="{{ route('admin.aspirations.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.aspirations.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="message-square" class="w-4 h-4 text-rose-300"></i>
                                 <span>Aspirasi Warga</span>
@@ -173,29 +197,35 @@
                                 </span>
                             @endif
                         </a>
+                        @endif
                     </div>
                 </div>
+                @endif
 
                 <!-- Grup 5: Sistem & Konfigurasi -->
+                @if($authUser?->hasRole('super_admin') || $authUser?->can('kelola-profil-desa'))
                 <div>
                     <span class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-2">Sistem</span>
                     <div class="space-y-1">
-                        @if(auth()->user()?->hasRole('super_admin'))
-                            <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @if($authUser?->hasRole('super_admin'))
+                            <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.users.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                                 <i data-lucide="shield-check" class="w-4 h-4 text-purple-300"></i>
                                 <span>Pengguna & Role</span>
                             </a>
+                            <a href="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.audit-logs.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                                <i data-lucide="activity" class="w-4 h-4 text-gray-300"></i>
+                                <span>Log Aktivitas</span>
+                            </a>
                         @endif
-                        <a href="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
-                            <i data-lucide="activity" class="w-4 h-4 text-gray-300"></i>
-                            <span>Log Aktivitas</span>
-                        </a>
-                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                        @if($authUser?->can('kelola-profil-desa'))
+                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.profile.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <i data-lucide="settings" class="w-4 h-4 text-gray-300"></i>
                             <span>Pengaturan Desa</span>
                         </a>
+                        @endif
                     </div>
                 </div>
+                @endif
 
             </nav>
 

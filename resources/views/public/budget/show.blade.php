@@ -45,7 +45,7 @@
         <!-- Keterangan Tambahan -->
         @if($budget->keterangan)
             <div class="card p-8 border border-village-border">
-                <h3 class="font-heading font-bold text-lg text-village-primary mb-3">Catatan & Penjelasan Anggaran</h3>
+                <h2 class="font-heading font-bold text-lg text-village-primary mb-3">Catatan & Penjelasan Anggaran</h2>
                 <div class="prose-desa text-sm sm:text-base leading-relaxed">
                     <p>{{ $budget->keterangan }}</p>
                 </div>
@@ -59,7 +59,7 @@
                 <span>Kembali ke Daftar APBDes</span>
             </a>
             @if($budget->file_pdf)
-                <a href="{{ asset('storage/' . $budget->file_pdf) }}" target="_blank" class="btn-primary text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-1.5">
+                <a href="{{ asset('storage/' . $budget->file_pdf) }}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center gap-1.5">
                     <i data-lucide="download" class="w-4 h-4"></i>
                     <span>Unduh Dokumen PDF</span>
                 </a>

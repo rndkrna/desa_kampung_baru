@@ -50,7 +50,7 @@ class VillageProfileController extends Controller
             'latitude'          => 'nullable|numeric|between:-90,90',
             'longitude'         => 'nullable|numeric|between:-180,180',
             'zoom_level'        => 'nullable|integer|between:1,20',
-            'logo'              => 'nullable|image|mimes:jpeg,jpg,png,webp,svg|max:2048',
+            'logo'              => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
             'foto_kantor'       => 'nullable|image|mimes:jpeg,jpg,png,webp|max:3072',
             'foto_kades'        => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
         ], [
@@ -67,7 +67,11 @@ class VillageProfileController extends Controller
 
         // Upload Logo
         if ($request->hasFile('logo')) {
-            if ($profile->logo && Storage::disk('public')->exists($profile->logo)) {
+            if (
+                $profile->logo
+                && $profile->logo !== 'logo/logo-aceh-singkil.png'
+                && Storage::disk('public')->exists($profile->logo)
+            ) {
                 Storage::disk('public')->delete($profile->logo);
             }
             $validated['logo'] = $request->file('logo')->store('profile', 'public');

@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class BudgetReportController extends Controller
 {
@@ -56,7 +57,7 @@ class BudgetReportController extends Controller
             'file_pdf.max'            => 'Ukuran PDF maksimal 10MB.',
         ]);
 
-        $validated['is_published'] = $request->boolean('is_published', true);
+        $validated['is_published'] = $request->boolean('is_published');
         $validated['pembiayaan'] = $validated['pembiayaan'] ?? 0;
         $validated['realisasi_persen'] = $validated['realisasi_persen'] ?? 0;
 
@@ -134,6 +135,25 @@ class BudgetReportController extends Controller
 
         return redirect()->route('admin.budget.index')
             ->with('success', "Laporan APBDes TA {$tahun} berhasil dihapus.");
+    }
+
+    /**
+     * Unduh Berkas PDF Laporan APBDes
+     */
+    public function downloadPdf(BudgetReport $budget): StreamedResponse
+    {
+        abort_unless(
+            $budget->file_pdf && Storage::disk('public')->exists($budget->file_pdf),
+            404,
+            'Berkas PDF APBDes tidak ditemukan.'
+        );
+
+        AuditLog::record('download_file', $budget, "Mengunduh PDF APBDes TA {$budget->tahun_anggaran}");
+
+        return Storage::disk('public')->download(
+            $budget->file_pdf,
+            "APBDes-{$budget->tahun_anggaran}.pdf"
+        );
     }
 
     /**

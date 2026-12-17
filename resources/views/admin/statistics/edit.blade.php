@@ -76,6 +76,7 @@
                 ['name' => 'data_usia', 'label' => 'Data Usia', 'value' => json_encode($statistic->data_usia, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)],
                 ['name' => 'data_pendidikan', 'label' => 'Data Pendidikan', 'value' => json_encode($statistic->data_pendidikan, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)],
                 ['name' => 'data_pekerjaan', 'label' => 'Data Pekerjaan', 'value' => json_encode($statistic->data_pekerjaan, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)],
+                ['name' => 'data_agama', 'label' => 'Data Agama', 'value' => json_encode($statistic->data_agama, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)],
             ] as $field)
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">{{ $field['label'] }}</label>

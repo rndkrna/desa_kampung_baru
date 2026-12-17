@@ -1,26 +1,19 @@
 @extends('layouts.app')
 
 @section('head')
+    @php
+        $seoCover = $gallery->foto_sampul ?: $gallery->items->first()?->path_foto;
+    @endphp
     <x-seo :title="$gallery->nama_album"
             :description="$gallery->deskripsi ?? 'Galeri foto ' . $gallery->nama_album . ' — Desa Kampung Baru'"
-            :image="$gallery->items->count() ? Storage::url($gallery->items->first()->path) : null"/>
+            :image="$seoCover ? Storage::url($seoCover) : null"/>
 @endsection
-
-@push('scripts')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
-<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js" defer></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
-    });
-</script>
-@endpush
 
 @section('content')
 {{-- Hero breadcrumb --}}
 <section class="bg-village-primary text-white py-10">
     <div class="max-w-6xl mx-auto px-4">
-        <nav class="text-sm text-village-light/70 mb-3 flex gap-1">
+        <nav class="text-sm text-village-light/70 mb-3 flex gap-1" aria-label="Breadcrumb">
             <a href="{{ route('gallery.index') }}" class="hover:text-white">Galeri</a>
             <span>/</span>
             <span>{{ $gallery->nama_album }}</span>
@@ -40,15 +33,16 @@
         <div class="break-inside-avoid">
             <a href="{{ Storage::url($item->path_foto) }}"
                class="glightbox block overflow-hidden rounded-xl"
-               data-title="{{ $item->keterangan ?? $gallery->nama_album }}"
+               data-title="{{ $item->caption ?? $gallery->nama_album }}"
                data-gallery="gallery-{{ $gallery->id }}">
                 <img src="{{ Storage::url($item->path_foto) }}"
-                     alt="{{ $item->keterangan ?? 'Foto ' . ($loop->iteration) }}"
+                     alt="{{ $item->caption ?? 'Foto ' . ($loop->iteration) }}"
+                     onerror="this.onerror=null; this.src='{{ asset('images/default-gallery.jpg') }}';"
                      loading="lazy"
                      class="w-full object-cover hover:scale-105 transition-transform duration-300 rounded-xl">
             </a>
-            @if($item->keterangan)
-            <p class="text-xs text-gray-500 mt-1 px-1">{{ $item->keterangan }}</p>
+            @if($item->caption)
+            <p class="text-xs text-gray-500 mt-1 px-1">{{ $item->caption }}</p>
             @endif
         </div>
         @endforeach

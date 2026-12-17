@@ -62,13 +62,14 @@
     @if($news->foto_utama)
     <figure class="mb-8 rounded-2xl overflow-hidden">
         <img src="{{ Storage::url($news->foto_utama) }}" alt="{{ $news->judul }}"
+             onerror="this.onerror=null; this.src='{{ asset('images/default-news.jpg') }}';"
              class="w-full object-cover max-h-[480px]">
     </figure>
     @endif
 
     {{-- Content --}}
-    <div class="prose prose-lg prose-headings:text-village-primary max-w-none">
-        {!! $news->isi !!}
+    <div class="prose prose-lg prose-headings:text-village-primary max-w-none prose-desa">
+        {!! \App\Helpers\HtmlSanitizer::clean($news->isi) !!}
     </div>
 
     {{-- Tags / related --}}
@@ -92,6 +93,8 @@
                class="flex gap-4 bg-white rounded-xl border border-gray-100 p-4 hover:shadow-sm transition-shadow group">
                 @if($r->foto_utama)
                 <img src="{{ Storage::url($r->foto_utama) }}" alt="{{ $r->judul }}"
+                     onerror="this.onerror=null; this.src='{{ asset('images/default-news.jpg') }}';"
+                     loading="lazy"
                      class="w-20 h-20 object-cover rounded-lg flex-shrink-0">
                 @endif
                 <div>

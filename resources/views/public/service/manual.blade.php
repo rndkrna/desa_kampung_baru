@@ -568,24 +568,72 @@
 
     </div>
 
+    {{-- Katalog Layanan Desa dari Database --}}
+    @if(isset($services) && $services->count())
+    <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-gray-100">
+            <div>
+                <h2 class="text-xl font-bold text-gray-900">Daftar Layanan Administrasi Desa</h2>
+                <p class="text-xs text-gray-500 mt-1">Klik salah satu layanan untuk melihat persyaratan lengkap atau mengajukan secara online.</p>
+            </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach($services as $srv)
+            <a href="{{ route('services.show', $srv->slug) }}"
+               class="group p-4 rounded-xl border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all flex flex-col justify-between gap-3">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full {{ $srv->is_online ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700' }}">
+                            {{ $srv->is_online ? 'Tersedia Online' : 'Tatap Muka' }}
+                        </span>
+                        <span class="text-[11px] text-gray-500">{{ $srv->biaya ?? 'Gratis' }}</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900 group-hover:text-village-primary transition-colors">{{ $srv->nama_layanan }}</h3>
+                    @if($srv->deskripsi)
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-2">{{ $srv->deskripsi }}</p>
+                    @endif
+                </div>
+                <span class="text-xs font-semibold text-village-primary flex items-center gap-1">
+                    Lihat Persyaratan &rarr;
+                </span>
+            </a>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
     {{-- Call to action kontak Disdukcapil & Kantor Desa --}}
     <div class="bg-village-primary text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
             <h3 class="text-lg font-bold">Memerlukan Bantuan atau Informasi Tambahan?</h3>
             <p class="text-sm text-village-light/80 mt-1">
-                Kunjungi Kantor Desa Kampung Baru di Ketapang Indah pada jam kerja atau hubungi petugas pelayanan kami.
+                Kunjungi Kantor {{ $villageProfile?->nama_desa ?? 'Desa Kampung Baru' }} di {{ $villageProfile?->alamat_kantor ?? 'Ketapang Indah' }} pada jam kerja atau hubungi petugas pelayanan kami.
             </p>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-3 shrink-0 flex-wrap">
             <a href="{{ route('services.rekap') }}" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors border border-white/20">
                 Rekap & Lacak Tiket
             </a>
-            <a href="https://wa.me/6282165432100?text=Halo%20Admin%20Desa%20Kampung%20Baru,%20saya%20ingin%20bertanya%20syarat%20layanan"
-               target="_blank" rel="noopener"
+            @php
+                $waNumber = preg_replace('/[^0-9]/', '', $villageProfile?->whatsapp ?? '');
+                if ($waNumber && str_starts_with($waNumber, '0')) {
+                    $waNumber = '62' . substr($waNumber, 1);
+                }
+            @endphp
+            @if($waNumber)
+            <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Admin Desa Kampung Baru, saya ingin bertanya syarat layanan.') }}"
+               target="_blank" rel="noopener noreferrer"
                class="px-5 py-2.5 rounded-xl bg-village-accent hover:opacity-95 text-village-dark text-xs font-bold transition-all shadow-sm flex items-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Tanya via WhatsApp</span>
             </a>
+            @else
+            <a href="{{ route('contact.index') }}"
+               class="px-5 py-2.5 rounded-xl bg-village-accent hover:opacity-95 text-village-dark text-xs font-bold transition-all shadow-sm flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <span>Hubungi Kantor Desa</span>
+            </a>
+            @endif
         </div>
     </div>
 </section>
