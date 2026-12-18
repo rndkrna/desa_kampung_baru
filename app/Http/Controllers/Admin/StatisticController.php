@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\CsvImportHelper;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\PopulationStatistic;
@@ -171,26 +172,28 @@ class StatisticController extends Controller
             'csv_file.mimes'    => 'Berkas harus berformat .csv.',
         ]);
 
-        $handle = fopen($request->file('csv_file')->getRealPath(), 'r');
+        $path = $request->file('csv_file')->getRealPath();
+        $delimiter = CsvImportHelper::detectDelimiter($path);
+        $handle = fopen($path, 'r');
         if (!$handle) {
             return back()->with('error', 'Gagal membaca berkas CSV.');
         }
 
-        $header = fgetcsv($handle);
+        $header = fgetcsv($handle, 0, $delimiter);
         if (!$header) {
             fclose($handle);
             return back()->with('error', 'Berkas CSV kosong.');
         }
 
-        $header = array_map(fn ($h) => strtolower(trim((string) preg_replace('/^\xEF\xBB\xBF/', '', $h))), $header);
+        $header = CsvImportHelper::normalizeHeaders($header);
         $imported = 0;
 
-        while (($data = fgetcsv($handle)) !== false) {
-            if (count($data) < 5) {
+        while (($data = fgetcsv($handle, 0, $delimiter)) !== false) {
+            if (count($data) < 2) {
                 continue;
             }
             $row = array_combine($header, array_pad($data, count($header), null));
-            $periode = trim((string) ($row['periode'] ?? ''));
+            $periode = trim((string) CsvImportHelper::getByAliases($row, ['periode', 'bulan', 'periode_data'], ''));
             if (!preg_match('/^\d{4}-\d{2}$/', $periode)) {
                 continue;
             }
@@ -198,11 +201,11 @@ class StatisticController extends Controller
             PopulationStatistic::updateOrCreate(
                 ['periode' => $periode],
                 [
-                    'total_penduduk' => max(0, (int) ($row['total_penduduk'] ?? 0)),
-                    'total_kk'       => max(0, (int) ($row['total_kk'] ?? 0)),
-                    'laki_laki'      => max(0, (int) ($row['laki_laki'] ?? 0)),
-                    'perempuan'      => max(0, (int) ($row['perempuan'] ?? 0)),
-                    'sumber_data'    => trim((string) ($row['sumber_data'] ?? '')) ?: null,
+                    'total_penduduk' => max(0, (int) CsvImportHelper::getByAliases($row, ['total_penduduk', 'penduduk', 'jumlah_penduduk'], 0)),
+                    'total_kk'       => max(0, (int) CsvImportHelper::getByAliases($row, ['total_kk', 'kk', 'kepala_keluarga'], 0)),
+                    'laki_laki'      => max(0, (int) CsvImportHelper::getByAliases($row, ['laki_laki', 'pria', 'l'], 0)),
+                    'perempuan'      => max(0, (int) CsvImportHelper::getByAliases($row, ['perempuan', 'wanita', 'p'], 0)),
+                    'sumber_data'    => trim((string) CsvImportHelper::getByAliases($row, ['sumber_data', 'sumber'], '')) ?: null,
                     'updated_by'     => Auth::user()->name ?? 'Admin',
                 ]
             );

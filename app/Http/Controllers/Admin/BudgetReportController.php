@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\CsvImportHelper;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\BudgetReport;
@@ -142,15 +143,18 @@ class BudgetReportController extends Controller
      */
     public function downloadPdf(BudgetReport $budget): StreamedResponse
     {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('public');
+
         abort_unless(
-            $budget->file_pdf && Storage::disk('public')->exists($budget->file_pdf),
+            $budget->file_pdf && $disk->exists($budget->file_pdf),
             404,
             'Berkas PDF APBDes tidak ditemukan.'
         );
 
         AuditLog::record('download_file', $budget, "Mengunduh PDF APBDes TA {$budget->tahun_anggaran}");
 
-        return Storage::disk('public')->download(
+        return $disk->download(
             $budget->file_pdf,
             "APBDes-{$budget->tahun_anggaran}.pdf"
         );
@@ -203,26 +207,28 @@ class BudgetReportController extends Controller
             'csv_file.mimes'    => 'Berkas harus berformat .csv.',
         ]);
 
-        $handle = fopen($request->file('csv_file')->getRealPath(), 'r');
+        $path = $request->file('csv_file')->getRealPath();
+        $delimiter = CsvImportHelper::detectDelimiter($path);
+        $handle = fopen($path, 'r');
         if (!$handle) {
             return back()->with('error', 'Gagal membaca berkas CSV.');
         }
 
-        $header = fgetcsv($handle);
+        $header = fgetcsv($handle, 0, $delimiter);
         if (!$header) {
             fclose($handle);
             return back()->with('error', 'Berkas CSV kosong.');
         }
 
-        $header = array_map(fn ($h) => strtolower(trim((string) preg_replace('/^\xEF\xBB\xBF/', '', $h))), $header);
+        $header = CsvImportHelper::normalizeHeaders($header);
         $imported = 0;
 
-        while (($data = fgetcsv($handle)) !== false) {
-            if (count($data) < 3) {
+        while (($data = fgetcsv($handle, 0, $delimiter)) !== false) {
+            if (count($data) < 2) {
                 continue;
             }
             $row = array_combine($header, array_pad($data, count($header), null));
-            $tahun = (int) ($row['tahun_anggaran'] ?? 0);
+            $tahun = (int) CsvImportHelper::getByAliases($row, ['tahun_anggaran', 'tahun', 'ta'], 0);
             if ($tahun < 2010 || $tahun > 2050) {
                 continue;
             }
@@ -230,12 +236,12 @@ class BudgetReportController extends Controller
             BudgetReport::updateOrCreate(
                 ['tahun_anggaran' => $tahun],
                 [
-                    'total_pendapatan' => max(0, (float) ($row['total_pendapatan'] ?? 0)),
-                    'total_belanja'    => max(0, (float) ($row['total_belanja'] ?? 0)),
-                    'pembiayaan'       => max(0, (float) ($row['pembiayaan'] ?? 0)),
-                    'realisasi_persen' => min(100, max(0, (float) ($row['realisasi_persen'] ?? 0))),
-                    'keterangan'       => trim((string) ($row['keterangan'] ?? '')) ?: null,
-                    'is_published'     => filter_var($row['is_published'] ?? 1, FILTER_VALIDATE_BOOLEAN),
+                    'total_pendapatan' => max(0, (float) CsvImportHelper::getByAliases($row, ['total_pendapatan', 'pendapatan'], 0)),
+                    'total_belanja'    => max(0, (float) CsvImportHelper::getByAliases($row, ['total_belanja', 'belanja'], 0)),
+                    'pembiayaan'       => max(0, (float) CsvImportHelper::getByAliases($row, ['pembiayaan'], 0)),
+                    'realisasi_persen' => min(100, max(0, (float) CsvImportHelper::getByAliases($row, ['realisasi_persen', 'realisasi'], 0))),
+                    'keterangan'       => trim((string) CsvImportHelper::getByAliases($row, ['keterangan', 'catatan'], '')) ?: null,
+                    'is_published'     => filter_var(CsvImportHelper::getByAliases($row, ['is_published', 'publikasi', 'status'], 1), FILTER_VALIDATE_BOOLEAN),
                 ]
             );
             $imported++;
