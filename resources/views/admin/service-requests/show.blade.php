@@ -79,27 +79,52 @@
         @if($serviceRequest->files->count())
         <div>
             <p class="text-xs text-gray-400 uppercase tracking-wide mb-2">File Lampiran ({{ $serviceRequest->files->count() }})</p>
-            <div class="space-y-2">
+            <div class="space-y-3">
                 @foreach($serviceRequest->files as $file)
-                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
-                        </svg>
-                        <span class="text-sm text-gray-700">{{ $file->nama_asli ?? basename($file->path_privat) }}</span>
-                        @if($file->ukuran_byte)
-                        <span class="text-xs text-gray-400">({{ $file->formatted_size }})</span>
-                        @endif
+                @php
+                    $isImage = str_starts_with((string) $file->mime_type, 'image/');
+                    $isPdf = $file->mime_type === 'application/pdf';
+                    $previewUrl = route('admin.service-requests.file.download', [$serviceRequest, $file, 'preview' => 1]);
+                    $downloadUrl = route('admin.service-requests.file.download', [$serviceRequest, $file]);
+                @endphp
+                <div class="p-3 bg-gray-50 rounded-lg border space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 truncate">{{ $file->nama_asli ?? basename($file->path_privat) }}</span>
+                            @if($file->ukuran_byte)
+                            <span class="text-xs text-gray-400 shrink-0">({{ $file->formatted_size }})</span>
+                            @endif
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            @if($isImage || $isPdf)
+                            <a href="{{ $previewUrl }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline font-medium">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                <span>Pratinjau</span>
+                            </a>
+                            @endif
+                            <a href="{{ $downloadUrl }}"
+                               class="inline-flex items-center gap-1 text-xs text-village-secondary hover:underline font-medium">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                <span>Download</span>
+                            </a>
+                        </div>
                     </div>
-                    <a href="{{ route('admin.service-requests.file.download', [$serviceRequest, $file]) }}"
-                       class="inline-flex items-center gap-1 text-xs text-village-secondary hover:underline font-medium">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        Download
+
+                    @if($isImage)
+                    <a href="{{ $previewUrl }}" target="_blank" rel="noopener noreferrer" class="block">
+                        <img src="{{ $previewUrl }}"
+                             alt="{{ $file->nama_asli ?? 'Lampiran' }}"
+                             class="max-h-72 rounded-lg border border-gray-200 bg-white object-contain">
                     </a>
+                    @endif
                 </div>
                 @endforeach
             </div>

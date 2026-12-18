@@ -219,9 +219,13 @@ class WebsiteAuditFixesTest extends TestCase
         $file = $req->files()->firstOrFail();
         Storage::disk('private')->assertExists($file->path_privat);
 
-        // Admin download succeeds
+        // Admin download & preview succeed
         $this->actingAs($this->superAdmin)
             ->get(route('admin.service-requests.file.download', [$req, $file]))
+            ->assertStatus(200);
+
+        $this->actingAs($this->superAdmin)
+            ->get(route('admin.service-requests.file.download', [$req, $file, 'preview' => 1]))
             ->assertStatus(200);
 
         // IDOR check: mismatched parent request ID must return 404

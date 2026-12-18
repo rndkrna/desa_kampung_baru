@@ -66,12 +66,36 @@
         </div>
 
         @if($aspiration->lampiran_url)
+        @php
+            $ext = strtolower(pathinfo((string) $aspiration->path_lampiran, PATHINFO_EXTENSION));
+            $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true);
+        @endphp
         <div>
             <p class="text-xs text-gray-400 uppercase tracking-wide mb-2">Lampiran Warga</p>
-            <a href="{{ $aspiration->lampiran_url }}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-village-primary hover:bg-gray-100">
-                Lihat Lampiran
-            </a>
+            <div class="p-3 bg-gray-50 rounded-lg border space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="text-sm text-gray-700 truncate">{{ basename($aspiration->path_lampiran) }}</span>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <a href="{{ $aspiration->lampiran_url }}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline font-medium">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            <span>Pratinjau</span>
+                        </a>
+                        <a href="{{ $aspiration->lampiran_url }}" download
+                           class="inline-flex items-center gap-1 text-xs text-village-secondary hover:underline font-medium">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Download</span>
+                        </a>
+                    </div>
+                </div>
+                @if($isImage)
+                <a href="{{ $aspiration->lampiran_url }}" target="_blank" rel="noopener noreferrer" class="block">
+                    <img src="{{ $aspiration->lampiran_url }}"
+                         alt="Lampiran Aspirasi {{ $aspiration->nomor_referensi }}"
+                         class="max-h-72 rounded-lg border border-gray-200 bg-white object-contain">
+                </a>
+                @endif
+            </div>
         </div>
         @endif
 
