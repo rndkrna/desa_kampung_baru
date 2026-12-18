@@ -82,7 +82,7 @@
                     </p>
                     <p class="flex items-center gap-2.5">
                         <i data-lucide="mail" class="w-4 h-4 text-village-accent shrink-0"></i>
-                        <span>{{ $profile?->email ?? 'pelayanan@desakampungbaru.id' }}</span>
+                        <span>{{ $profile?->email ?? 'pelayanan@desakampungbaru.com' }}</span>
                     </p>
                     <p class="flex items-start gap-2.5">
                         <i data-lucide="clock" class="w-4 h-4 text-village-accent shrink-0 mt-0.5"></i>

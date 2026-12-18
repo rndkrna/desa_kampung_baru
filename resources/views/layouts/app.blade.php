@@ -36,9 +36,6 @@
         Lewati ke konten utama
     </a>
 
-    <!-- Topbar Informasi Resmi -->
-    <x-topbar />
-
     <!-- Navigasi Utama -->
     <x-navbar />
 

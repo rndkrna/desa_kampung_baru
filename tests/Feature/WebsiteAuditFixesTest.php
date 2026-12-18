@@ -80,7 +80,7 @@ class WebsiteAuditFixesTest extends TestCase
 
         $robots = file_get_contents(public_path('robots.txt'));
         $this->assertStringContainsString('Disallow: /admin/', $robots);
-        $this->assertStringContainsString('Sitemap: /sitemap.xml', $robots);
+        $this->assertStringContainsString('Sitemap: https://desakampungbaru.com/sitemap.xml', $robots);
     }
 
     public function test_seo_meta_and_noindex_render_in_head(): void
@@ -344,5 +344,23 @@ class WebsiteAuditFixesTest extends TestCase
         $this->assertStringNotContainsString('onerror', $clean);
         $this->assertStringNotContainsString('javascript:', $clean);
         $this->assertStringNotContainsString('onclick', $clean);
+
+        $plain = HtmlSanitizer::toPlainText('<p><strong>"Visi Desa"</strong></p><ul><li>Satu</li><li>Dua</li></ul>');
+        $this->assertStringNotContainsString('<', $plain);
+        $this->assertStringNotContainsString('>', $plain);
+        $this->assertStringContainsString('- Satu', $plain);
+        $this->assertStringContainsString('- Dua', $plain);
+
+        $formatted = HtmlSanitizer::clean("Paragraf satu\n\n- Poin A\n- Poin B");
+        $this->assertStringContainsString('<p>Paragraf satu</p>', $formatted);
+        $this->assertStringContainsString('<ul><li>Poin A</li><li>Poin B</li></ul>', $formatted);
+    }
+
+    public function test_admin_profile_edit_renders_plain_text_without_html_tags(): void
+    {
+        $response = $this->actingAs($this->superAdmin)->get(route('admin.profile.edit'));
+        $response->assertStatus(200);
+        $response->assertDontSee('&lt;p&gt;&lt;strong&gt;', false);
+        $response->assertDontSee('&lt;ul&gt;&lt;li&gt;', false);
     }
 }

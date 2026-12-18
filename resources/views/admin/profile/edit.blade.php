@@ -211,12 +211,12 @@
 
                 <div>
                     <label class="block text-xs font-bold text-village-dark mb-1">Visi Desa</label>
-                    <textarea name="visi" rows="3" placeholder="Contoh: Terwujudnya Desa Kampung Baru yang Maju, Mandiri, Berakhlak, dan Sejahtera..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('visi', $profile->visi) }}</textarea>
+                    <textarea name="visi" rows="3" placeholder="Contoh: Terwujudnya Desa Kampung Baru yang Maju, Mandiri, Berakhlak, dan Sejahtera..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('visi', \App\Helpers\HtmlSanitizer::toPlainText($profile->visi)) }}</textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-village-dark mb-1">Misi Desa (Gunakan nomor atau poin)</label>
-                    <textarea name="misi" rows="6" placeholder="1. Meningkatkan kualitas tata kelola pemerintahan desa yang transparan...&#10;2. Mengoptimalkan potensi pertanian dan UMKM warga..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('misi', $profile->misi) }}</textarea>
+                    <label class="block text-xs font-bold text-village-dark mb-1">Misi Desa (Satu poin per baris, awali dengan tanda - atau nomor 1.)</label>
+                    <textarea name="misi" rows="6" placeholder="1. Meningkatkan kualitas tata kelola pemerintahan desa yang transparan...&#10;2. Mengoptimalkan potensi pertanian dan UMKM warga..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('misi', \App\Helpers\HtmlSanitizer::toPlainText($profile->misi)) }}</textarea>
                 </div>
             </div>
 
@@ -229,12 +229,12 @@
 
                 <div>
                     <label class="block text-xs font-bold text-village-dark mb-1">Sejarah Singkat Berdirinya Desa</label>
-                    <textarea name="sejarah" rows="6" placeholder="Tuliskan asal-usul nama desa, para sesepuh perintis, dan momentum bersejarah desa..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('sejarah', $profile->sejarah) }}</textarea>
+                    <textarea name="sejarah" rows="6" placeholder="Tuliskan asal-usul nama desa, para sesepuh perintis, dan momentum bersejarah desa..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('sejarah', \App\Helpers\HtmlSanitizer::toPlainText($profile->sejarah)) }}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-village-dark mb-1">Kondisi Geografis & Batas Wilayah</label>
-                    <textarea name="kondisi_geografis" rows="5" placeholder="Batas Utara, Selatan, Timur, Barat, luas wilayah pertanian, pemukiman, dan sungai..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('kondisi_geografis', $profile->kondisi_geografis) }}</textarea>
+                    <textarea name="kondisi_geografis" rows="5" placeholder="Batas Utara, Selatan, Timur, Barat, luas wilayah pertanian, pemukiman, dan sungai..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('kondisi_geografis', \App\Helpers\HtmlSanitizer::toPlainText($profile->kondisi_geografis)) }}</textarea>
                 </div>
             </div>
 
@@ -247,12 +247,12 @@
 
                 <div>
                     <label class="block text-xs font-bold text-village-dark mb-1">Potensi Desa (Pertanian, Wisata, Kerajinan)</label>
-                    <textarea name="potensi_desa" rows="5" placeholder="Jelaskan keunggulan komoditas lokal, lahan persawahan irigasi teknis, sentra UMKM..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('potensi_desa', $profile->potensi_desa) }}</textarea>
+                    <textarea name="potensi_desa" rows="5" placeholder="Jelaskan keunggulan komoditas lokal, lahan persawahan irigasi teknis, sentra UMKM..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('potensi_desa', \App\Helpers\HtmlSanitizer::toPlainText($profile->potensi_desa)) }}</textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-village-dark mb-1">Program Kerja Prioritas</label>
-                    <textarea name="program_kerja" rows="5" placeholder="Program unggulan desa dalam 5 tahun masa jabatan..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('program_kerja', $profile->program_kerja) }}</textarea>
+                    <textarea name="program_kerja" rows="5" placeholder="Program unggulan desa dalam 5 tahun masa jabatan..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('program_kerja', \App\Helpers\HtmlSanitizer::toPlainText($profile->program_kerja)) }}</textarea>
                 </div>
             </div>
 
@@ -271,7 +271,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-village-dark mb-1">Teks Sambutan Kepala Desa</label>
-                            <textarea name="sambutan_kades" rows="7" placeholder="Kata sambutan kepada seluruh warga dan pengunjung portal resmi Desa Kampung Baru..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('sambutan_kades', $profile->sambutan_kades) }}</textarea>
+                            <textarea name="sambutan_kades" rows="7" placeholder="Kata sambutan kepada seluruh warga dan pengunjung portal resmi Desa Kampung Baru..." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('sambutan_kades', \App\Helpers\HtmlSanitizer::toPlainText($profile->sambutan_kades)) }}</textarea>
                         </div>
                     </div>
 
@@ -314,7 +314,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-village-dark mb-1">Email Resmi Desa</label>
-                        <input type="email" name="email" value="{{ old('email', $profile->email) }}" placeholder="pemdes@desakampungbaru.id" class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent">
+                        <input type="email" name="email" value="{{ old('email', $profile->email) }}" placeholder="pemdes@desakampungbaru.com" class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-village-dark mb-1">Jam Operasional Pelayanan</label>

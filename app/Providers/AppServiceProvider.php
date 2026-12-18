@@ -32,9 +32,11 @@ class AppServiceProvider extends ServiceProvider
         // Fix untuk MySQL < 5.7.7 / MariaDB < 10.2.2 (key too long error)
         Builder::defaultStringLength(191);
 
-        // Force HTTPS di production
-        if (app()->environment('production')) {
-            URL::forceScheme('https');
+        // Force HTTPS di production saat diakses via domain publik / console
+        if (app()->environment('production') && str_starts_with((string) config('app.url'), 'https://')) {
+            if (app()->runningInConsole() || !in_array(request()->getHost(), ['127.0.0.1', 'localhost'], true)) {
+                URL::forceScheme('https');
+            }
         }
 
         // Share $villageProfile ke semua View & Component Blade

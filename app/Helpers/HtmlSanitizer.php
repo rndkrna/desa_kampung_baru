@@ -23,13 +23,66 @@ class HtmlSanitizer
      * Atribut yang diizinkan per tag.
      */
     private const ALLOWED_ATTRIBUTES = [
-        'a'   => ['href', 'title', 'target', 'rel'],
-        'td'  => ['colspan', 'rowspan'],
-        'th'  => ['colspan', 'rowspan'],
+        'a'  => ['href', 'title', 'target', 'rel'],
+        'td' => ['colspan', 'rowspan'],
+        'th' => ['colspan', 'rowspan'],
     ];
 
     /**
-     * Bersihkan HTML dari tag/atribut berbahaya (script, iframe, event handler, javascript: URL).
+     * Ubah HTML menjadi teks polos yang rapi untuk form edit admin (tanpa tag <p>, <ul>, <li>, <strong>).
+     */
+    public static function toPlainText(?string $html): string
+    {
+        if ($html === null || trim($html) === '') {
+            return '';
+        }
+
+        if (strip_tags($html) === $html) {
+            return trim(str_replace(["\r\n", "\r"], "\n", $html));
+        }
+
+        $text = str_replace(["\r\n", "\r"], "\n", $html);
+
+        // Konversi daftar <ol> menjadi baris bernomor (1. ...) dan <ul> menjadi baris poin (- ...)
+        $text = preg_replace_callback('/<ol\b[^>]*>(.*?)<\/ol>/is', function ($matches) {
+            $index = 1;
+            $items = preg_replace_callback('/<li\b[^>]*>(.*?)<\/li>/is', function ($li) use (&$index) {
+                $content = trim(preg_replace('/\s+/u', ' ', strip_tags($li[1])));
+                return ($index++) . '. ' . $content . "\n";
+            }, $matches[1]);
+            return "\n" . $items . "\n";
+        }, $text);
+
+        $text = preg_replace_callback('/<ul\b[^>]*>(.*?)<\/ul>/is', function ($matches) {
+            $items = preg_replace_callback('/<li\b[^>]*>(.*?)<\/li>/is', function ($li) {
+                $content = trim(preg_replace('/\s+/u', ' ', strip_tags($li[1])));
+                return '- ' . $content . "\n";
+            }, $matches[1]);
+            return "\n" . $items . "\n";
+        }, $text);
+
+        // Tangani <li> yang mungkin berdiri sendiri di luar <ul>/<ol>
+        $text = preg_replace('/<li\b[^>]*>/i', '- ', $text);
+        $text = preg_replace('/<\/li>/i', "\n", $text);
+
+        // Konversi <br> dan penutup blok menjadi baris baru
+        $text = preg_replace('/<br\s*\/?>/i', "\n", $text);
+        $text = preg_replace('/<\/(p|div|h[1-6]|blockquote|tr)>/i', "\n\n", $text);
+
+        // Hapus sisa tag HTML dan decode entitas
+        $text = strip_tags($text);
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // Rapikan spasi tiap baris dan batasi baris kosong berlebih
+        $lines = array_map(fn ($line) => trim($line), explode("\n", $text));
+        $text = implode("\n", $lines);
+        $text = preg_replace("/\n{3,}/", "\n\n", $text);
+
+        return trim($text ?? '');
+    }
+
+    /**
+     * Bersihkan HTML dari tag/atribut berbahaya, atau format teks polos menjadi paragraf & daftar HTML yang rapi.
      */
     public static function clean(?string $html): string
     {
@@ -37,9 +90,9 @@ class HtmlSanitizer
             return '';
         }
 
-        // Jika input tidak mengandung tag HTML, ubah baris baru menjadi <br> setelah escape
+        // Jika input tidak mengandung tag HTML, format paragraf & daftar poin secara aman
         if (strip_tags($html) === $html) {
-            return nl2br(e($html));
+            return self::formatPlainTextToHtml($html);
         }
 
         $previousState = libxml_use_internal_errors(true);
@@ -53,7 +106,7 @@ class HtmlSanitizer
 
         $root = $dom->getElementById('__sanitize_root');
         if (!$root) {
-            return e(strip_tags($html));
+            return self::formatPlainTextToHtml(strip_tags($html));
         }
 
         self::sanitizeNode($root);
@@ -81,6 +134,70 @@ class HtmlSanitizer
         return Str::limit($plain ?? '', $limit);
     }
 
+    private static function formatPlainTextToHtml(string $text): string
+    {
+        $normalized = str_replace(["\r\n", "\r"], "\n", trim($text));
+        $lines = explode("\n", $normalized);
+        $html = '';
+        $listType = null;
+        $paragraphLines = [];
+
+        $flushParagraph = function () use (&$html, &$paragraphLines): void {
+            if (!empty($paragraphLines)) {
+                $escaped = array_map(fn ($l) => e($l), $paragraphLines);
+                $html .= '<p>' . implode('<br>', $escaped) . '</p>';
+                $paragraphLines = [];
+            }
+        };
+
+        $closeList = function () use (&$html, &$listType): void {
+            if ($listType !== null) {
+                $html .= "</{$listType}>";
+                $listType = null;
+            }
+        };
+
+        foreach ($lines as $rawLine) {
+            $line = trim($rawLine);
+
+            if ($line === '') {
+                $flushParagraph();
+                $closeList();
+                continue;
+            }
+
+            if (preg_match('/^(?:[-•*])\s+(.+)$/u', $line, $m)) {
+                $flushParagraph();
+                if ($listType !== 'ul') {
+                    $closeList();
+                    $html .= '<ul>';
+                    $listType = 'ul';
+                }
+                $html .= '<li>' . e($m[1]) . '</li>';
+                continue;
+            }
+
+            if (preg_match('/^\d+[.)]\s+(.+)$/u', $line, $m)) {
+                $flushParagraph();
+                if ($listType !== 'ol') {
+                    $closeList();
+                    $html .= '<ol>';
+                    $listType = 'ol';
+                }
+                $html .= '<li>' . e($m[1]) . '</li>';
+                continue;
+            }
+
+            $closeList();
+            $paragraphLines[] = $line;
+        }
+
+        $flushParagraph();
+        $closeList();
+
+        return $html;
+    }
+
     private static function sanitizeNode(DOMNode $node): void
     {
         $children = [];
@@ -104,7 +221,6 @@ class HtmlSanitizer
             self::sanitizeNode($child);
 
             if (!in_array($tag, self::ALLOWED_TAGS, true)) {
-                // Pertahankan teks anak untuk tag non-berbahaya yang tidak dikenal, lalu hapus wrapper tag-nya
                 while ($child->firstChild) {
                     $node->insertBefore($child->firstChild, $child);
                 }

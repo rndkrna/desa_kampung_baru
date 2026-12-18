@@ -103,7 +103,7 @@
                                   rows="14"
                                   required
                                   placeholder="Tuliskan berita lengkap (minimal 20 karakter)..."
-                                  class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('isi', $news->isi) }}</textarea>
+                                  class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent leading-relaxed">{{ old('isi', \App\Helpers\HtmlSanitizer::toPlainText($news->isi)) }}</textarea>
                     </div>
                 </div>
 
