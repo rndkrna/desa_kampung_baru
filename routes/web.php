@@ -145,6 +145,8 @@ Route::middleware(['auth', 'verified', 'role:super_admin|admin_desa|operator_lay
 
     // Statistik Kependudukan
     Route::middleware('permission:kelola-statistik')->group(function () {
+        Route::get('statistik/export-csv', [AdminStatisticController::class, 'exportCsv'])->name('statistics.export-csv');
+        Route::post('statistik/import-csv', [AdminStatisticController::class, 'importCsv'])->name('statistics.import-csv');
         Route::resource('statistik', AdminStatisticController::class)
             ->names('statistics')
             ->parameters(['statistik' => 'statistic'])
@@ -153,6 +155,8 @@ Route::middleware(['auth', 'verified', 'role:super_admin|admin_desa|operator_lay
 
     // Laporan APBDes
     Route::middleware('permission:kelola-apbdes')->group(function () {
+        Route::get('apbdes/export-csv', [AdminBudgetReportController::class, 'exportCsv'])->name('budget.export-csv');
+        Route::post('apbdes/import-csv', [AdminBudgetReportController::class, 'importCsv'])->name('budget.import-csv');
         Route::patch('apbdes/{budget}/toggle-publish', [AdminBudgetReportController::class, 'togglePublish'])->name('budget.toggle-publish');
         Route::get('apbdes/{budget}/download-pdf', [AdminBudgetReportController::class, 'downloadPdf'])->name('budget.download-pdf');
         Route::resource('apbdes', AdminBudgetReportController::class)

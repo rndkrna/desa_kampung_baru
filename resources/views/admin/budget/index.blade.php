@@ -3,20 +3,47 @@
 @section('title', 'Laporan APBDes')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6" x-data="{ showImport: false }">
     {{-- Header --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Laporan APBDes</h1>
             <p class="text-sm text-gray-500 mt-1">Transparansi Anggaran Pendapatan & Belanja Desa</p>
         </div>
-        <a href="{{ route('admin.budget.create') }}"
-           class="inline-flex items-center gap-2 bg-village-primary hover:bg-village-secondary text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
-            Tambah Laporan
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('admin.budget.export-csv') }}"
+               class="inline-flex items-center gap-1.5 border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Export CSV</span>
+            </a>
+            <button type="button" @click="showImport = !showImport"
+                    class="inline-flex items-center gap-1.5 border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>Import CSV</span>
+            </button>
+            <a href="{{ route('admin.budget.create') }}"
+               class="inline-flex items-center gap-2 bg-village-primary hover:bg-village-secondary text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Tambah Laporan
+            </a>
+        </div>
+    </div>
+
+    {{-- Form Import CSV --}}
+    <div x-show="showImport" style="display: none;" class="bg-white rounded-xl border border-gray-200 p-4">
+        <form method="POST" action="{{ route('admin.budget.import-csv') }}" enctype="multipart/form-data" class="flex flex-col sm:flex-row sm:items-center gap-3">
+            @csrf
+            <div class="flex-1">
+                <input type="file" name="csv_file" accept=".csv,.txt" required
+                       class="w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-village-primary/10 file:text-village-primary">
+                <p class="text-[11px] text-gray-400 mt-1">Kolom CSV: <code>tahun_anggaran, total_pendapatan, total_belanja, pembiayaan, realisasi_persen, keterangan, is_published</code> (gunakan Export CSV sebagai contoh template).</p>
+            </div>
+            <button type="submit" class="px-4 py-2 bg-village-primary text-white rounded-lg text-sm font-medium hover:bg-village-secondary transition-colors shrink-0">
+                Proses Import
+            </button>
+        </form>
     </div>
 
     @if(session('success'))

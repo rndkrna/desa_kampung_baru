@@ -16,7 +16,7 @@
             <div class="swiper-slide relative flex items-center justify-center">
                 @if($profile?->foto_kantor_url)
                     <img src="{{ $profile->foto_kantor_url }}" alt="Foto {{ $profile?->nama_desa ?? 'Desa Kampung Baru' }}" class="absolute inset-0 w-full h-full object-cover z-0">
-                    <div class="absolute inset-0 bg-gradient-to-r from-village-primary/95 via-village-primary/80 to-village-primary/45 z-10"></div>
+                    <div class="absolute inset-0 z-10" style="background: linear-gradient(90deg, rgba(23, 75, 58, 0.90) 0%, rgba(23, 75, 58, 0.72) 55%, rgba(23, 75, 58, 0.35) 100%);"></div>
                 @else
                     <!-- Background Gradient / Pattern -->
                     <div class="absolute inset-0 bg-gradient-to-r from-village-primary via-village-primary/90 to-village-secondary/80 z-10"></div>
@@ -56,7 +56,7 @@
             <div class="swiper-slide relative flex items-center justify-center">
                 @if($profile?->foto_kantor_url)
                     <img src="{{ $profile->foto_kantor_url }}" alt="Foto {{ $profile?->nama_desa ?? 'Desa Kampung Baru' }}" class="absolute inset-0 w-full h-full object-cover z-0">
-                    <div class="absolute inset-0 bg-gradient-to-r from-village-secondary/95 via-village-primary/80 to-village-dark/50 z-10"></div>
+                    <div class="absolute inset-0 z-10" style="background: linear-gradient(90deg, rgba(46, 118, 88, 0.90) 0%, rgba(23, 75, 58, 0.75) 55%, rgba(38, 51, 45, 0.40) 100%);"></div>
                 @else
                     <div class="absolute inset-0 bg-gradient-to-r from-village-secondary via-village-primary to-village-dark z-10"></div>
                     <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px] opacity-10"></div>
@@ -95,7 +95,7 @@
             <div class="swiper-slide relative flex items-center justify-center">
                 @if($profile?->foto_kantor_url)
                     <img src="{{ $profile->foto_kantor_url }}" alt="Foto {{ $profile?->nama_desa ?? 'Desa Kampung Baru' }}" class="absolute inset-0 w-full h-full object-cover z-0">
-                    <div class="absolute inset-0 bg-gradient-to-r from-village-primary/95 via-emerald-950/80 to-village-primary/45 z-10"></div>
+                    <div class="absolute inset-0 z-10" style="background: linear-gradient(90deg, rgba(23, 75, 58, 0.92) 0%, rgba(6, 78, 59, 0.75) 55%, rgba(23, 75, 58, 0.38) 100%);"></div>
                 @else
                     <div class="absolute inset-0 bg-gradient-to-r from-village-primary via-emerald-950 to-village-primary z-10"></div>
                     <div class="absolute inset-0 bg-[radial-gradient(#D6A84B_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>

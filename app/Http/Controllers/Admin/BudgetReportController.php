@@ -167,4 +167,89 @@ class BudgetReportController extends Controller
 
         return back()->with('success', "Laporan APBDes TA {$budget->tahun_anggaran} kini {$status} di portal publik.");
     }
+
+    public function exportCsv(): StreamedResponse
+    {
+        $rows = BudgetReport::orderBy('tahun_anggaran', 'desc')->get();
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['tahun_anggaran', 'total_pendapatan', 'total_belanja', 'pembiayaan', 'realisasi_persen', 'keterangan', 'is_published']);
+
+            foreach ($rows as $row) {
+                fputcsv($out, [
+                    $row->tahun_anggaran,
+                    $row->total_pendapatan,
+                    $row->total_belanja,
+                    $row->pembiayaan,
+                    $row->realisasi_persen,
+                    $row->keterangan,
+                    $row->is_published ? 1 : 0,
+                ]);
+            }
+            fclose($out);
+        }, 'laporan-apbdes-' . date('Y-m-d') . '.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    public function importCsv(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'csv_file' => 'required|file|mimes:csv,txt|max:2048',
+        ], [
+            'csv_file.required' => 'Pilih berkas CSV terlebih dahulu.',
+            'csv_file.mimes'    => 'Berkas harus berformat .csv.',
+        ]);
+
+        $handle = fopen($request->file('csv_file')->getRealPath(), 'r');
+        if (!$handle) {
+            return back()->with('error', 'Gagal membaca berkas CSV.');
+        }
+
+        $header = fgetcsv($handle);
+        if (!$header) {
+            fclose($handle);
+            return back()->with('error', 'Berkas CSV kosong.');
+        }
+
+        $header = array_map(fn ($h) => strtolower(trim((string) preg_replace('/^\xEF\xBB\xBF/', '', $h))), $header);
+        $imported = 0;
+
+        while (($data = fgetcsv($handle)) !== false) {
+            if (count($data) < 3) {
+                continue;
+            }
+            $row = array_combine($header, array_pad($data, count($header), null));
+            $tahun = (int) ($row['tahun_anggaran'] ?? 0);
+            if ($tahun < 2010 || $tahun > 2050) {
+                continue;
+            }
+
+            BudgetReport::updateOrCreate(
+                ['tahun_anggaran' => $tahun],
+                [
+                    'total_pendapatan' => max(0, (float) ($row['total_pendapatan'] ?? 0)),
+                    'total_belanja'    => max(0, (float) ($row['total_belanja'] ?? 0)),
+                    'pembiayaan'       => max(0, (float) ($row['pembiayaan'] ?? 0)),
+                    'realisasi_persen' => min(100, max(0, (float) ($row['realisasi_persen'] ?? 0))),
+                    'keterangan'       => trim((string) ($row['keterangan'] ?? '')) ?: null,
+                    'is_published'     => filter_var($row['is_published'] ?? 1, FILTER_VALIDATE_BOOLEAN),
+                ]
+            );
+            $imported++;
+        }
+
+        fclose($handle);
+
+        if ($imported === 0) {
+            return back()->with('error', 'Tidak ada baris valid yang diimpor. Pastikan kolom: tahun_anggaran, total_pendapatan, total_belanja, pembiayaan, realisasi_persen, keterangan, is_published.');
+        }
+
+        AuditLog::record('import', null, "Mengimpor {$imported} baris laporan APBDes via CSV");
+
+        return redirect()->route('admin.budget.index')
+            ->with('success', "Berhasil mengimpor {$imported} laporan APBDes.");
+    }
 }

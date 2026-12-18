@@ -336,6 +336,28 @@ class WebsiteAuditFixesTest extends TestCase
             ->assertRedirect(route('admin.statistics.index'));
 
         $this->assertEquals([['label' => 'Islam', 'jumlah' => 980]], $stat->fresh()->data_agama);
+
+        // Export & Import CSV for Statistics and Budget
+        $this->actingAs($this->superAdmin)->get(route('admin.statistics.export-csv'))->assertStatus(200);
+        $this->actingAs($this->superAdmin)->get(route('admin.budget.export-csv'))->assertStatus(200);
+
+        $statCsv = UploadedFile::fake()->createWithContent(
+            'stats.csv',
+            "periode,total_penduduk,total_kk,laki_laki,perempuan,sumber_data\n2032-01,2000,600,1010,990,SIAK\n"
+        );
+        $this->actingAs($this->superAdmin)
+            ->post(route('admin.statistics.import-csv'), ['csv_file' => $statCsv])
+            ->assertRedirect(route('admin.statistics.index'));
+        $this->assertDatabaseHas('population_statistics', ['periode' => '2032-01', 'total_penduduk' => 2000]);
+
+        $budgetCsv = UploadedFile::fake()->createWithContent(
+            'apbdes.csv',
+            "tahun_anggaran,total_pendapatan,total_belanja,pembiayaan,realisasi_persen,keterangan,is_published\n2033,2000000000,1900000000,100000000,90,APBDes 2033,1\n"
+        );
+        $this->actingAs($this->superAdmin)
+            ->post(route('admin.budget.import-csv'), ['csv_file' => $budgetCsv])
+            ->assertRedirect(route('admin.budget.index'));
+        $this->assertDatabaseHas('budget_reports', ['tahun_anggaran' => 2033, 'is_published' => true]);
     }
 
     public function test_html_sanitizer_strips_xss_payloads(): void

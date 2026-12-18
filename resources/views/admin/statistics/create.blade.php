@@ -59,21 +59,46 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
-            <h2 class="text-base font-semibold text-gray-800 border-b pb-2">Data Distribusi (Format JSON)</h2>
-            <p class="text-xs text-gray-500">Isi dengan array JSON. Contoh: <code class="bg-gray-100 px-1 rounded">[{"label":"0-14 tahun","jumlah":520},{"label":"15-64 tahun","jumlah":1850}]</code></p>
+        <div class="bg-white rounded-xl border border-gray-200 p-6 space-y-6">
+            <div>
+                <h2 class="text-base font-semibold text-gray-800 border-b pb-2">Data Distribusi Kependudukan</h2>
+                <p class="text-xs text-gray-500 mt-2">Isi kategori dan jumlahnya pada kolom di bawah. Klik <strong>+ Tambah Baris</strong> untuk menambah kategori baru.</p>
+            </div>
 
             @foreach([
-                ['name' => 'data_usia', 'label' => 'Data Usia', 'placeholder' => '[{"label":"0-14 tahun","jumlah":520},{"label":"15-64 tahun","jumlah":1850},{"label":"65+ tahun","jumlah":130}]'],
-                ['name' => 'data_pendidikan', 'label' => 'Data Pendidikan', 'placeholder' => '[{"label":"SD","jumlah":600},{"label":"SMP","jumlah":400},{"label":"SMA","jumlah":700},{"label":"S1","jumlah":200}]'],
-                ['name' => 'data_pekerjaan', 'label' => 'Data Pekerjaan', 'placeholder' => '[{"label":"Petani","jumlah":800},{"label":"PNS","jumlah":120},{"label":"Wiraswasta","jumlah":350}]'],
-                ['name' => 'data_agama', 'label' => 'Data Agama', 'placeholder' => '[{"label":"Islam","jumlah":2400},{"label":"Kristen","jumlah":50}]'],
+                ['name' => 'data_usia', 'label' => 'Data Usia', 'default' => [['label' => '0-14 tahun', 'jumlah' => 0], ['label' => '15-64 tahun', 'jumlah' => 0], ['label' => '65+ tahun', 'jumlah' => 0]]],
+                ['name' => 'data_pendidikan', 'label' => 'Data Pendidikan', 'default' => [['label' => 'SD', 'jumlah' => 0], ['label' => 'SMP', 'jumlah' => 0], ['label' => 'SMA', 'jumlah' => 0], ['label' => 'S1', 'jumlah' => 0]]],
+                ['name' => 'data_pekerjaan', 'label' => 'Data Pekerjaan', 'default' => [['label' => 'Petani', 'jumlah' => 0], ['label' => 'Wiraswasta', 'jumlah' => 0], ['label' => 'PNS', 'jumlah' => 0]]],
+                ['name' => 'data_agama', 'label' => 'Data Agama', 'default' => [['label' => 'Islam', 'jumlah' => 0], ['label' => 'Kristen', 'jumlah' => 0]]],
             ] as $field)
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">{{ $field['label'] }}</label>
-                <textarea name="{{ $field['name'] }}" rows="3"
-                          placeholder="{{ $field['placeholder'] }}"
-                          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-village-primary focus:border-transparent @error($field['name']) border-red-400 @enderror">{{ old($field['name']) }}</textarea>
+            @php
+                $initialRows = old($field['name']) ? (json_decode(old($field['name']), true) ?: $field['default']) : $field['default'];
+            @endphp
+            <div x-data="{ rows: {{ json_encode($initialRows) }} }" class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-sm font-semibold text-gray-800">{{ $field['label'] }}</label>
+                    <button type="button" @click="rows.push({ label: '', jumlah: 0 })"
+                            class="inline-flex items-center gap-1 px-3 py-1 bg-village-primary text-white rounded-lg text-xs font-medium hover:bg-village-secondary transition-colors">
+                        + Tambah Baris
+                    </button>
+                </div>
+
+                <input type="hidden" name="{{ $field['name'] }}" :value="JSON.stringify(rows.filter(r => r.label.trim() !== ''))">
+
+                <div class="space-y-2">
+                    <template x-for="(row, idx) in rows" :key="idx">
+                        <div class="flex items-center gap-2">
+                            <input type="text" x-model="row.label" placeholder="Nama kategori (cth: SD / Petani)"
+                                   class="flex-1 border border-gray-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-village-primary focus:border-transparent">
+                            <input type="number" x-model.number="row.jumlah" min="0" placeholder="Jumlah"
+                                   class="w-28 border border-gray-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-village-primary focus:border-transparent">
+                            <button type="button" @click="rows.splice(idx, 1)" x-show="rows.length > 0"
+                                    class="px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg border border-red-200 bg-white transition-colors" title="Hapus baris">
+                                Hapus
+                            </button>
+                        </div>
+                    </template>
+                </div>
                 @error($field['name']) <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             @endforeach

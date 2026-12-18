@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StatisticController extends Controller
 {
@@ -134,5 +135,89 @@ class StatisticController extends Controller
 
         return redirect()->route('admin.statistics.index')
             ->with('success', "Data statistik periode {$periode} berhasil dihapus.");
+    }
+
+    public function exportCsv(): StreamedResponse
+    {
+        $rows = PopulationStatistic::latestRecord()->get();
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['periode', 'total_penduduk', 'total_kk', 'laki_laki', 'perempuan', 'sumber_data']);
+
+            foreach ($rows as $row) {
+                fputcsv($out, [
+                    $row->periode,
+                    $row->total_penduduk,
+                    $row->total_kk,
+                    $row->laki_laki,
+                    $row->perempuan,
+                    $row->sumber_data,
+                ]);
+            }
+            fclose($out);
+        }, 'statistik-penduduk-' . date('Y-m-d') . '.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    public function importCsv(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'csv_file' => 'required|file|mimes:csv,txt|max:2048',
+        ], [
+            'csv_file.required' => 'Pilih berkas CSV terlebih dahulu.',
+            'csv_file.mimes'    => 'Berkas harus berformat .csv.',
+        ]);
+
+        $handle = fopen($request->file('csv_file')->getRealPath(), 'r');
+        if (!$handle) {
+            return back()->with('error', 'Gagal membaca berkas CSV.');
+        }
+
+        $header = fgetcsv($handle);
+        if (!$header) {
+            fclose($handle);
+            return back()->with('error', 'Berkas CSV kosong.');
+        }
+
+        $header = array_map(fn ($h) => strtolower(trim((string) preg_replace('/^\xEF\xBB\xBF/', '', $h))), $header);
+        $imported = 0;
+
+        while (($data = fgetcsv($handle)) !== false) {
+            if (count($data) < 5) {
+                continue;
+            }
+            $row = array_combine($header, array_pad($data, count($header), null));
+            $periode = trim((string) ($row['periode'] ?? ''));
+            if (!preg_match('/^\d{4}-\d{2}$/', $periode)) {
+                continue;
+            }
+
+            PopulationStatistic::updateOrCreate(
+                ['periode' => $periode],
+                [
+                    'total_penduduk' => max(0, (int) ($row['total_penduduk'] ?? 0)),
+                    'total_kk'       => max(0, (int) ($row['total_kk'] ?? 0)),
+                    'laki_laki'      => max(0, (int) ($row['laki_laki'] ?? 0)),
+                    'perempuan'      => max(0, (int) ($row['perempuan'] ?? 0)),
+                    'sumber_data'    => trim((string) ($row['sumber_data'] ?? '')) ?: null,
+                    'updated_by'     => Auth::user()->name ?? 'Admin',
+                ]
+            );
+            $imported++;
+        }
+
+        fclose($handle);
+
+        if ($imported === 0) {
+            return back()->with('error', 'Tidak ada baris valid yang diimpor. Pastikan kolom: periode (YYYY-MM), total_penduduk, total_kk, laki_laki, perempuan, sumber_data.');
+        }
+
+        AuditLog::record('import', null, "Mengimpor {$imported} baris data statistik penduduk via CSV");
+
+        return redirect()->route('admin.statistics.index')
+            ->with('success', "Berhasil mengimpor {$imported} data statistik penduduk.");
     }
 }
