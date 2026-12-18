@@ -21,6 +21,7 @@ class FileDownloadController extends Controller
         // Pastikan file benar-benar milik permohonan yang diminta (IDOR protection)
         abort_if((int) $file->service_request_id !== (int) $request->id, 404);
 
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
         $disk = Storage::disk('private');
         abort_unless($file->path_privat && $disk->exists($file->path_privat), 404, 'File tidak ditemukan.');
 
