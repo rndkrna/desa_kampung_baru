@@ -155,6 +155,7 @@ Route::middleware(['auth', 'verified', 'role:super_admin|admin_desa|operator_lay
 
     // Laporan APBDes
     Route::middleware('permission:kelola-apbdes')->group(function () {
+        Route::get('apbdes/export-pdf', [AdminBudgetReportController::class, 'exportPdf'])->name('budget.export-pdf');
         Route::get('apbdes/export-csv', [AdminBudgetReportController::class, 'exportCsv'])->name('budget.export-csv');
         Route::post('apbdes/import-csv', [AdminBudgetReportController::class, 'importCsv'])->name('budget.import-csv');
         Route::patch('apbdes/{budget}/toggle-publish', [AdminBudgetReportController::class, 'togglePublish'])->name('budget.toggle-publish');

@@ -145,7 +145,7 @@ class StatisticController extends Controller
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['periode', 'total_penduduk', 'total_kk', 'laki_laki', 'perempuan', 'sumber_data']);
+            fputcsv($out, ['periode', 'total_penduduk', 'total_kk', 'laki_laki', 'perempuan', 'sumber_data'], ';');
 
             foreach ($rows as $row) {
                 fputcsv($out, [
@@ -155,7 +155,7 @@ class StatisticController extends Controller
                     $row->laki_laki,
                     $row->perempuan,
                     $row->sumber_data,
-                ]);
+                ], ';');
             }
             fclose($out);
         }, 'statistik-penduduk-' . date('Y-m-d') . '.csv', [

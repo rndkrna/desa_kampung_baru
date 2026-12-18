@@ -6,6 +6,7 @@ use App\Helpers\CsvImportHelper;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\BudgetReport;
+use App\Models\VillageProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -172,6 +173,14 @@ class BudgetReportController extends Controller
         return back()->with('success', "Laporan APBDes TA {$budget->tahun_anggaran} kini {$status} di portal publik.");
     }
 
+    public function exportPdf(): View
+    {
+        $budgets = BudgetReport::orderBy('tahun_anggaran', 'desc')->get();
+        $profile = VillageProfile::current();
+
+        return view('admin.budget.export-pdf', compact('budgets', 'profile'));
+    }
+
     public function exportCsv(): StreamedResponse
     {
         $rows = BudgetReport::orderBy('tahun_anggaran', 'desc')->get();
@@ -179,7 +188,7 @@ class BudgetReportController extends Controller
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['tahun_anggaran', 'total_pendapatan', 'total_belanja', 'pembiayaan', 'realisasi_persen', 'keterangan', 'is_published']);
+            fputcsv($out, ['tahun_anggaran', 'total_pendapatan', 'total_belanja', 'pembiayaan', 'realisasi_persen', 'keterangan', 'is_published'], ';');
 
             foreach ($rows as $row) {
                 fputcsv($out, [
@@ -190,7 +199,7 @@ class BudgetReportController extends Controller
                     $row->realisasi_persen,
                     $row->keterangan,
                     $row->is_published ? 1 : 0,
-                ]);
+                ], ';');
             }
             fclose($out);
         }, 'laporan-apbdes-' . date('Y-m-d') . '.csv', [
