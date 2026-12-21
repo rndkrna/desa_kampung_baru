@@ -100,7 +100,10 @@
             <p>{{ $profile?->nama_desa ?? 'Kampung Baru' }}, {{ now()->translatedFormat('d F Y') }}</p>
             <p>Kepala Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}</p>
             <div class="ttd-space"></div>
-            <p><strong><u>{{ $profile?->nama_kades ?? 'Kepala Desa Kampung Baru' }}</u></strong></p>
+            <p><strong><u>{{ $kepalaDesa?->nama ?? $profile?->nama_kades ?? 'Kepala Desa Kampung Baru' }}</u></strong></p>
+            @if(!empty($kepalaDesa?->nip))
+                <p style="font-size: 10pt; margin-top: 2px;">NIP. {{ $kepalaDesa->nip }}</p>
+            @endif
         </div>
     </div>
 

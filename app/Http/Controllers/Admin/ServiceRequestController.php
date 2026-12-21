@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\Official;
 use App\Models\ServiceRequest;
 use App\Models\VillageProfile;
 use Illuminate\Http\RedirectResponse;
@@ -69,9 +70,13 @@ class ServiceRequestController extends Controller
     {
         $serviceRequest->load(['service']);
         $profile = VillageProfile::current();
+        $kepalaDesa = Official::active()
+            ->where('jabatan', 'like', '%Kepala Desa%')
+            ->orderBy('urutan_tampil')
+            ->first();
 
         AuditLog::record('print', $serviceRequest, "Mencetak surat pengantar untuk permohonan {$serviceRequest->nomor_tiket}");
 
-        return view('admin.service-requests.print', compact('serviceRequest', 'profile'));
+        return view('admin.service-requests.print', compact('serviceRequest', 'profile', 'kepalaDesa'));
     }
 }

@@ -6,6 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', ($villageProfile?->nama_desa ?? 'Desa Kampung Baru') . ' — Website Resmi Pemerintah Desa')</title>
+    <link rel="icon" type="image/png" href="{{ ($villageProfile ?? null)?->logo_url ?? asset('images/logo-desa.png') }}">
+    <link rel="apple-touch-icon" href="{{ ($villageProfile ?? null)?->logo_url ?? asset('images/logo-desa.png') }}">
     <meta name="description" content="@yield('meta_description', 'Portal resmi Pemerintah Desa Kampung Baru. Pusat informasi, transparansi APBDes, statistik kependudukan, dan pelayanan administrasi masyarakat.')">
     <meta name="author" content="Pemerintah Desa Kampung Baru">
 

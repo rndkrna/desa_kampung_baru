@@ -33,18 +33,6 @@
         </div>
     </div>
 
-    <!-- Alert Sukses / Error -->
-    @if(session('success'))
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-            <button type="button" @click="$el.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-        </div>
-    @endif
 
     <!-- Filter Kategori & Pencarian -->
     <div class="bg-white rounded-2xl border border-village-border p-4 shadow-xs">
@@ -151,7 +139,7 @@
                             <!-- Kategori Lembaga -->
                             <td class="py-3 px-4 whitespace-nowrap">
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-village-bg border border-village-border text-village-dark uppercase">
-                                    {{ $item->kategori }}
+                                    {{ $item->kategori === 'rtrw' ? 'Dusun' : $item->kategori }}
                                 </span>
                             </td>
 

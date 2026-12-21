@@ -159,131 +159,131 @@
         </div>
 
         <!-- 6 Kartu Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
 
             <!-- 1. Profil Desa -->
-            <a href="{{ url('/profil') }}" class="card p-6 card-hover group border border-village-border flex flex-col justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-village-primary/10 text-village-primary flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
-                        <i data-lucide="building-2" class="w-6 h-6"></i>
+            <a href="{{ url('/profil') }}" class="card p-3.5 sm:p-6 card-hover group border border-village-border flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-village-primary/10 text-village-primary flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
+                        <i data-lucide="building-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary group-hover:text-village-secondary transition-colors">
+                        <h3 class="font-heading font-bold text-sm sm:text-lg text-village-primary group-hover:text-village-secondary transition-colors leading-snug">
                             Profil Desa
                         </h3>
-                        <p class="text-sm text-village-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-village-muted mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                             Kenali sejarah, visi-misi, wilayah geografis, dan potensi unggulan desa kami.
                         </p>
                     </div>
                 </div>
-                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-village-primary group-hover:text-village-secondary">
-                    <span>Pelajari Selengkapnya</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-200"></i>
+                <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-village-primary group-hover:text-village-secondary">
+                    <span class="truncate pr-1">Pelajari Selengkapnya</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1.5 duration-200"></i>
                 </div>
             </a>
 
             <!-- 2. Pemerintahan Desa -->
-            <a href="{{ url('/pemerintahan') }}" class="card p-6 card-hover group border border-village-border flex flex-col justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
-                        <i data-lucide="users" class="w-6 h-6"></i>
+            <a href="{{ url('/pemerintahan') }}" class="card p-3.5 sm:p-6 card-hover group border border-village-border flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
+                        <i data-lucide="users" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary group-hover:text-village-secondary transition-colors">
+                        <h3 class="font-heading font-bold text-sm sm:text-lg text-village-primary group-hover:text-village-secondary transition-colors leading-snug">
                             Pemerintahan Desa
                         </h3>
-                        <p class="text-sm text-village-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-village-muted mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                             Lihat struktur organisasi Kepala Desa, Perangkat, BPD, LPM, dan Lembaga Desa.
                         </p>
                     </div>
                 </div>
-                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-village-primary group-hover:text-village-secondary">
-                    <span>Lihat Struktur</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-200"></i>
+                <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-village-primary group-hover:text-village-secondary">
+                    <span class="truncate pr-1">Lihat Struktur</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1.5 duration-200"></i>
                 </div>
             </a>
 
             <!-- 3. Statistik Penduduk -->
-            <a href="{{ url('/statistik') }}" class="card p-6 card-hover group border border-village-border flex flex-col justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
-                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+            <a href="{{ url('/statistik') }}" class="card p-3.5 sm:p-6 card-hover group border border-village-border flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary group-hover:text-village-secondary transition-colors">
+                        <h3 class="font-heading font-bold text-sm sm:text-lg text-village-primary group-hover:text-village-secondary transition-colors leading-snug">
                             Statistik Desa
                         </h3>
-                        <p class="text-sm text-village-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-village-muted mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                             Pelajari ringkasan data kependudukan, kelompok usia, dan profesi yang telah diverifikasi.
                         </p>
                     </div>
                 </div>
-                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-village-primary group-hover:text-village-secondary">
-                    <span>Buka Data Kependudukan</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-200"></i>
+                <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-village-primary group-hover:text-village-secondary">
+                    <span class="truncate pr-1">Buka Data Kependudukan</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1.5 duration-200"></i>
                 </div>
             </a>
 
             <!-- 4. Layanan Administrasi -->
-            <a href="{{ url('/layanan') }}" class="card p-6 card-hover group border border-village-border flex flex-col justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
-                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
+            <a href="{{ url('/layanan') }}" class="card p-3.5 sm:p-6 card-hover group border border-village-border flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
+                        <i data-lucide="file-check-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary group-hover:text-village-secondary transition-colors">
+                        <h3 class="font-heading font-bold text-sm sm:text-lg text-village-primary group-hover:text-village-secondary transition-colors leading-snug">
                             Layanan Surat Online
                         </h3>
-                        <p class="text-sm text-village-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-village-muted mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                             Temukan persyaratan dokumen dan ajukan permohonan surat administrasi secara daring.
                         </p>
                     </div>
                 </div>
-                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-village-primary group-hover:text-village-secondary">
-                    <span>Ajukan Permohonan</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-200"></i>
+                <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-village-primary group-hover:text-village-secondary">
+                    <span class="truncate pr-1">Ajukan Permohonan</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1.5 duration-200"></i>
                 </div>
             </a>
 
             <!-- 5. Transparansi APBDes -->
-            <a href="{{ url('/transparansi') }}" class="card p-6 card-hover group border border-village-border flex flex-col justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
-                        <i data-lucide="landmark" class="w-6 h-6"></i>
+            <a href="{{ url('/transparansi') }}" class="card p-3.5 sm:p-6 card-hover group border border-village-border flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
+                        <i data-lucide="landmark" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary group-hover:text-village-secondary transition-colors">
+                        <h3 class="font-heading font-bold text-sm sm:text-lg text-village-primary group-hover:text-village-secondary transition-colors leading-snug">
                             Transparansi APBDes
                         </h3>
-                        <p class="text-sm text-village-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-village-muted mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                             Akses informasi terbuka pendapatan, belanja, dan realisasi pembangunan fisik desa.
                         </p>
                     </div>
                 </div>
-                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-village-primary group-hover:text-village-secondary">
-                    <span>Rincian Anggaran</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-200"></i>
+                <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-village-primary group-hover:text-village-secondary">
+                    <span class="truncate pr-1">Rincian Anggaran</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1.5 duration-200"></i>
                 </div>
             </a>
 
             <!-- 6. Aspirasi Masyarakat -->
-            <a href="{{ url('/aspirasi') }}" class="card p-6 card-hover group border border-village-border flex flex-col justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
-                        <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+            <a href="{{ url('/aspirasi') }}" class="card p-3.5 sm:p-6 card-hover group border border-village-border flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-village-accent transition-colors duration-250">
+                        <i data-lucide="message-square-heart" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-lg text-village-primary group-hover:text-village-secondary transition-colors">
+                        <h3 class="font-heading font-bold text-sm sm:text-lg text-village-primary group-hover:text-village-secondary transition-colors leading-snug">
                             Aspirasi & Pengaduan
                         </h3>
-                        <p class="text-sm text-village-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-village-muted mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                             Kirimkan saran, aspirasi, atau laporan Anda dengan nomor referensi pemantauan resmi.
                         </p>
                     </div>
                 </div>
-                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-village-primary group-hover:text-village-secondary">
-                    <span>Kirim Pesan Warga</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-200"></i>
+                <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-village-primary group-hover:text-village-secondary">
+                    <span class="truncate pr-1">Kirim Pesan Warga</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1.5 duration-200"></i>
                 </div>
             </a>
 
@@ -430,7 +430,7 @@
         </div>
 
         <!-- Grid 3 Kolom Berita -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             @forelse($newsList as $item)
                 <article class="card overflow-hidden card-hover flex flex-col justify-between group border border-village-border">
                     <div>
@@ -673,7 +673,7 @@
         </div>
 
         <!-- Grid 4 Kolom Lapak -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             @forelse($markets as $item)
                 <div class="card overflow-hidden card-hover border border-village-border flex flex-col justify-between group">
                     <div>

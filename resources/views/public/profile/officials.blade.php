@@ -39,7 +39,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                 @forelse($perangkat as $official)
                     <div class="card overflow-hidden card-hover border border-village-border text-center group">
                         <!-- Foto Pejabat -->
@@ -109,7 +109,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     @foreach($dusun as $official)
                         <div class="card overflow-hidden card-hover border border-village-border text-center group">
                             <div class="relative aspect-[3/4] w-full bg-gray-100 overflow-hidden">
@@ -174,7 +174,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     @foreach($bpd as $official)
                         <div class="card p-5 border border-village-border text-center card-hover">
                             <div class="w-16 h-16 mx-auto rounded-full bg-village-accent/20 text-amber-900 flex items-center justify-center mb-3">
@@ -209,7 +209,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     @foreach($lpm as $official)
                         <div class="card p-5 border border-village-border text-center card-hover">
                             <div class="w-16 h-16 mx-auto rounded-full bg-village-primary/10 text-village-primary flex items-center justify-center mb-3">
@@ -242,7 +242,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     @foreach($pkk as $official)
                         <div class="card p-5 border border-village-border text-center card-hover">
                             <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">

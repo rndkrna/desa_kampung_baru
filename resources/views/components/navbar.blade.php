@@ -8,7 +8,7 @@
         layananDropdown: false,
         informasiDropdown: false
     }"
-    @scroll.window="isScrolled = (window.pageYOffset > 20)"
+    @scroll.window="isScrolled = (window.pageYOffset > 20); if (mobileMenuOpen) { mobileMenuOpen = false; }"
     @keydown.escape.window="profileDropdown = false; layananDropdown = false; informasiDropdown = false; mobileMenuOpen = false"
     class="sticky top-0 z-40 w-full transition-all duration-300 bg-white/95 backdrop-blur-md"
     :class="isScrolled ? 'shadow-nav border-b border-village-border' : 'border-b border-village-border/60'"
