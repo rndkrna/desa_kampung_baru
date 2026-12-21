@@ -12,7 +12,7 @@
         <nav class="text-sm text-village-light/70 mb-3 flex items-center gap-2">
             <a href="{{ route('home') }}" class="hover:text-white transition-colors">Beranda</a>
             <span>/</span>
-            <span>Layanan</span>
+            <a href="{{ url('/layanan') }}" class="hover:text-white transition-colors">Layanan</a>
             <span>/</span>
             <span class="text-white font-medium">Layanan Manual</span>
         </nav>
