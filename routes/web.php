@@ -71,16 +71,16 @@ Route::get('/lapak', [MarketController::class, 'index'])->name('market.index');
 Route::get('/layanan', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/layanan/manual', [ServiceController::class, 'manual'])->name('services.manual');
 Route::get('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'pendudukTidakTetap'])->name('services.penduduk-tidak-tetap');
-Route::post('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'storePendudukTidakTetap'])->name('services.penduduk-tidak-tetap.store')->middleware('throttle:5,60');
-Route::get('/layanan/rekap', [ServiceController::class, 'rekap'])->name('services.rekap')->middleware('throttle:30,1');
-Route::get('/layanan/cek-status', [ServiceController::class, 'checkStatus'])->name('services.check')->middleware('throttle:30,1');
+Route::post('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'storePendudukTidakTetap'])->name('services.penduduk-tidak-tetap.store')->middleware('throttle:30,1');
+Route::get('/layanan/rekap', [ServiceController::class, 'rekap'])->name('services.rekap')->middleware('throttle:120,1');
+Route::get('/layanan/cek-status', [ServiceController::class, 'checkStatus'])->name('services.check')->middleware('throttle:120,1');
 Route::get('/layanan/{slug}', [ServiceController::class, 'show'])->name('services.show');
-Route::post('/layanan/{slug}', [ServiceController::class, 'submit'])->name('services.submit')->middleware('throttle:5,60');
+Route::post('/layanan/{slug}', [ServiceController::class, 'submit'])->name('services.submit')->middleware('throttle:30,1');
 
 // Aspirasi & Pengaduan Warga (Dilindungi Rate-Limiting: maks 5 kiriman per 60 menit)
 Route::get('/aspirasi', [AspirationController::class, 'index'])->name('aspirations.index');
-Route::post('/aspirasi', [AspirationController::class, 'store'])->name('aspirations.store')->middleware('throttle:5,60');
-Route::get('/aspirasi/cek', [AspirationController::class, 'check'])->name('aspirations.check')->middleware('throttle:30,1');
+Route::post('/aspirasi', [AspirationController::class, 'store'])->name('aspirations.store')->middleware('throttle:30,1');
+Route::get('/aspirasi/cek', [AspirationController::class, 'check'])->name('aspirations.check')->middleware('throttle:120,1');
 
 // Kontak Kantor Desa
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index');
