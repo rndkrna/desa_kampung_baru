@@ -59,11 +59,6 @@
                                 </div>
                             @endif
 
-                            <div class="absolute top-3 right-3">
-                                <span class="badge bg-village-primary text-village-accent text-[11px] font-semibold px-2 py-0.5 rounded shadow">
-                                    {{ $official->jabatan }}
-                                </span>
-                            </div>
                         </div>
 
                         <!-- Keterangan Pejabat -->
@@ -128,11 +123,6 @@
                                     </div>
                                 @endif
 
-                                <div class="absolute top-3 right-3">
-                                    <span class="badge bg-village-primary text-village-accent text-[11px] font-semibold px-2 py-0.5 rounded shadow">
-                                        {{ $official->jabatan }}
-                                    </span>
-                                </div>
                             </div>
 
                             <div class="p-5">

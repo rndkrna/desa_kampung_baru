@@ -5,17 +5,15 @@
         isScrolled: false,
         mobileMenuOpen: false,
         lastScrollY: 0,
+        openedAt: 0,
         profileDropdown: false,
         layananDropdown: false,
         informasiDropdown: false
     }"
     @scroll.window="
         isScrolled = (window.pageYOffset > 20);
-        if (mobileMenuOpen && Math.abs(window.pageYOffset - lastScrollY) > 40) {
+        if (mobileMenuOpen && (Date.now() - openedAt > 300) && Math.abs(window.pageYOffset - lastScrollY) > 60) {
             mobileMenuOpen = false;
-        }
-        if (!mobileMenuOpen) {
-            lastScrollY = window.pageYOffset;
         }
     "
     @keydown.escape.window="profileDropdown = false; layananDropdown = false; informasiDropdown = false; mobileMenuOpen = false"
@@ -217,7 +215,7 @@
 
                 <!-- Mobile Hamburger Button -->
                 <button
-                    @click="mobileMenuOpen = !mobileMenuOpen"
+                    @click="mobileMenuOpen = !mobileMenuOpen; if (mobileMenuOpen) { lastScrollY = window.pageYOffset; openedAt = Date.now(); }"
                     type="button"
                     :aria-expanded="mobileMenuOpen"
                     class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-village-primary hover:bg-village-primary/10 focus:outline-none focus:ring-2 focus:ring-village-accent"

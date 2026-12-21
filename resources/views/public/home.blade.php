@@ -178,7 +178,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-village-primary/5 text-[11px] sm:text-xs font-semibold text-village-primary group-hover:bg-village-primary group-hover:text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-village-primary/5 text-[11px] sm:text-xs font-semibold text-village-primary group-hover:bg-village-primary group-hover:!text-white transition-colors truncate">
                         <span>Selengkapnya</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
@@ -189,7 +189,7 @@
             <a href="{{ url('/pemerintahan') }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-teal-50/50 p-4 sm:p-6 border border-village-border/80 shadow-sm hover:shadow-xl hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-400 opacity-75 group-hover:opacity-100 transition-opacity"></div>
                 <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-emerald-700 group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-emerald-700 group-hover:!text-white group-hover:scale-105 transition-all duration-300">
                         <i data-lucide="users" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
@@ -202,7 +202,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-[11px] sm:text-xs font-semibold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-[11px] sm:text-xs font-semibold text-emerald-800 group-hover:bg-emerald-700 group-hover:!text-white transition-colors truncate">
                         <span>Lihat Struktur</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
@@ -213,7 +213,7 @@
             <a href="{{ url('/statistik') }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-blue-50/50 p-4 sm:p-6 border border-village-border/80 shadow-sm hover:shadow-xl hover:border-blue-500/40 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-sky-400 opacity-75 group-hover:opacity-100 transition-opacity"></div>
                 <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-blue-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-blue-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:!text-white group-hover:scale-105 transition-all duration-300">
                         <i data-lucide="bar-chart-3" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
@@ -226,7 +226,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[11px] sm:text-xs font-semibold text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[11px] sm:text-xs font-semibold text-blue-700 group-hover:bg-blue-600 group-hover:!text-white transition-colors truncate">
                         <span>Data Penduduk</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
@@ -237,7 +237,7 @@
             <a href="{{ url('/layanan') }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-amber-50/50 p-4 sm:p-6 border border-village-border/80 shadow-sm hover:shadow-xl hover:border-amber-500/40 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-400 opacity-75 group-hover:opacity-100 transition-opacity"></div>
                 <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 text-amber-800 ring-1 ring-amber-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 text-amber-800 ring-1 ring-amber-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:!text-white group-hover:scale-105 transition-all duration-300">
                         <i data-lucide="file-check-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
@@ -250,7 +250,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-[11px] sm:text-xs font-semibold text-amber-800 group-hover:bg-amber-600 group-hover:text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-[11px] sm:text-xs font-semibold text-amber-800 group-hover:bg-amber-600 group-hover:!text-white transition-colors truncate">
                         <span>Ajukan Surat</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
@@ -261,7 +261,7 @@
             <a href="{{ url('/transparansi') }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-purple-50/50 p-4 sm:p-6 border border-village-border/80 shadow-sm hover:shadow-xl hover:border-purple-500/40 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-fuchsia-400 opacity-75 group-hover:opacity-100 transition-opacity"></div>
                 <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 text-purple-700 ring-1 ring-purple-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 text-purple-700 ring-1 ring-purple-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-purple-600 group-hover:!text-white group-hover:scale-105 transition-all duration-300">
                         <i data-lucide="landmark" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
@@ -274,7 +274,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 text-[11px] sm:text-xs font-semibold text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 text-[11px] sm:text-xs font-semibold text-purple-700 group-hover:bg-purple-600 group-hover:!text-white transition-colors truncate">
                         <span>Rincian Anggaran</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
@@ -285,7 +285,7 @@
             <a href="{{ url('/aspirasi') }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-rose-50/50 p-4 sm:p-6 border border-village-border/80 shadow-sm hover:shadow-xl hover:border-rose-500/40 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-pink-400 opacity-75 group-hover:opacity-100 transition-opacity"></div>
                 <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rose-50 text-rose-700 ring-1 ring-rose-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-rose-600 group-hover:text-white group-hover:scale-105 transition-all duration-300">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rose-50 text-rose-700 ring-1 ring-rose-200/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-rose-600 group-hover:!text-white group-hover:scale-105 transition-all duration-300">
                         <i data-lucide="message-square-heart" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
@@ -298,7 +298,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-[11px] sm:text-xs font-semibold text-rose-700 group-hover:bg-rose-600 group-hover:text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-[11px] sm:text-xs font-semibold text-rose-700 group-hover:bg-rose-600 group-hover:!text-white transition-colors truncate">
                         <span>Kirim Pesan</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
