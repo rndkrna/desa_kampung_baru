@@ -6,8 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Dashboard Admin') — Panel Kelola Desa Kampung Baru</title>
-    <link rel="icon" type="image/png" href="{{ ($villageProfile ?? null)?->logo_url ?? asset('images/logo-desa.png') }}">
-    <link rel="apple-touch-icon" href="{{ ($villageProfile ?? null)?->logo_url ?? asset('images/logo-desa.png') }}">
+    <link rel="icon" type="image/png" href="{{ isset($villageProfile) && $villageProfile->logo_url ? $villageProfile->logo_url : asset('images/logo-desa.png') }}">
+    <link rel="apple-touch-icon" href="{{ isset($villageProfile) && $villageProfile->logo_url ? $villageProfile->logo_url : asset('images/logo-desa.png') }}">
 
     <!-- Google Fonts: Poppins & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
