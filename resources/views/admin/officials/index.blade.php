@@ -21,7 +21,7 @@
                 Aparatur Pemerintah & Lembaga Desa
             </h2>
             <p class="text-xs text-village-muted mt-0.5">
-                Struktur organisasi Pemerintah Desa, BPD, LPM, PKK, dan Pengurus RT/RW.
+                Struktur organisasi Pemerintah Desa, Pengurus Dusun, BPD, LPM, dan PKK.
             </p>
         </div>
         <div>
@@ -65,7 +65,7 @@
                     <option value="bpd" {{ request('kategori') === 'bpd' ? 'selected' : '' }}>Badan Permusyawaratan Desa (BPD)</option>
                     <option value="lpm" {{ request('kategori') === 'lpm' ? 'selected' : '' }}>Lembaga Pemberdayaan Masyarakat (LPM)</option>
                     <option value="pkk" {{ request('kategori') === 'pkk' ? 'selected' : '' }}>Tim Penggerak PKK</option>
-                    <option value="rtrw" {{ request('kategori') === 'rtrw' ? 'selected' : '' }}>Ketua RT / RW</option>
+                    <option value="rtrw" {{ request('kategori') === 'rtrw' ? 'selected' : '' }}>Pengurus Dusun</option>
                 </select>
             </div>
 

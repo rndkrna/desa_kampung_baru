@@ -25,10 +25,11 @@ class ProfileController extends Controller
     {
         $profile = VillageProfile::current();
         $perangkat = Official::active()->byKategori('perangkat')->ordered()->get();
+        $dusun = Official::active()->byKategori('rtrw')->ordered()->get();
         $bpd = Official::active()->byKategori('bpd')->ordered()->get();
         $lpm = Official::active()->byKategori('lpm')->ordered()->get();
         $pkk = Official::active()->byKategori('pkk')->ordered()->get();
 
-        return view('public.profile.officials', compact('profile', 'perangkat', 'bpd', 'lpm', 'pkk'));
+        return view('public.profile.officials', compact('profile', 'perangkat', 'dusun', 'bpd', 'lpm', 'pkk'));
     }
 }

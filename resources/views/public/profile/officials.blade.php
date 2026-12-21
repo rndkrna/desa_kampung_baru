@@ -95,7 +95,72 @@
         </section>
 
         <!-- =========================================================
-             2. BADAN PERMUSYAWARATAN DESA (BPD)
+             2. KEPALA DUSUN & PENGURUS DUSUN
+             ========================================================= -->
+        @if(isset($dusun) && $dusun->isNotEmpty())
+            <section data-reveal>
+                <div class="border-b border-village-border pb-4 mb-8">
+                    <span class="badge-green mb-1">Kewilayahan Dusun</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-village-primary">
+                        Kepala Dusun & Pengurus Dusun
+                    </h2>
+                    <p class="text-village-muted text-sm mt-1">
+                        Unsur kewilayahan yang membantu Kepala Desa dalam penyelenggaraan pemerintahan dan pelayanan masyarakat di tingkat dusun.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    @foreach($dusun as $official)
+                        <div class="card overflow-hidden card-hover border border-village-border text-center group">
+                            <div class="relative aspect-[3/4] w-full bg-gray-100 overflow-hidden">
+                                @if($official->foto)
+                                    <img
+                                        src="{{ asset('storage/' . $official->foto) }}"
+                                        alt="{{ $official->nama }}"
+                                        onerror="this.onerror=null; this.src='{{ asset('images/default-avatar.png') }}';"
+                                        loading="lazy"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-350"
+                                    >
+                                @else
+                                    <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-village-primary to-village-secondary text-white">
+                                        <i data-lucide="user" class="w-20 h-20 text-village-accent/70"></i>
+                                        <span class="text-[10px] uppercase font-semibold mt-2 tracking-wider text-white/80">Foto Pengurus Dusun</span>
+                                    </div>
+                                @endif
+
+                                <div class="absolute top-3 right-3">
+                                    <span class="badge bg-village-primary text-village-accent text-[11px] font-semibold px-2 py-0.5 rounded shadow">
+                                        {{ $official->jabatan }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-5">
+                                <h3 class="font-heading font-bold text-base text-village-primary group-hover:text-village-secondary transition-colors">
+                                    {{ $official->nama }}
+                                </h3>
+                                <p class="text-xs font-semibold text-village-secondary mt-1">
+                                    {{ $official->jabatan }}
+                                </p>
+                                @if($official->nip)
+                                    <p class="text-[11px] text-village-muted mt-0.5">
+                                        NIP: {{ $official->nip }}
+                                    </p>
+                                @endif
+                                @if($official->periode_mulai && $official->periode_selesai)
+                                    <p class="text-[11px] text-village-muted mt-1 inline-block bg-gray-50 px-2.5 py-0.5 rounded">
+                                        Periode: {{ $official->periode_mulai }} – {{ $official->periode_selesai }}
+                                    </p>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
+        <!-- =========================================================
+             3. BADAN PERMUSYAWARATAN DESA (BPD)
              ========================================================= -->
         @if($bpd->isNotEmpty())
             <section data-reveal>

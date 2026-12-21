@@ -76,7 +76,7 @@
                         <option value="bpd" {{ old('kategori', $official->kategori) === 'bpd' ? 'selected' : '' }}>Badan Permusyawaratan Desa (BPD)</option>
                         <option value="lpm" {{ old('kategori', $official->kategori) === 'lpm' ? 'selected' : '' }}>Lembaga Pemberdayaan Masyarakat (LPM)</option>
                         <option value="pkk" {{ old('kategori', $official->kategori) === 'pkk' ? 'selected' : '' }}>Tim Penggerak PKK</option>
-                        <option value="rtrw" {{ old('kategori', $official->kategori) === 'rtrw' ? 'selected' : '' }}>Pengurus RT / RW</option>
+                        <option value="rtrw" {{ old('kategori', $official->kategori) === 'rtrw' ? 'selected' : '' }}>Pengurus Dusun</option>
                     </select>
                 </div>
             </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\ServiceRequest;
+use App\Models\VillageProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -62,5 +63,15 @@ class ServiceRequestController extends Controller
         return redirect()
             ->route('admin.service-requests.show', $serviceRequest)
             ->with('success', 'Status permohonan berhasil diperbarui.');
+    }
+
+    public function printLetter(ServiceRequest $serviceRequest): View
+    {
+        $serviceRequest->load(['service']);
+        $profile = VillageProfile::current();
+
+        AuditLog::record('print', $serviceRequest, "Mencetak surat pengantar untuk permohonan {$serviceRequest->nomor_tiket}");
+
+        return view('admin.service-requests.print', compact('serviceRequest', 'profile'));
     }
 }

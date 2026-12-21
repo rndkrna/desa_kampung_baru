@@ -181,9 +181,10 @@ Route::middleware(['auth', 'verified', 'role:super_admin|admin_desa|operator_lay
         Route::get('layanan', fn () => redirect()->route('admin.admin-services.index'));
     });
 
-    // Permohonan Layanan (hanya index, show, update status)
+    // Permohonan Layanan (hanya index, show, update status, cetak surat)
     Route::middleware('permission:proses-pengajuan-layanan')->group(function () {
         Route::get('permohonan/{request}/file/{file}', [FileDownloadController::class, 'download'])->name('service-requests.file.download');
+        Route::get('permohonan/{serviceRequest}/cetak', [AdminServiceRequestController::class, 'printLetter'])->name('service-requests.print');
         Route::resource('permohonan', AdminServiceRequestController::class)
             ->names('service-requests')
             ->parameters(['permohonan' => 'serviceRequest'])
