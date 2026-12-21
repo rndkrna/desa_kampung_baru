@@ -4,11 +4,20 @@
     x-data="{
         isScrolled: false,
         mobileMenuOpen: false,
+        lastScrollY: 0,
         profileDropdown: false,
         layananDropdown: false,
         informasiDropdown: false
     }"
-    @scroll.window="isScrolled = (window.pageYOffset > 20); if (mobileMenuOpen) { mobileMenuOpen = false; }"
+    @scroll.window="
+        isScrolled = (window.pageYOffset > 20);
+        if (mobileMenuOpen && Math.abs(window.pageYOffset - lastScrollY) > 40) {
+            mobileMenuOpen = false;
+        }
+        if (!mobileMenuOpen) {
+            lastScrollY = window.pageYOffset;
+        }
+    "
     @keydown.escape.window="profileDropdown = false; layananDropdown = false; informasiDropdown = false; mobileMenuOpen = false"
     class="sticky top-0 z-40 w-full transition-all duration-300 bg-white/95 backdrop-blur-md"
     :class="isScrolled ? 'shadow-nav border-b border-village-border' : 'border-b border-village-border/60'"
