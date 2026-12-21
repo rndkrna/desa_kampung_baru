@@ -42,6 +42,22 @@
             </div>
         </div>
 
+        <!-- Grafik Visualisasi APBDes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 card p-6 border border-village-border">
+                <h2 class="font-heading font-bold text-base sm:text-lg text-village-primary mb-4">Perbandingan Pendapatan, Belanja & Pembiayaan</h2>
+                <div class="relative h-64">
+                    <canvas id="budgetBarChart"></canvas>
+                </div>
+            </div>
+            <div class="lg:col-span-5 card p-6 border border-village-border flex flex-col justify-between">
+                <h2 class="font-heading font-bold text-base sm:text-lg text-village-primary mb-4">Capaian Realisasi Anggaran</h2>
+                <div class="relative h-56 flex items-center justify-center">
+                    <canvas id="budgetDoughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
         <!-- Keterangan Tambahan -->
         @if($budget->keterangan)
             <div class="card p-8 border border-village-border">
@@ -69,4 +85,83 @@
     </div>
 </div>
 
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const pendapatan = {{ (float) $budget->total_pendapatan }};
+    const belanja = {{ (float) $budget->total_belanja }};
+    const pembiayaan = {{ (float) ($budget->pembiayaan ?? 0) }};
+    const realisasi = Math.min(100, Math.max(0, {{ (float) $budget->realisasi_persen }}));
+    const sisa = Math.max(0, +(100 - realisasi).toFixed(2));
+
+    const formatRp = (v) => 'Rp ' + new Intl.NumberFormat('id-ID').format(v);
+
+    const barCtx = document.getElementById('budgetBarChart');
+    if (barCtx) {
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Total Pendapatan', 'Total Belanja', 'Pembiayaan'],
+                datasets: [{
+                    label: 'Nominal (Rp)',
+                    data: [pendapatan, belanja, pembiayaan],
+                    backgroundColor: ['#059669', '#d97706', '#2563eb'],
+                    borderRadius: 8,
+                    maxBarThickness: 56,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => formatRp(ctx.raw)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: (val) => formatRp(val)
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const doughnutCtx = document.getElementById('budgetDoughnutChart');
+    if (doughnutCtx) {
+        new Chart(doughnutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Terealisasi (%)', 'Sisa (%)'],
+                datasets: [{
+                    data: [realisasi, sisa],
+                    backgroundColor: ['#d4af37', '#e5e7eb'],
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => `${ctx.label}: ${ctx.raw}%`
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+@endpush
 @endsection

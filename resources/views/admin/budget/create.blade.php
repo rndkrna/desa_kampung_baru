@@ -30,24 +30,24 @@
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Total Pendapatan (Rp) <span class="text-red-500">*</span></label>
-                    <input type="number" name="total_pendapatan" value="{{ old('total_pendapatan') }}"
-                           min="0" step="1" required placeholder="0"
+                    <input type="text" inputmode="numeric" data-nominal-input name="total_pendapatan" value="{{ old('total_pendapatan') }}"
+                           required placeholder="0"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('total_pendapatan') border-red-400 @enderror">
                     @error('total_pendapatan') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Total Belanja (Rp) <span class="text-red-500">*</span></label>
-                    <input type="number" name="total_belanja" value="{{ old('total_belanja') }}"
-                           min="0" step="1" required placeholder="0"
+                    <input type="text" inputmode="numeric" data-nominal-input name="total_belanja" value="{{ old('total_belanja') }}"
+                           required placeholder="0"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent @error('total_belanja') border-red-400 @enderror">
                     @error('total_belanja') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Pembiayaan (Rp)</label>
-                    <input type="number" name="pembiayaan" value="{{ old('pembiayaan', 0) }}"
-                           min="0" step="1" placeholder="0"
+                    <input type="text" inputmode="numeric" data-nominal-input name="pembiayaan" value="{{ old('pembiayaan', 0) }}"
+                           placeholder="0"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                 </div>
 
@@ -93,4 +93,24 @@
         </div>
     </form>
 </div>
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const formatRibuan = (val) => {
+        const digits = String(val).replace(/\D/g, '');
+        return digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+    };
+    const inputs = document.querySelectorAll('[data-nominal-input]');
+    inputs.forEach((input) => {
+        if (input.value) input.value = formatRibuan(parseInt(input.value, 10) || input.value);
+        input.addEventListener('input', () => {
+            input.value = formatRibuan(input.value);
+        });
+        input.form?.addEventListener('submit', () => {
+            input.value = input.value.replace(/\./g, '') || '0';
+        });
+    });
+});
+</script>
+@endpush
 @endsection

@@ -95,6 +95,7 @@
 
         {{-- Hasil Pencarian Tiket --}}
         @if($searched)
+            <div id="cek-tiket-hasil" class="scroll-mt-28">
             @if($searchedRequest)
             <div class="max-w-xl mx-auto mt-8 border border-gray-200 rounded-2xl p-6 bg-gray-50/70 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-200">
@@ -130,6 +131,12 @@
                 Nomor tiket <strong>"{{ request('tiket') }}"</strong> tidak ditemukan dalam sistem. Pastikan kode yang dimasukkan tepat.
             </div>
             @endif
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    document.getElementById('cek-tiket-hasil')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+            </script>
         @endif
     </div>
 
