@@ -78,6 +78,12 @@
                 @else
                 <span class="inline-flex px-2 py-0.5 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">Datang Langsung</span>
                 @endif
+                @if(str_contains(strtolower($service->slug . ' ' . $service->nama_layanan), 'sktm') || str_contains(strtolower($service->slug . ' ' . $service->nama_layanan), 'tidak-mampu') || str_contains(strtolower($service->nama_layanan), 'tidak mampu'))
+                <a href="{{ route('services.template-sktm') }}" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-semibold text-amber-700 hover:underline">
+                    Template Pernyataan
+                </a>
+                @endif
                 <a href="{{ route('services.show', $service->slug) }}"
                    class="ml-auto inline-flex items-center gap-1 text-sm font-medium text-village-primary hover:text-village-secondary transition-colors">
                     Detail

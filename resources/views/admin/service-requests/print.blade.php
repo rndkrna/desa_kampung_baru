@@ -6,35 +6,36 @@
     <title>Cetak Surat — {{ $serviceRequest->nomor_tiket ?? '#' . $serviceRequest->id }}</title>
     <style>
         @page { size: A4; margin: 0; }
-        body { font-family: 'Times New Roman', Times, serif; color: #111827; max-width: 210mm; margin: 24px auto; padding: 20mm 24mm; font-size: 12pt; line-height: 1.75; background: #fff; }
-        p { text-align: justify; margin: 0 0 12px; }
-        .toolbar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 20px; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { font-family: 'Times New Roman', Times, serif; color: #111827; max-width: 210mm; margin: 20px auto; padding: 14mm 20mm; font-size: 11.5pt; line-height: 1.55; background: #fff; }
+        p { text-align: justify; margin: 0 0 8px; }
+        .toolbar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px; font-family: 'Segoe UI', Arial, sans-serif; }
         .btn { padding: 8px 16px; border-radius: 6px; border: none; background: #174B3A; color: #fff; font-weight: 600; cursor: pointer; font-size: 13px; }
-        .kop { display: flex; align-items: center; gap: 16px; border-bottom: 4px double #111827; padding-bottom: 12px; margin-bottom: 28px; }
-        .kop img { width: 74px; height: 74px; object-fit: contain; }
+        .kop { display: flex; align-items: center; gap: 14px; border-bottom: 4px double #111827; padding-bottom: 10px; margin-bottom: 18px; }
+        .kop img { width: 68px; height: 68px; object-fit: contain; }
         .kop-text { flex: 1; text-align: center; }
-        .kop-text h2 { margin: 0; font-size: 13pt; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.35; }
-        .kop-text h1 { margin: 2px 0; font-size: 16pt; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; }
-        .kop-text p { margin: 2px 0 0; font-size: 10pt; text-align: center; }
-        .title { text-align: center; margin-bottom: 26px; }
-        .title h3 { margin: 0; font-size: 13pt; text-transform: uppercase; text-decoration: underline; letter-spacing: 0.5px; }
-        .title p { margin: 4px 0 0; font-size: 11pt; text-align: center; }
-        .data-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px 16px; }
-        .data-table td { padding: 4px 6px; vertical-align: top; }
+        .kop-text h2 { margin: 0; font-size: 12.5pt; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.3; }
+        .kop-text h1 { margin: 2px 0; font-size: 15.5pt; text-transform: uppercase; letter-spacing: 1px; line-height: 1.25; }
+        .kop-text p { margin: 2px 0 0; font-size: 9.5pt; text-align: center; }
+        .title { text-align: center; margin-bottom: 16px; }
+        .title h3 { margin: 0; font-size: 12.5pt; text-transform: uppercase; text-decoration: underline; letter-spacing: 0.5px; }
+        .title p { margin: 3px 0 0; font-size: 10.5pt; text-align: center; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px 12px; }
+        .data-table td { padding: 2.5px 6px; vertical-align: top; }
         .data-table td:first-child { width: 185px; }
         .data-table td:nth-child(2) { width: 16px; }
-        .ttd { margin-top: 48px; display: flex; justify-content: flex-end; }
+        .ttd { margin-top: 26px; display: flex; justify-content: flex-end; page-break-inside: avoid; break-inside: avoid; }
         .ttd-box { width: 260px; text-align: center; }
         .ttd-box p { text-align: center; margin: 0 0 2px; }
-        .ttd-space { height: 74px; }
+        .ttd-space { height: 60px; }
         @media print {
             .toolbar { display: none; }
-            body { margin: 0; padding: 20mm 24mm; max-width: none; }
+            body { margin: 0; padding: 14mm 20mm; max-width: none; }
         }
     </style>
 </head>
 <body>
     <div class="toolbar">
+        <button type="button" onclick="downloadWord()" class="btn" style="background: #1d4ed8;">Download Word (.doc)</button>
         <button type="button" onclick="window.print()" class="btn">Cetak / Simpan PDF</button>
     </div>
 
@@ -48,9 +49,17 @@
         </div>
     </div>
 
+    @php
+        $layananLower = strtolower(($serviceRequest->service?->slug ?? '') . ' ' . ($serviceRequest->service?->nama_layanan ?? ''));
+        $judulSurat = (str_contains($layananLower, 'skck') || str_contains($layananLower, 'kepolisian'))
+            ? 'SURAT PENGANTAR PEMBUATAN SURAT KETERANGAN CATATAN KEPOLISIAN (SKCK)'
+            : ($serviceRequest->service->nama_layanan ?? 'Surat Keterangan');
+    @endphp
+
     <div class="title">
-        <h3>{{ $serviceRequest->service->nama_layanan ?? 'Surat Keterangan' }}</h3>
-        <p>Nomor Registrasi: {{ $serviceRequest->nomor_tiket ?? '#' . $serviceRequest->id }}</p>
+        <h3>{{ $judulSurat }}</h3>
+        <p>Nomor : ........... / ........... / ........... / {{ now()->format('Y') }}</p>
+        <p style="font-size: 9.5pt; color: #4b5563; margin-top: 2px;">Nomor Registrasi Sistem: {{ $serviceRequest->nomor_tiket ?? '#' . $serviceRequest->id }}</p>
     </div>
 
     <p>Yang bertanda tangan di bawah ini, Kepala Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}, Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}, menerangkan dengan sebenarnya bahwa:</p>
@@ -132,6 +141,8 @@
         <p>Surat pengantar ini diberikan kepada yang bersangkutan sebagai kelengkapan administrasi pendaftaran pernikahan pada Kantor Urusan Agama (KUA) Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}.</p>
     @elseif(str_contains($layananLower, 'kematian') || str_contains($layananLower, 'waris'))
         <p>Berdasarkan laporan dan data kependudukan desa, keterangan mengenai peristiwa kematian / hubungan ahli waris sebagaimana tercantum di atas adalah benar adanya dan tercatat di Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}.</p>
+    @elseif(str_contains($layananLower, 'skck') || str_contains($layananLower, 'kepolisian'))
+        <p>Sepanjang pengetahuan kami dan berdasarkan catatan yang ada pada Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, nama tersebut di atas benar merupakan warga kami yang berkelakuan baik, tidak pernah tersangkut perkara pidana/kriminal, serta surat pengantar ini diberikan untuk keperluan pengurusan <strong>Surat Keterangan Catatan Kepolisian (SKCK)</strong> di Kepolisian.</p>
     @elseif(str_contains($layananLower, 'beda-nama') || str_contains($layananLower, 'beda nama'))
         <p>Berdasarkan dokumen kependudukan yang telah diverifikasi, kedua penulisan identitas sebagaimana tercantum di atas adalah milik satu orang yang sama, yakni pemohon tersebut.</p>
     @endif
@@ -151,6 +162,32 @@
     </div>
 
     <script>
+        function downloadWord() {
+            const clone = document.body.cloneNode(true);
+            clone.querySelector('.toolbar')?.remove();
+            clone.querySelectorAll('script').forEach((s) => s.remove());
+
+            const styles = document.querySelector('style')?.innerHTML || '';
+            const html = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head><meta charset="utf-8"><style>${styles}</style></head>
+                <body>${clone.innerHTML}</body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Surat-{{ $serviceRequest->nomor_tiket ?? $serviceRequest->id }}.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
         window.addEventListener('load', () => {
             setTimeout(() => window.print(), 300);
         });

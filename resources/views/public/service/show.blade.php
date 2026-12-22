@@ -129,7 +129,14 @@
                 {{-- Form Khusus Sesuai Jenis Layanan (Standar Administrasi Desa) --}}
                 @if(str_contains($slugLower, 'tidak-mampu') || str_contains($slugLower, 'sktm') || str_contains($slugLower, 'tidak mampu'))
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
-                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Khusus SKTM (Standar Kemensos / Desa)</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Khusus SKTM (Standar Kemensos / Desa)</p>
+                            <a href="{{ route('services.template-sktm') }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1 text-[11px] font-semibold text-village-primary hover:underline">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span>Template Surat Pernyataan Tidak Mampu &rarr;</span>
+                            </a>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-medium text-gray-700 mb-1">Nomor KK (16 Digit) <span class="text-red-500">*</span></label>
@@ -259,6 +266,54 @@
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-medium text-gray-700 mb-1">Hubungan Pemohon dengan Almarhum <span class="text-red-500">*</span></label>
                                 <input type="text" name="extra[Hubungan Keluarga]" value="{{ old('extra.Hubungan Keluarga') }}" required placeholder="Contoh: Anak Kandung / Istri / Suami"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                @elseif(str_contains($slugLower, 'skck') || str_contains($slugLower, 'kepolisian'))
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Khusus Pengantar SKCK (Standar Kepolisian)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Tempat / Tanggal Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Tempat, Tgl Lahir]" value="{{ old('extra.Tempat, Tgl Lahir') }}" required placeholder="Contoh: Aceh Singkil, 15 Agustus 1997"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <select name="extra[Jenis Kelamin]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Agama <span class="text-red-500">*</span></label>
+                                <select name="extra[Agama]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Status Perkawinan</label>
+                                <select name="extra[Status Perkawinan]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Belum Kawin">Belum Kawin</option>
+                                    <option value="Kawin">Kawin</option>
+                                    <option value="Cerai Hidup">Cerai Hidup</option>
+                                    <option value="Cerai Mati">Cerai Mati</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan]" value="{{ old('extra.Pekerjaan') }}" required placeholder="Contoh: Karyawan Swasta / Pelajar"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Kewarganegaraan</label>
+                                <input type="text" name="extra[Kewarganegaraan]" value="{{ old('extra.Kewarganegaraan', 'Indonesia') }}"
                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
                             </div>
                         </div>
