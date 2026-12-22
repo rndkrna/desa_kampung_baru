@@ -71,7 +71,12 @@ class ServiceRequestController extends Controller
         $serviceRequest->load(['service']);
         $profile = VillageProfile::current();
         $kepalaDesa = Official::active()
-            ->where('jabatan', 'like', '%Kepala Desa%')
+            ->where(function ($q) {
+                $q->whereRaw('LOWER(jabatan) LIKE ?', ['%kepala desa%'])
+                  ->orWhereRaw('LOWER(jabatan) LIKE ?', ['%keuchik%'])
+                  ->orWhereRaw('LOWER(jabatan) LIKE ?', ['%kepala kampung%'])
+                  ->orWhereRaw('LOWER(jabatan) LIKE ?', ['%kades%']);
+            })
             ->orderBy('urutan_tampil')
             ->first();
 

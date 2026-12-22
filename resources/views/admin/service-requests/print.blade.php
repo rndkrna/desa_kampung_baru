@@ -52,14 +52,13 @@
     @php
         $layananLower = strtolower(($serviceRequest->service?->slug ?? '') . ' ' . ($serviceRequest->service?->nama_layanan ?? ''));
         $judulSurat = (str_contains($layananLower, 'skck') || str_contains($layananLower, 'kepolisian'))
-            ? 'SURAT PENGANTAR PEMBUATAN SURAT KETERANGAN CATATAN KEPOLISIAN (SKCK)'
+            ? 'SURAT PENGANTAR KETERANGAN CATATAN KEPOLISIAN (SKCK)'
             : ($serviceRequest->service->nama_layanan ?? 'Surat Keterangan');
     @endphp
 
     <div class="title">
         <h3>{{ $judulSurat }}</h3>
         <p>Nomor : ........... / ........... / ........... / {{ now()->format('Y') }}</p>
-        <p style="font-size: 9.5pt; color: #4b5563; margin-top: 2px;">Nomor Registrasi Sistem: {{ $serviceRequest->nomor_tiket ?? '#' . $serviceRequest->id }}</p>
     </div>
 
     <p>Yang bertanda tangan di bawah ini, Kepala Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}, Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}, menerangkan dengan sebenarnya bahwa:</p>
@@ -166,6 +165,47 @@
             const clone = document.body.cloneNode(true);
             clone.querySelector('.toolbar')?.remove();
             clone.querySelectorAll('script').forEach((s) => s.remove());
+
+            const kop = clone.querySelector('.kop');
+            if (kop) {
+                const img = kop.querySelector('img');
+                const kopText = kop.querySelector('.kop-text');
+                if (img && kopText) {
+                    img.setAttribute('width', '68');
+                    img.setAttribute('height', '68');
+                    img.style.width = '68px';
+                    img.style.height = '68px';
+                    const table = document.createElement('table');
+                    table.setAttribute('width', '100%');
+                    table.style.borderCollapse = 'collapse';
+                    table.style.borderBottom = '3px double #111827';
+                    table.style.marginBottom = '16px';
+                    table.innerHTML = `
+                        <tr>
+                            <td width="82" style="vertical-align: middle; padding-bottom: 8px;">${img.outerHTML}</td>
+                            <td style="vertical-align: middle; text-align: center; padding-bottom: 8px;">${kopText.innerHTML}</td>
+                        </tr>
+                    `;
+                    kop.replaceWith(table);
+                }
+            }
+
+            const ttd = clone.querySelector('.ttd');
+            if (ttd) {
+                const ttdBox = ttd.querySelector('.ttd-box');
+                if (ttdBox) {
+                    const ttdTable = document.createElement('table');
+                    ttdTable.setAttribute('width', '100%');
+                    ttdTable.style.marginTop = '24px';
+                    ttdTable.innerHTML = `
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td width="250" style="text-align: center;">${ttdBox.innerHTML}</td>
+                        </tr>
+                    `;
+                    ttd.replaceWith(ttdTable);
+                }
+            }
 
             const styles = document.querySelector('style')?.innerHTML || '';
             const html = `
