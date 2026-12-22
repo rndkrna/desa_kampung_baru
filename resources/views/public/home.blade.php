@@ -342,7 +342,7 @@
                     <i data-lucide="users-round" class="w-6 h-6"></i>
                 </div>
                 <div class="font-heading font-black text-3xl sm:text-4xl text-village-primary tracking-tight">
-                    <span data-count="{{ $statistics?->total_penduduk ?? 4850 }}">0</span>
+                    <span data-count="{{ $statistics?->total_penduduk ?? 0 }}">0</span>
                 </div>
                 <div class="text-xs sm:text-sm font-semibold text-village-dark mt-2">
                     Total Penduduk
@@ -356,7 +356,7 @@
                     <i data-lucide="home" class="w-6 h-6"></i>
                 </div>
                 <div class="font-heading font-black text-3xl sm:text-4xl text-village-secondary tracking-tight">
-                    <span data-count="{{ $statistics?->total_kk ?? 1420 }}">0</span>
+                    <span data-count="{{ $statistics?->total_kk ?? 0 }}">0</span>
                 </div>
                 <div class="text-xs sm:text-sm font-semibold text-village-dark mt-2">
                     Kepala Keluarga
@@ -370,7 +370,7 @@
                     <i data-lucide="user" class="w-6 h-6"></i>
                 </div>
                 <div class="font-heading font-black text-3xl sm:text-4xl text-blue-700 tracking-tight">
-                    <span data-count="{{ $statistics?->laki_laki ?? 2470 }}">0</span>
+                    <span data-count="{{ $statistics?->laki_laki ?? 0 }}">0</span>
                 </div>
                 <div class="text-xs sm:text-sm font-semibold text-village-dark mt-2">
                     Laki-Laki
@@ -384,7 +384,7 @@
                     <i data-lucide="user-check" class="w-6 h-6"></i>
                 </div>
                 <div class="font-heading font-black text-3xl sm:text-4xl text-rose-600 tracking-tight">
-                    <span data-count="{{ $statistics?->perempuan ?? 2380 }}">0</span>
+                    <span data-count="{{ $statistics?->perempuan ?? 0 }}">0</span>
                 </div>
                 <div class="text-xs sm:text-sm font-semibold text-village-dark mt-2">
                     Perempuan
