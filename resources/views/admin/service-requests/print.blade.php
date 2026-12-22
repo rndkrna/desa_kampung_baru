@@ -35,7 +35,6 @@
 </head>
 <body>
     <div class="toolbar">
-        <button type="button" onclick="downloadWord()" class="btn" style="background: #1d4ed8;">Download Word (.doc)</button>
         <button type="button" onclick="window.print()" class="btn">Cetak / Simpan PDF</button>
     </div>
 
@@ -161,73 +160,6 @@
     </div>
 
     <script>
-        function downloadWord() {
-            const clone = document.body.cloneNode(true);
-            clone.querySelector('.toolbar')?.remove();
-            clone.querySelectorAll('script').forEach((s) => s.remove());
-
-            const kop = clone.querySelector('.kop');
-            if (kop) {
-                const img = kop.querySelector('img');
-                const kopText = kop.querySelector('.kop-text');
-                if (img && kopText) {
-                    img.setAttribute('width', '68');
-                    img.setAttribute('height', '68');
-                    img.style.width = '68px';
-                    img.style.height = '68px';
-                    const table = document.createElement('table');
-                    table.setAttribute('width', '100%');
-                    table.style.borderCollapse = 'collapse';
-                    table.style.borderBottom = '3px double #111827';
-                    table.style.marginBottom = '16px';
-                    table.innerHTML = `
-                        <tr>
-                            <td width="82" style="vertical-align: middle; padding-bottom: 8px;">${img.outerHTML}</td>
-                            <td style="vertical-align: middle; text-align: center; padding-bottom: 8px;">${kopText.innerHTML}</td>
-                        </tr>
-                    `;
-                    kop.replaceWith(table);
-                }
-            }
-
-            const ttd = clone.querySelector('.ttd');
-            if (ttd) {
-                const ttdBox = ttd.querySelector('.ttd-box');
-                if (ttdBox) {
-                    const ttdTable = document.createElement('table');
-                    ttdTable.setAttribute('width', '100%');
-                    ttdTable.style.marginTop = '24px';
-                    ttdTable.innerHTML = `
-                        <tr>
-                            <td>&nbsp;</td>
-                            <td width="250" style="text-align: center;">${ttdBox.innerHTML}</td>
-                        </tr>
-                    `;
-                    ttd.replaceWith(ttdTable);
-                }
-            }
-
-            const styles = document.querySelector('style')?.innerHTML || '';
-            const html = `
-                <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                      xmlns:w="urn:schemas-microsoft-com:office:word"
-                      xmlns="http://www.w3.org/TR/REC-html40">
-                <head><meta charset="utf-8"><style>${styles}</style></head>
-                <body>${clone.innerHTML}</body>
-                </html>
-            `;
-
-            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Surat-{{ $serviceRequest->nomor_tiket ?? $serviceRequest->id }}.doc';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
         window.addEventListener('load', () => {
             setTimeout(() => window.print(), 300);
         });
