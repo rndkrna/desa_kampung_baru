@@ -22,7 +22,8 @@ class ServiceController extends Controller
      */
     public function index(): View
     {
-        return $this->manual();
+        $services = Service::active()->orderBy('nama_layanan', 'asc')->get();
+        return view('public.service.index', compact('services'));
     }
 
     /**
