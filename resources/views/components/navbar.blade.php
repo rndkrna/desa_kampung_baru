@@ -111,30 +111,15 @@
                         <a href="{{ route('services.manual') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-village-dark hover:bg-village-primary/5 hover:text-village-primary transition-colors">
                             <i data-lucide="book-open" class="w-4 h-4 text-village-secondary shrink-0"></i>
                             <div>
-                                <div class="font-medium">Layanan Manual</div>
+                                <div class="font-medium">Layanan Manual (SOP)</div>
                                 <div class="text-[11px] text-village-muted">SOP & Persyaratan Tatap Muka</div>
                             </div>
                         </a>
-                        <a href="{{ route('services.penduduk-tidak-tetap') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-village-dark hover:bg-village-primary/5 hover:text-village-primary transition-colors">
-                            <i data-lucide="user-check" class="w-4 h-4 text-village-secondary shrink-0"></i>
+                        <a href="{{ route('services.index') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-village-dark hover:bg-village-primary/5 hover:text-village-primary transition-colors">
+                            <i data-lucide="file-check-2" class="w-4 h-4 text-village-primary shrink-0"></i>
                             <div>
-                                <div class="font-medium">Layanan Penduduk Tidak Tetap</div>
-                                <div class="text-[11px] text-village-muted">Lapor Diri Pendatang & Domisili</div>
-                            </div>
-                        </a>
-                        <a href="{{ route('aspirations.index') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-village-dark hover:bg-village-primary/5 hover:text-village-primary transition-colors">
-                            <i data-lucide="message-square-plus" class="w-4 h-4 text-village-accent shrink-0"></i>
-                            <div>
-                                <div class="font-medium">Aspirasi Masyarakat</div>
-                                <div class="text-[11px] text-village-muted">Pengaduan & Masukan Warga</div>
-                            </div>
-                        </a>
-                        <div class="border-t border-village-border my-1"></div>
-                        <a href="{{ route('services.rekap') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-village-dark hover:bg-village-primary/5 hover:text-village-primary transition-colors">
-                            <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                            <div>
-                                <div class="font-medium text-emerald-700">Rekap Layanan</div>
-                                <div class="text-[11px] text-village-muted">Transparansi & Cek Tiket Surat</div>
+                                <div class="font-medium">Layanan Online</div>
+                                <div class="text-[11px] text-village-muted">Daftar Layanan Administrasi Desa</div>
                             </div>
                         </a>
                     </div>
@@ -277,19 +262,11 @@
             <div x-show="mobileLayananOpen" class="mt-1 space-y-1 pl-4">
                 <a href="{{ route('services.manual') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-village-primary/10 hover:text-village-primary">
                     <span class="w-1.5 h-1.5 rounded-full bg-village-primary"></span>
-                    <span>Layanan Manual</span>
+                    <span>Layanan Manual (SOP)</span>
                 </a>
-                <a href="{{ route('services.penduduk-tidak-tetap') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-village-primary/10 hover:text-village-primary">
-                    <span class="w-1.5 h-1.5 rounded-full bg-village-secondary"></span>
-                    <span>Layanan Penduduk Tidak Tetap</span>
-                </a>
-                <a href="{{ route('aspirations.index') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-village-primary/10 hover:text-village-primary">
-                    <span class="w-1.5 h-1.5 rounded-full bg-village-accent"></span>
-                    <span>Aspirasi Masyarakat</span>
-                </a>
-                <a href="{{ route('services.rekap') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-50">
+                <a href="{{ route('services.index') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-village-primary/10 hover:text-village-primary">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                    <span>Rekap Layanan</span>
+                    <span>Layanan Online</span>
                 </a>
             </div>
         </div>

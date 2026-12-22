@@ -5,28 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cetak Surat — {{ $serviceRequest->nomor_tiket ?? '#' . $serviceRequest->id }}</title>
     <style>
-        body { font-family: 'Times New Roman', Times, serif; color: #111827; margin: 28px 40px; font-size: 14px; line-height: 1.6; }
+        @page { size: A4; margin: 0; }
+        body { font-family: 'Times New Roman', Times, serif; color: #111827; max-width: 210mm; margin: 24px auto; padding: 20mm 24mm; font-size: 12pt; line-height: 1.75; background: #fff; }
+        p { text-align: justify; margin: 0 0 12px; }
         .toolbar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 20px; font-family: 'Segoe UI', Arial, sans-serif; }
         .btn { padding: 8px 16px; border-radius: 6px; border: none; background: #174B3A; color: #fff; font-weight: 600; cursor: pointer; font-size: 13px; }
-        .kop { display: flex; align-items: center; gap: 16px; border-bottom: 4px double #111827; padding-bottom: 12px; margin-bottom: 24px; }
-        .kop img { width: 72px; height: 72px; object-fit: contain; }
+        .kop { display: flex; align-items: center; gap: 16px; border-bottom: 4px double #111827; padding-bottom: 12px; margin-bottom: 28px; }
+        .kop img { width: 74px; height: 74px; object-fit: contain; }
         .kop-text { flex: 1; text-align: center; }
-        .kop-text h2 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .kop-text h1 { margin: 2px 0; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
-        .kop-text p { margin: 0; font-size: 12px; }
-        .title { text-align: center; margin-bottom: 24px; }
-        .title h3 { margin: 0; font-size: 16px; text-transform: uppercase; text-decoration: underline; }
-        .title p { margin: 4px 0 0; font-size: 13px; }
-        .data-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        .kop-text h2 { margin: 0; font-size: 13pt; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.35; }
+        .kop-text h1 { margin: 2px 0; font-size: 16pt; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; }
+        .kop-text p { margin: 2px 0 0; font-size: 10pt; text-align: center; }
+        .title { text-align: center; margin-bottom: 26px; }
+        .title h3 { margin: 0; font-size: 13pt; text-transform: uppercase; text-decoration: underline; letter-spacing: 0.5px; }
+        .title p { margin: 4px 0 0; font-size: 11pt; text-align: center; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px 16px; }
         .data-table td { padding: 4px 6px; vertical-align: top; }
-        .data-table td:first-child { width: 190px; }
+        .data-table td:first-child { width: 185px; }
         .data-table td:nth-child(2) { width: 16px; }
-        .ttd { margin-top: 44px; display: flex; justify-content: flex-end; }
+        .ttd { margin-top: 48px; display: flex; justify-content: flex-end; }
         .ttd-box { width: 260px; text-align: center; }
-        .ttd-space { height: 72px; }
+        .ttd-box p { text-align: center; margin: 0 0 2px; }
+        .ttd-space { height: 74px; }
         @media print {
             .toolbar { display: none; }
-            body { margin: 15mm 20mm; }
+            body { margin: 0; padding: 20mm 24mm; max-width: none; }
         }
     </style>
 </head>

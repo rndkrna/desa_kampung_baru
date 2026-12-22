@@ -28,6 +28,37 @@
         </form>
     </div>
 
+    {{-- Layanan Khusus & Pantau Tiket --}}
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <a href="{{ route('services.penduduk-tidak-tetap') }}" class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-white transition-colors">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm text-gray-900 group-hover:text-village-primary">Penduduk Tidak Tetap</h3>
+                <p class="text-xs text-gray-500">Lapor diri pendatang & domisili</p>
+            </div>
+        </a>
+        <a href="{{ route('aspirations.index') }}" class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all group">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm text-gray-900 group-hover:text-village-primary">Aspirasi Masyarakat</h3>
+                <p class="text-xs text-gray-500">Saran & pengaduan warga</p>
+            </div>
+        </a>
+        <a href="{{ route('services.rekap') }}" class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all group">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-sm text-gray-900 group-hover:text-village-primary">Rekap & Lacak Tiket</h3>
+                <p class="text-xs text-gray-500">Pantau status pengajuan surat</p>
+            </div>
+        </a>
+    </div>
+
     {{-- Layanan Grid --}}
     @if($services->count())
     <h2 class="text-xl font-bold text-gray-900 mb-6">Daftar Layanan Tersedia</h2>
