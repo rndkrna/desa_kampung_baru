@@ -832,7 +832,7 @@
                 <div class="w-full h-3 rounded-full bg-white/20 overflow-hidden">
                     <div
                         class="h-full bg-village-accent rounded-full transition-all duration-700"
-                        style="width: {{ min(100, (float)($budget?->realisasi_persen ?? 82.5)) }}%"
+                        style="width: {{ min(100, (float)($budget?->realisasi_persen ?? 0)) }}%"
                     ></div>
                 </div>
                 <p class="text-xs text-white/70">
