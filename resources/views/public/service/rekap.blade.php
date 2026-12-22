@@ -193,8 +193,10 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
-                    @forelse($recentRequests ?? [] as $req)
+                    @php /** @var \Illuminate\Pagination\LengthAwarePaginator $recentRequests */ @endphp
+                    @forelse($recentRequests as $req)
                         @php
+                            /** @var \App\Models\ServiceRequest $req */
                             $rawName = trim((string) $req->nama_pemohon);
                             $maskedName = strlen($rawName) > 2
                                 ? substr($rawName, 0, 1) . str_repeat('*', max(2, min(5, strlen($rawName) - 2))) . substr($rawName, -1)
