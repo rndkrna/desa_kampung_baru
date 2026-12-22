@@ -502,7 +502,7 @@
                         </div>
                     </div>
 
-                    <div class="px-6 pb-6 pt-2 border-t border-gray-50 flex items-center justify-between">
+                    <div class="px-3.5 sm:px-6 pb-4 sm:pb-6 pt-2 border-t border-gray-50 flex flex-wrap items-center justify-between gap-2">
                         <a href="{{ url('/berita/' . $item->slug) }}" class="inline-flex items-center gap-1 text-xs font-semibold text-village-primary group-hover:text-village-secondary">
                             <span>Baca Selengkapnya</span>
                             <i data-lucide="chevron-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
@@ -583,14 +583,14 @@
                     @endif
                 </div>
 
-                <div class="mt-6 pt-6 border-t border-gray-100 flex items-center justify-between">
-                    <a href="{{ url('/profil') }}" class="btn-primary text-xs sm:text-sm py-2.5 px-4 rounded-xl">
-                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                <div class="mt-6 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <a href="{{ url('/profil') }}" class="btn-primary justify-center text-xs sm:text-sm py-2.5 px-4 rounded-xl whitespace-nowrap">
+                        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
                         <span>Baca Sambutan Lengkap</span>
                     </a>
-                    <a href="{{ url('/pemerintahan') }}" class="text-xs font-semibold text-village-muted hover:text-village-primary flex items-center gap-1">
+                    <a href="{{ url('/pemerintahan') }}" class="text-xs font-semibold text-village-muted hover:text-village-primary flex items-center justify-center sm:justify-end gap-1 py-1.5 whitespace-nowrap">
                         <span>Aparatur Desa Lainnya</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
                     </a>
                 </div>
             </div>
@@ -652,7 +652,7 @@
                 </div>
 
                 <!-- Footer Card Agenda -->
-                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-village-muted">
+                <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-village-muted">
                     <span>Diperbarui oleh Bagian Umum</span>
                     <a href="{{ route('events.index') }}" class="font-semibold text-village-primary hover:underline flex items-center gap-1">
                         <span>Lihat Semua Agenda</span>

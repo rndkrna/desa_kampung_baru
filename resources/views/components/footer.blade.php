@@ -98,10 +98,6 @@
                             <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                             <span>Lokasi Kantor</span>
                         </a>
-                        <a href="{{ route('sitemap') }}" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-village-accent hover:text-village-dark text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
-                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                            <span>Sitemap</span>
-                        </a>
                     </div>
                 </div>
             </div>
