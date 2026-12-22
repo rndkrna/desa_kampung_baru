@@ -392,16 +392,16 @@
                 <div class="text-xs text-village-muted mt-0.5">Warga Wanita</div>
             </div>
 
-            <!-- 5. Dusun / RW -->
+            <!-- 5. Dusun -->
             <div class="card p-6 text-center card-hover border-t-4 border-t-village-accent col-span-2 md:col-span-1">
                 <div class="w-12 h-12 mx-auto rounded-full bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
                     <i data-lucide="map-pinned" class="w-6 h-6"></i>
                 </div>
                 <div class="font-heading font-black text-3xl sm:text-4xl text-amber-800 tracking-tight">
-                    <span data-count="18">0</span>
+                    <span data-count="{{ \App\Models\Official::active()->where('kategori', 'rtrw')->count() }}">0</span>
                 </div>
                 <div class="text-xs sm:text-sm font-semibold text-village-dark mt-2">
-                    Dusun & Rukun Warga
+                    Wilayah Dusun
                 </div>
                 <div class="text-xs text-village-muted mt-0.5">Wilayah Pemukiman</div>
             </div>
