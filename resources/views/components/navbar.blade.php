@@ -4,6 +4,8 @@
     x-data="{
         isScrolled: false,
         mobileMenuOpen: false,
+        mobileProfileOpen: false,
+        mobileLayananOpen: false,
         lastScrollY: 0,
         openedAt: 0,
         profileDropdown: false,
@@ -231,7 +233,7 @@
         </a>
 
         {{-- PROFIL DESA --}}
-        <div class="pt-2 border-t border-gray-100" x-data="{ mobileProfileOpen: false }">
+        <div class="pt-2 border-t border-gray-100">
             <button
                 type="button"
                 @click="mobileProfileOpen = !mobileProfileOpen"
@@ -249,7 +251,7 @@
         </div>
 
         {{-- LAYANAN (Hanya 4 Item Sesuai Permintaan) --}}
-        <div class="pt-2 border-t border-gray-100" x-data="{ mobileLayananOpen: true }">
+        <div class="pt-2 border-t border-gray-100">
             <button
                 type="button"
                 @click="mobileLayananOpen = !mobileLayananOpen"

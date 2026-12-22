@@ -172,6 +172,65 @@
             <canvas id="rekapMonthlyChart"></canvas>
         </div>
     </div>
+    {{-- Daftar Semua Permohonan Pengajuan --}}
+    <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-gray-100">
+            <div>
+                <h2 class="text-lg sm:text-xl font-bold text-gray-900">Daftar Permohonan Pengajuan</h2>
+                <p class="text-xs text-gray-500 mt-1">Klik nomor tiket untuk melihat detail status &amp; catatan petugas (nama pemohon disamarkan demi privasi).</p>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-gray-50 text-gray-600 uppercase text-[11px] tracking-wider">
+                    <tr>
+                        <th class="px-4 py-3 rounded-l-xl">Nomor Tiket</th>
+                        <th class="px-4 py-3">Pemohon</th>
+                        <th class="px-4 py-3">Jenis Layanan</th>
+                        <th class="px-4 py-3">Tanggal</th>
+                        <th class="px-4 py-3 rounded-r-xl">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @forelse($recentRequests ?? [] as $req)
+                        @php
+                            $rawName = trim((string) $req->nama_pemohon);
+                            $maskedName = strlen($rawName) > 2
+                                ? substr($rawName, 0, 1) . str_repeat('*', max(2, min(5, strlen($rawName) - 2))) . substr($rawName, -1)
+                                : $rawName;
+                        @endphp
+                        <tr class="hover:bg-gray-50/70 transition-colors">
+                            <td class="px-4 py-3 font-mono font-bold text-village-primary whitespace-nowrap">
+                                <a href="{{ route('services.rekap', ['tiket' => $req->nomor_tiket]) }}" class="hover:underline">
+                                    {{ $req->nomor_tiket }}
+                                </a>
+                            </td>
+                            <td class="px-4 py-3 text-gray-700">{{ $maskedName }}</td>
+                            <td class="px-4 py-3 text-gray-800 font-medium">{{ $req->service->nama_layanan ?? 'Layanan' }}</td>
+                            <td class="px-4 py-3 text-gray-500 whitespace-nowrap">{{ $req->created_at->format('d M Y, H:i') }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $req->status_badge_color }}">
+                                    {{ $req->status_label }}
+                                </span>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-4 py-8 text-center text-gray-400">Belum ada permohonan pengajuan yang masuk.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        @if(isset($recentRequests) && $recentRequests->hasPages())
+            <div class="mt-5">
+                {{ $recentRequests->links() }}
+            </div>
+        @endif
+    </div>
+
     @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {

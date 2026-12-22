@@ -184,6 +184,10 @@ class ServiceController extends Controller
                 ->first();
         }
 
+        $recentRequests = ServiceRequest::with(['service'])
+            ->latest()
+            ->paginate(15);
+
         return view('public.service.rekap', compact(
             'totalDiterima',
             'totalDiproses',
@@ -193,7 +197,8 @@ class ServiceController extends Controller
             'monthlyLabels',
             'monthlyCounts',
             'searchedRequest',
-            'searched'
+            'searched',
+            'recentRequests'
         ));
     }
 

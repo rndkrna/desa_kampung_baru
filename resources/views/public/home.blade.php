@@ -798,7 +798,7 @@
                     <i data-lucide="trending-up" class="w-4 h-4"></i>
                 </div>
                 <div class="font-heading font-black text-2xl sm:text-3xl text-white">
-                    {{ $budget?->formatted_pendapatan ?? 'Rp 1.850.000.000' }}
+                    {{ $budget?->formatted_pendapatan ?? 'Rp 0' }}
                 </div>
                 <p class="text-xs text-white/70 leading-relaxed">
                     Berasal dari Dana Desa (DD), Alokasi Dana Desa (ADD), Bagi Hasil Pajak, dan Pendapatan Asli Desa (PADes).
@@ -812,7 +812,7 @@
                     <i data-lucide="trending-down" class="w-4 h-4"></i>
                 </div>
                 <div class="font-heading font-black text-2xl sm:text-3xl text-white">
-                    {{ $budget?->formatted_belanja ?? 'Rp 1.820.000.000' }}
+                    {{ $budget?->formatted_belanja ?? 'Rp 0' }}
                 </div>
                 <p class="text-xs text-white/70 leading-relaxed">
                     Dialokasikan untuk penyelenggaraan pemerintahan, pembangunan infrastruktur, pembinaan, dan penanggulangan bencana.
@@ -826,7 +826,7 @@
                     <i data-lucide="percent" class="w-4 h-4"></i>
                 </div>
                 <div class="font-heading font-black text-2xl sm:text-3xl text-village-accent">
-                    {{ $budget?->realisasi_persen ?? '82.50' }}%
+                    {{ $budget?->realisasi_persen ?? '0' }}%
                 </div>
                 <!-- Progress Bar -->
                 <div class="w-full h-3 rounded-full bg-white/20 overflow-hidden">
