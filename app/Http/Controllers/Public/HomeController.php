@@ -24,6 +24,9 @@ class HomeController extends Controller
         $statistics = PopulationStatistic::latestRecord()->first();
         $newsList = News::published()->latestPublished()->take(6)->get();
         $events = Event::upcoming()->take(4)->get();
+        if ($events->isEmpty()) {
+            $events = Event::published()->latest('tanggal_mulai')->take(4)->get();
+        }
         $budget = BudgetReport::published()->first();
         $officials = Official::active()->ordered()->take(8)->get();
         $services = Service::active()->take(6)->get();

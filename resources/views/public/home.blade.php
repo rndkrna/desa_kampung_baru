@@ -178,7 +178,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-village-primary/5 text-[11px] sm:text-xs font-semibold text-village-primary group-hover:bg-village-primary/15 transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-village-primary/5 text-[11px] sm:text-xs font-semibold text-village-primary group-hover:bg-emerald-700 group-hover:!text-white transition-colors truncate">
                         <span>Selengkapnya</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>
