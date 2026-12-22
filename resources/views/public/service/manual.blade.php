@@ -61,6 +61,40 @@
         </div>
     </div>
 
+    {{-- Katalog Layanan Desa dari Database --}}
+    @if(isset($services) && $services->count())
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-gray-100">
+            <div>
+                <h2 class="text-lg sm:text-xl font-bold text-gray-900">Daftar Layanan Administrasi Desa</h2>
+                <p class="text-xs text-gray-500 mt-1">Klik salah satu layanan untuk melihat persyaratan lengkap atau mengajukan secara online.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            @foreach($services as $srv)
+            <a href="{{ route('services.show', $srv->slug) }}"
+               class="group p-3.5 sm:p-4 rounded-xl border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all flex flex-col justify-between gap-2.5 sm:gap-3">
+                <div>
+                    <div class="flex items-center justify-between gap-1.5 mb-2 flex-wrap">
+                        <span class="text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 rounded-full {{ $srv->is_online ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700' }}">
+                            {{ $srv->is_online ? 'Tersedia Online' : 'Tatap Muka' }}
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] text-gray-500">{{ $srv->biaya ?? 'Gratis' }}</span>
+                    </div>
+                    <h3 class="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-village-primary transition-colors leading-snug">{{ $srv->nama_layanan }}</h3>
+                    @if($srv->deskripsi)
+                    <p class="text-[11px] sm:text-xs text-gray-500 mt-1 line-clamp-2">{{ $srv->deskripsi }}</p>
+                    @endif
+                </div>
+                <span class="text-[11px] sm:text-xs font-semibold text-village-primary flex items-center gap-1">
+                    Lihat Persyaratan &rarr;
+                </span>
+            </a>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
     {{-- Info Pusat Layanan Adminduk Aceh Singkil --}}
     <div class="bg-gradient-to-r from-gray-50 to-emerald-50/40 rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -567,40 +601,6 @@
         </div>
 
     </div>
-
-    {{-- Katalog Layanan Desa dari Database --}}
-    @if(isset($services) && $services->count())
-    <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-gray-100">
-            <div>
-                <h2 class="text-xl font-bold text-gray-900">Daftar Layanan Administrasi Desa</h2>
-                <p class="text-xs text-gray-500 mt-1">Klik salah satu layanan untuk melihat persyaratan lengkap atau mengajukan secara online.</p>
-            </div>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            @foreach($services as $srv)
-            <a href="{{ route('services.show', $srv->slug) }}"
-               class="group p-4 rounded-xl border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all flex flex-col justify-between gap-3">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full {{ $srv->is_online ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700' }}">
-                            {{ $srv->is_online ? 'Tersedia Online' : 'Tatap Muka' }}
-                        </span>
-                        <span class="text-[11px] text-gray-500">{{ $srv->biaya ?? 'Gratis' }}</span>
-                    </div>
-                    <h3 class="font-bold text-sm text-gray-900 group-hover:text-village-primary transition-colors">{{ $srv->nama_layanan }}</h3>
-                    @if($srv->deskripsi)
-                    <p class="text-xs text-gray-500 mt-1 line-clamp-2">{{ $srv->deskripsi }}</p>
-                    @endif
-                </div>
-                <span class="text-xs font-semibold text-village-primary flex items-center gap-1">
-                    Lihat Persyaratan &rarr;
-                </span>
-            </a>
-            @endforeach
-        </div>
-    </div>
-    @endif
 
     {{-- Call to action kontak Disdukcapil & Kantor Desa --}}
     <div class="bg-village-primary text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
