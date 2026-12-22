@@ -219,12 +219,6 @@
                                 <span>Log Aktivitas</span>
                             </a>
                         @endif
-                        @if($authUser?->can('kelola-profil-desa'))
-                        <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ request()->routeIs('admin.profile.*') ? 'bg-white/15 text-white font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                            <i data-lucide="settings" class="w-4 h-4 text-gray-300"></i>
-                            <span>Pengaturan Desa</span>
-                        </a>
-                        @endif
                     </div>
                 </div>
                 @endif
@@ -346,12 +340,71 @@
 
     </div>
 
-    <!-- Script Lucide Icons -->
+    <!-- Global Confirm Modal -->
+    <div id="globalConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-gray-100 transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-gray-900">Konfirmasi Tindakan</h3>
+            </div>
+            <p id="globalConfirmMessage" class="text-sm text-gray-600 leading-relaxed mb-6">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button type="button" id="globalConfirmCancel" class="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                    Batal
+                </button>
+                <button type="button" id="globalConfirmOk" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Lucide Icons & Global Confirm Modal -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (window.lucide) {
                 window.lucide.createIcons();
             }
+
+            const modal = document.getElementById('globalConfirmModal');
+            const msgEl = document.getElementById('globalConfirmMessage');
+            const btnCancel = document.getElementById('globalConfirmCancel');
+            const btnOk = document.getElementById('globalConfirmOk');
+            let pendingForm = null;
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                pendingForm = null;
+            };
+
+            document.querySelectorAll('form[onsubmit*="confirm("]').forEach((form) => {
+                const raw = form.getAttribute('onsubmit') || '';
+                const match = raw.match(/confirm\((['"])(.*?)\1\)/);
+                const message = match ? match[2] : 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+                form.removeAttribute('onsubmit');
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    pendingForm = form;
+                    msgEl.textContent = message;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+            });
+
+            btnCancel?.addEventListener('click', closeModal);
+            modal?.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            btnOk?.addEventListener('click', () => {
+                if (pendingForm) {
+                    const formToSubmit = pendingForm;
+                    closeModal();
+                    HTMLFormElement.prototype.submit.call(formToSubmit);
+                }
+            });
         });
     </script>
 

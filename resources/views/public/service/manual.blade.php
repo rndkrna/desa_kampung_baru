@@ -530,14 +530,14 @@
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
                         <h4 class="font-bold text-gray-900 text-sm mb-1">Surat Keterangan Usaha (SKU)</h4>
                         <p class="text-xs text-gray-500 mb-2">Untuk syarat pinjaman KUR bank, izin usaha, atau bantuan UMKM.</p>
-                        <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, Surat Pengantar RT, foto tempat usaha.</p>
+                        <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, foto tempat usaha.</p>
                     </div>
 
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 flex flex-col justify-between gap-2">
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm mb-1">Surat Ket. Tidak Mampu (SKTM)</h4>
                             <p class="text-xs text-gray-500 mb-2">Untuk beasiswa kuliah/sekolah, keringanan biaya RS, BPJS PBI.</p>
-                            <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, Surat Pengantar Kepala Dusun, &amp; Surat Pernyataan Tidak Mampu.</p>
+                            <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, &amp; Surat Pernyataan Tidak Mampu.</p>
                         </div>
                         <a href="{{ route('services.template-sktm') }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-village-primary hover:underline mt-1">
@@ -549,7 +549,7 @@
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
                         <h4 class="font-bold text-gray-900 text-sm mb-1">Surat Keterangan Domisili</h4>
                         <p class="text-xs text-gray-500 mb-2">Untuk keperluan kerja, buka rekening, pendaftaran sekolah anak.</p>
-                        <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> Fotokopi KTP, KK, Pengantar RT setempat.</p>
+                        <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> Fotokopi KTP &amp; KK.</p>
                     </div>
 
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">

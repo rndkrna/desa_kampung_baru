@@ -129,30 +129,44 @@
         $layananLower = strtolower(($serviceRequest->service?->slug ?? '') . ' ' . ($serviceRequest->service?->nama_layanan ?? ''));
     @endphp
 
-    @if(str_contains($layananLower, 'tidak-mampu') || str_contains($layananLower, 'sktm') || str_contains($layananLower, 'tidak mampu'))
-        <p>Berdasarkan pengamatan dan data yang ada pada Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, nama tersebut di atas benar merupakan warga desa kami yang tergolong keluarga kurang mampu / prasejahtera. Surat keterangan ini diberikan untuk keperluan pengurusan keringanan/beasiswa/bantuan sesuai keterangan di atas.</p>
+    @if(str_contains($layananLower, 'tidak-mampu') || str_contains($layananLower, 'sktm') || str_contains($layananLower, 'tidak mampu') || str_contains($layananLower, 'miskin'))
+        <p>Bahwa benar nama tersebut diatas adalah Penduduk Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }} Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }} Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}, dan menurut sepengetahuan kami benar nama diatas tersebut berasal dari <strong>Keluarga Kurang Mampu / Miskin</strong>.</p>
+        <p>Demikianlah Surat Keterangan Kurang Mampu/Miskin ini dibuat dengan sebenarnya untuk dapat dipergunakan seperlunya.</p>
     @elseif(str_contains($layananLower, 'usaha') || str_contains($layananLower, 'sku'))
-        <p>Berdasarkan data dan keterangan yang ada, nama tersebut di atas benar merupakan warga Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }} yang memiliki dan menjalankan kegiatan usaha sebagaimana tercantum di atas dalam wilayah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}.</p>
+        <p>Bahwa benar nama tersebut diatas Penduduk Kampong {{ $profile?->nama_desa ?? 'Kampung Baru' }} Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }} Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }} dan benar yang bersangkutan mempunyai usaha sebagaimana tercantum di atas.</p>
+        <p>Demikianlah Surat Keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+    @elseif(str_contains($layananLower, 'berkelakuan-baik') || str_contains($layananLower, 'kelakuan baik') || str_contains($layananLower, 'skbb'))
+        <p>Nama tersebut diatas adalah penduduk Kampong {{ $profile?->nama_desa ?? 'Kampung Baru' }} Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }} Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}, dan sepengetahuan kami benar ianya <strong>Berkelakuan Baik</strong> dan tidak pernah melanggar hukum dan adat istiadat di Kampong {{ $profile?->nama_desa ?? 'Kampung Baru' }}.</p>
+        <p>Demikian surat keterangan ini kami buat, untuk dapat diperlukan sebagaimana mestinya.</p>
+    @elseif(str_contains($layananLower, 'pekerjaan'))
+        <p>Benar nama tersebut diatas adalah Penduduk Desa Kampong {{ $profile?->nama_desa ?? 'Kampung Baru' }} Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }} Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}. Bahwa sesuai dengan laporan dan data terbaru yang kami terima, yang bernama tersebut di atas sekarang bekerja sesuai keterangan pekerjaan terbaru di atas.</p>
+        <p>Demikian Surat Keterangan Pekerjaan ini dibuat dengan sebenarnya sebagai dasar untuk mengganti data pekerjaan yang ada di <strong>DISDUKCAPIL Aceh Singkil</strong>.</p>
     @elseif(str_contains($layananLower, 'domisili'))
-        <p>Nama tersebut di atas benar merupakan penduduk yang berdomisili dan bertempat tinggal di wilayah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}, Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}.</p>
+        <p>Bahwa benar nama tersebut diatas adalah warga Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }} Kec. {{ $profile?->kecamatan ?? 'Singkil Utara' }} Kab. {{ $profile?->kabupaten ?? 'Aceh Singkil' }} dan benar nama tersebut <strong>Berdomisili</strong> di Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }} Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }} Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }} Provinsi Aceh.</p>
+        <p>Demikian Surat Keterangan Domisili ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
     @elseif(str_contains($layananLower, 'nikah') || str_contains($layananLower, 'n1'))
         <p>Surat pengantar ini diberikan kepada yang bersangkutan sebagai kelengkapan administrasi pendaftaran pernikahan pada Kantor Urusan Agama (KUA) Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}.</p>
+        <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
     @elseif(str_contains($layananLower, 'kematian') || str_contains($layananLower, 'waris'))
         <p>Berdasarkan laporan dan data kependudukan desa, keterangan mengenai peristiwa kematian / hubungan ahli waris sebagaimana tercantum di atas adalah benar adanya dan tercatat di Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}.</p>
+        <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
     @elseif(str_contains($layananLower, 'skck') || str_contains($layananLower, 'kepolisian'))
         <p>Sepanjang pengetahuan kami dan berdasarkan catatan yang ada pada Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, nama tersebut di atas benar merupakan warga kami yang berkelakuan baik, tidak pernah tersangkut perkara pidana/kriminal, serta surat pengantar ini diberikan untuk keperluan pengurusan <strong>Surat Keterangan Catatan Kepolisian (SKCK)</strong> di Kepolisian.</p>
+        <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
     @elseif(str_contains($layananLower, 'beda-nama') || str_contains($layananLower, 'beda nama'))
         <p>Berdasarkan dokumen kependudukan yang telah diverifikasi, kedua penulisan identitas sebagaimana tercantum di atas adalah milik satu orang yang sama, yakni pemohon tersebut.</p>
+        <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+    @else
+        <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
     @endif
-
-    <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
 
     <div class="ttd">
         <div class="ttd-box">
-            <p>{{ $profile?->nama_desa ?? 'Kampung Baru' }}, {{ now()->translatedFormat('d F Y') }}</p>
-            <p>Kepala Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}</p>
+            <p>Dikeluarkan di : {{ $profile?->nama_desa ?? 'Kampung Baru' }}</p>
+            <p>Pada Tanggal : {{ now()->translatedFormat('d F Y') }}</p>
+            <p style="margin-top: 6px;">Keuchik {{ $profile?->nama_desa ?? 'Kampung Baru' }}</p>
             <div class="ttd-space"></div>
-            <p><strong><u>{{ $kepalaDesa?->nama ?? $profile?->nama_kades ?? 'Kepala Desa Kampung Baru' }}</u></strong></p>
+            <p><strong><u>{{ $kepalaDesa?->nama ?? $profile?->nama_kades ?? 'ROBI HARI MUKTI' }}</u></strong></p>
             @if(!empty($kepalaDesa?->nip))
                 <p style="font-size: 10pt; margin-top: 2px;">NIP. {{ $kepalaDesa->nip }}</p>
             @endif

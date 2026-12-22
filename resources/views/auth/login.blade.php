@@ -24,8 +24,7 @@
                           :value="old('email')" 
                           required 
                           autofocus 
-                          autocomplete="username" 
-                          placeholder="nama@desakampungbaru.id" />
+                          autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2 text-xs font-medium text-red-600" />
         </div>
 

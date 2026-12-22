@@ -23,7 +23,7 @@
                     <div class="absolute inset-0 bg-[radial-gradient(#D6A84B_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
                 @endif
 
-                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:py-20 w-full">
                     <div class="max-w-3xl space-y-6">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-village-accent/20 border border-village-accent/40 text-village-accent text-xs sm:text-sm font-semibold tracking-wider uppercase backdrop-blur-sm animate-pulse">
                             <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -62,7 +62,7 @@
                     <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px] opacity-10"></div>
                 @endif
 
-                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:py-20 w-full">
                     <div class="max-w-3xl space-y-6">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wider uppercase backdrop-blur-sm">
                             <i data-lucide="shield-check" class="w-4 h-4 text-village-accent"></i>
@@ -101,7 +101,7 @@
                     <div class="absolute inset-0 bg-[radial-gradient(#D6A84B_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 @endif
 
-                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:py-20 w-full">
                     <div class="max-w-3xl space-y-6">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-village-accent/20 border border-village-accent/40 text-village-accent text-xs sm:text-sm font-semibold tracking-wider uppercase backdrop-blur-sm">
                             <i data-lucide="landmark" class="w-4 h-4"></i>
@@ -178,7 +178,7 @@
                     </div>
                 </div>
                 <div class="pt-3 mt-3 sm:pt-4 sm:mt-4 flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-village-primary/5 text-[11px] sm:text-xs font-semibold text-village-primary group-hover:bg-village-primary group-hover:!text-white transition-colors truncate">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-village-primary/5 text-[11px] sm:text-xs font-semibold text-village-primary group-hover:bg-village-primary/15 transition-colors truncate">
                         <span>Selengkapnya</span>
                         <i data-lucide="arrow-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 duration-200"></i>
                     </span>

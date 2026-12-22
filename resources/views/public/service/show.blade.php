@@ -126,11 +126,11 @@
                     $slugLower = strtolower($service->slug . ' ' . $service->nama_layanan);
                 @endphp
 
-                {{-- Form Khusus Sesuai Jenis Layanan (Standar Administrasi Desa) --}}
-                @if(str_contains($slugLower, 'tidak-mampu') || str_contains($slugLower, 'sktm') || str_contains($slugLower, 'tidak mampu'))
+                {{-- Form Khusus Sesuai Jenis Layanan (Standar Resmi Kampong Kampung Baru) --}}
+                @if(str_contains($slugLower, 'tidak-mampu') || str_contains($slugLower, 'sktm') || str_contains($slugLower, 'tidak mampu') || str_contains($slugLower, 'miskin'))
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Khusus SKTM (Standar Kemensos / Desa)</p>
+                            <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Surat Keterangan Tidak Mampu / Miskin</p>
                             <a href="{{ route('services.template-sktm') }}" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-1 text-[11px] font-semibold text-village-primary hover:underline">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
@@ -139,77 +139,195 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Nomor KK (16 Digit) <span class="text-red-500">*</span></label>
-                                <input type="text" name="nomor_kk" value="{{ old('nomor_kk') }}" maxlength="16" required placeholder="16 digit Nomor KK"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-mono">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan Pemohon / Kepala Keluarga <span class="text-red-500">*</span></label>
-                                <input type="text" name="extra[Pekerjaan]" value="{{ old('extra.Pekerjaan') }}" required placeholder="Contoh: Buruh Harian / Petani"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Penghasilan Rata-rata / Bulan</label>
-                                <input type="text" name="extra[Penghasilan per Bulan]" value="{{ old('extra.Penghasilan per Bulan') }}" placeholder="Contoh: Rp 800.000"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Jumlah Tanggungan Keluarga</label>
-                                <input type="number" name="extra[Jumlah Tanggungan]" value="{{ old('extra.Jumlah Tanggungan') }}" min="0" placeholder="Contoh: 3"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                        </div>
-                    </div>
-                @elseif(str_contains($slugLower, 'usaha') || str_contains($slugLower, 'sku'))
-                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
-                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Khusus Surat Keterangan Usaha (SKU)</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Nama Usaha / Toko <span class="text-red-500">*</span></label>
-                                <input type="text" name="extra[Nama Usaha]" value="{{ old('extra.Nama Usaha') }}" required placeholder="Contoh: Warung Sembako Berkah"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Bidang / Jenis Usaha <span class="text-red-500">*</span></label>
-                                <input type="text" name="extra[Jenis Usaha]" value="{{ old('extra.Jenis Usaha') }}" required placeholder="Contoh: Perdagangan / Nelayan / Kuliner"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Alamat Lokasi Usaha <span class="text-red-500">*</span></label>
-                                <input type="text" name="extra[Lokasi Usaha]" value="{{ old('extra.Lokasi Usaha') }}" required placeholder="Dusun / Jalan tempat usaha"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Tahun Mulai Usaha</label>
-                                <input type="text" name="extra[Tahun Mulai Usaha]" value="{{ old('extra.Tahun Mulai Usaha') }}" placeholder="Contoh: 2022"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                            </div>
-                        </div>
-                    </div>
-                @elseif(str_contains($slugLower, 'domisili'))
-                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
-                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Khusus Surat Keterangan Domisili</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Nomor KK (16 Digit)</label>
-                                <input type="text" name="nomor_kk" value="{{ old('nomor_kk') }}" maxlength="16" placeholder="16 digit Nomor KK"
-                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-mono">
-                            </div>
-                            <div>
                                 <label class="block text-xs font-medium text-gray-700 mb-1">Tempat / Tanggal Lahir <span class="text-red-500">*</span></label>
-                                <input type="text" name="extra[Tempat, Tgl Lahir]" value="{{ old('extra.Tempat, Tgl Lahir') }}" required placeholder="Contoh: Singkil, 12 Mei 1995"
+                                <input type="text" name="extra[Tempat/Tgl Lahir]" value="{{ old('extra.Tempat/Tgl Lahir') }}" required placeholder="Contoh: Kampung Baru, 21-12-1999"
                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin</label>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
                                 <select name="extra[Jenis Kelamin]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
                                     <option value="Laki-laki">Laki-laki</option>
                                     <option value="Perempuan">Perempuan</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan</label>
-                                <input type="text" name="extra[Pekerjaan]" value="{{ old('extra.Pekerjaan') }}" placeholder="Contoh: Wiraswasta"
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Status Perkawinan <span class="text-red-500">*</span></label>
+                                <select name="extra[Status Perkawinan]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Belum Kawin">Belum Kawin</option>
+                                    <option value="Kawin">Kawin</option>
+                                    <option value="Cerai Hidup">Cerai Hidup</option>
+                                    <option value="Cerai Mati">Cerai Mati</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Agama <span class="text-red-500">*</span></label>
+                                <select name="extra[Agama]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan]" value="{{ old('extra.Pekerjaan') }}" required placeholder="Contoh: Petani/Pekebun"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                @elseif(str_contains($slugLower, 'usaha') || str_contains($slugLower, 'sku'))
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Surat Keterangan Usaha (SKU)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Tempat, Tanggal Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Tempat, tanggal lahir]" value="{{ old('extra.Tempat, tanggal lahir') }}" required placeholder="Contoh: Kampung Baru, 27-03-1985"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <select name="extra[Jenis kelamin]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Agama <span class="text-red-500">*</span></label>
+                                <select name="extra[Agama]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan]" value="{{ old('extra.Pekerjaan') }}" required placeholder="Contoh: Mengurus Rumah Tangga"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Nama / Jenis Usaha <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Jenis Usaha]" value="{{ old('extra.Jenis Usaha') }}" required placeholder="Contoh: Jualan Ikan / Warung Sembako"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                @elseif(str_contains($slugLower, 'berkelakuan-baik') || str_contains($slugLower, 'kelakuan baik') || str_contains($slugLower, 'skbb'))
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Surat Keterangan Berkelakuan Baik (SKBB)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Tempat / Tgl Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Tempat/Tgl lahir]" value="{{ old('extra.Tempat/Tgl lahir') }}" required placeholder="Contoh: Selok Aceh, 01-01-1990"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <select name="extra[Jenis Kelamin]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Agama <span class="text-red-500">*</span></label>
+                                <select name="extra[Agama]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan di KTP <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan di KTP]" value="{{ old('extra.Pekerjaan di KTP') }}" required placeholder="Contoh: Wiraswasta"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                @elseif(str_contains($slugLower, 'pekerjaan'))
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Surat Keterangan Pekerjaan</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Tempat / Tgl Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Tempat/Tgl lahir]" value="{{ old('extra.Tempat/Tgl lahir') }}" required placeholder="Contoh: Medan, 30-08-1981"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <select name="extra[Jenis Kelamin]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Agama <span class="text-red-500">*</span></label>
+                                <select name="extra[Agama]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan di KTP <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan di KTP]" value="{{ old('extra.Pekerjaan di KTP') }}" required placeholder="Contoh: Karyawan Swasta"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan Sekarang <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan Sekarang]" value="{{ old('extra.Pekerjaan Sekarang') }}" required placeholder="Contoh: SOPIR / NELAYAN"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                @elseif(str_contains($slugLower, 'domisili'))
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                        <p class="text-xs font-bold text-village-primary uppercase tracking-wide">Data Surat Keterangan Domisili</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Tempat / Tgl Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Tempat/Tgl.Lahir]" value="{{ old('extra.Tempat/Tgl.Lahir') }}" required placeholder="Contoh: Medan, 26-08-1971"
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <select name="extra[Jenis Kelamin]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Agama <span class="text-red-500">*</span></label>
+                                <select name="extra[Agama]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Status Perkawinan <span class="text-red-500">*</span></label>
+                                <select name="extra[Status Perkawinan]" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Belum Kawin">Belum Kawin</option>
+                                    <option value="Kawin">Kawin</option>
+                                    <option value="Cerai Hidup">Cerai Hidup</option>
+                                    <option value="Cerai Mati">Cerai Mati</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Pekerjaan <span class="text-red-500">*</span></label>
+                                <input type="text" name="extra[Pekerjaan]" value="{{ old('extra.Pekerjaan') }}" required placeholder="Contoh: Perdagangan"
                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
                             </div>
                         </div>

@@ -117,9 +117,9 @@
             <div class="flex items-center gap-4 text-xs">
                 <a href="{{ url('/profil') }}" class="hover:text-village-accent transition-colors">Tentang Desa</a>
                 <span>•</span>
-                <a href="{{ url('/layanan') }}" class="hover:text-village-accent transition-colors">Ketentuan Layanan</a>
+                <a href="{{ url('/layanan') }}" class="hover:text-village-accent transition-colors">Layanan Online</a>
                 <span>•</span>
-                <a href="{{ route('login') }}" class="hover:text-village-accent transition-colors">Akses Pegawai</a>
+                <a href="{{ url('/kontak') }}" class="hover:text-village-accent transition-colors">Hubungi Kami</a>
             </div>
         </div>
     </div>
