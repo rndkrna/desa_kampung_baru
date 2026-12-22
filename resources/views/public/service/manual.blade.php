@@ -533,10 +533,17 @@
                         <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, Surat Pengantar RT, foto tempat usaha.</p>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
-                        <h4 class="font-bold text-gray-900 text-sm mb-1">Surat Ket. Tidak Mampu (SKTM)</h4>
-                        <p class="text-xs text-gray-500 mb-2">Untuk beasiswa kuliah/sekolah, keringanan biaya RS, BPJS PBI.</p>
-                        <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, Surat Pengantar RT/Kepala Dusun.</p>
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 flex flex-col justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">Surat Ket. Tidak Mampu (SKTM)</h4>
+                            <p class="text-xs text-gray-500 mb-2">Untuk beasiswa kuliah/sekolah, keringanan biaya RS, BPJS PBI.</p>
+                            <p class="text-[11px] text-gray-700 font-medium"><strong>Syarat:</strong> KTP, KK, Surat Pengantar Kepala Dusun, &amp; Surat Pernyataan Tidak Mampu.</p>
+                        </div>
+                        <a href="{{ route('services.template-sktm') }}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-village-primary hover:underline mt-1">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                            <span>Cetak / Unduh Template Surat Pernyataan Tidak Mampu &rarr;</span>
+                        </a>
                     </div>
 
                     <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">

@@ -70,6 +70,7 @@ Route::get('/lapak', [MarketController::class, 'index'])->name('market.index');
 // Layanan Administrasi (Manual, Penduduk Tidak Tetap, Rekap Layanan)
 Route::get('/layanan', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/layanan/manual', [ServiceController::class, 'manual'])->name('services.manual');
+Route::view('/layanan/template-sktm', 'public.service.template-sktm')->name('services.template-sktm');
 Route::get('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'pendudukTidakTetap'])->name('services.penduduk-tidak-tetap');
 Route::post('/layanan/penduduk-tidak-tetap', [ServiceController::class, 'storePendudukTidakTetap'])->name('services.penduduk-tidak-tetap.store')->middleware('throttle:30,1');
 Route::get('/layanan/rekap', [ServiceController::class, 'rekap'])->name('services.rekap')->middleware('throttle:120,1');

@@ -88,13 +88,53 @@
         </tr>
         @endif
         @if($serviceRequest->keperluan)
-        <tr>
-            <td>Keperluan / Keterangan</td>
-            <td>:</td>
-            <td style="white-space: pre-line;">{{ $serviceRequest->keperluan }}</td>
-        </tr>
+            @php
+                $keperluanLines = array_filter(array_map('trim', explode("\n", $serviceRequest->keperluan)));
+                $parsedRows = [];
+                $plainNotes = [];
+                foreach ($keperluanLines as $line) {
+                    if (str_contains($line, ':')) {
+                        [$lbl, $val] = explode(':', $line, 2);
+                        $parsedRows[] = ['label' => trim($lbl), 'value' => trim($val)];
+                    } else {
+                        $plainNotes[] = $line;
+                    }
+                }
+            @endphp
+            @foreach($parsedRows as $row)
+            <tr>
+                <td>{{ $row['label'] }}</td>
+                <td>:</td>
+                <td>{{ $row['value'] }}</td>
+            </tr>
+            @endforeach
+            @if(!empty($plainNotes))
+            <tr>
+                <td>Keperluan / Keterangan</td>
+                <td>:</td>
+                <td style="white-space: pre-line;">{{ implode("\n", $plainNotes) }}</td>
+            </tr>
+            @endif
         @endif
     </table>
+
+    @php
+        $layananLower = strtolower(($serviceRequest->service?->slug ?? '') . ' ' . ($serviceRequest->service?->nama_layanan ?? ''));
+    @endphp
+
+    @if(str_contains($layananLower, 'tidak-mampu') || str_contains($layananLower, 'sktm') || str_contains($layananLower, 'tidak mampu'))
+        <p>Berdasarkan pengamatan dan data yang ada pada Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, nama tersebut di atas benar merupakan warga desa kami yang tergolong keluarga kurang mampu / prasejahtera. Surat keterangan ini diberikan untuk keperluan pengurusan keringanan/beasiswa/bantuan sesuai keterangan di atas.</p>
+    @elseif(str_contains($layananLower, 'usaha') || str_contains($layananLower, 'sku'))
+        <p>Berdasarkan data dan keterangan yang ada, nama tersebut di atas benar merupakan warga Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }} yang memiliki dan menjalankan kegiatan usaha sebagaimana tercantum di atas dalam wilayah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}.</p>
+    @elseif(str_contains($layananLower, 'domisili'))
+        <p>Nama tersebut di atas benar merupakan penduduk yang berdomisili dan bertempat tinggal di wilayah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}, Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}, Kabupaten {{ $profile?->kabupaten ?? 'Aceh Singkil' }}.</p>
+    @elseif(str_contains($layananLower, 'nikah') || str_contains($layananLower, 'n1'))
+        <p>Surat pengantar ini diberikan kepada yang bersangkutan sebagai kelengkapan administrasi pendaftaran pernikahan pada Kantor Urusan Agama (KUA) Kecamatan {{ $profile?->kecamatan ?? 'Singkil Utara' }}.</p>
+    @elseif(str_contains($layananLower, 'kematian') || str_contains($layananLower, 'waris'))
+        <p>Berdasarkan laporan dan data kependudukan desa, keterangan mengenai peristiwa kematian / hubungan ahli waris sebagaimana tercantum di atas adalah benar adanya dan tercatat di Pemerintah Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}.</p>
+    @elseif(str_contains($layananLower, 'beda-nama') || str_contains($layananLower, 'beda nama'))
+        <p>Berdasarkan dokumen kependudukan yang telah diverifikasi, kedua penulisan identitas sebagaimana tercantum di atas adalah milik satu orang yang sama, yakni pemohon tersebut.</p>
+    @endif
 
     <p>Demikian surat keterangan/pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
 

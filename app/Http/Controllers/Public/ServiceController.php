@@ -221,6 +221,8 @@ class ServiceController extends Controller
             'kontak'       => 'required|string|max:20',
             'alamat'       => 'nullable|string|max:300',
             'keperluan'    => 'required|string|max:1000',
+            'extra'        => 'nullable|array',
+            'extra.*'      => 'nullable|string|max:255',
             'files'        => 'nullable|array|max:5',
             'files.*'      => 'file|mimes:pdf,jpg,jpeg,png|max:5120',
         ], [
@@ -250,6 +252,19 @@ class ServiceController extends Controller
 
         $nomorTiket = $this->generateUniqueTicket('TIKET');
 
+        $keperluanFinal = $validated['keperluan'];
+        if (! empty($validated['extra'])) {
+            $extraLines = [];
+            foreach ($validated['extra'] as $label => $val) {
+                if (filled($val)) {
+                    $extraLines[] = "{$label}: {$val}";
+                }
+            }
+            if (! empty($extraLines)) {
+                $keperluanFinal = implode("\n", $extraLines) . "\nKeperluan: " . $validated['keperluan'];
+            }
+        }
+
         $serviceRequest = ServiceRequest::create([
             'nomor_tiket'  => $nomorTiket,
             'service_id'   => $service->id,
@@ -258,7 +273,7 @@ class ServiceController extends Controller
             'nomor_kk'     => $validated['nomor_kk'] ?? null,
             'kontak'       => $validated['kontak'],
             'alamat'       => $validated['alamat'] ?? null,
-            'keperluan'    => $validated['keperluan'],
+            'keperluan'    => $keperluanFinal,
             'status'       => 'diajukan',
         ]);
 
