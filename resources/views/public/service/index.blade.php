@@ -31,7 +31,7 @@
     {{-- Layanan Khusus & Pantau Tiket --}}
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <a href="{{ route('services.penduduk-tidak-tetap') }}" class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all group">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:text-white transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-village-primary group-hover:!text-white transition-colors">
                 <i data-lucide="user-check" class="w-5 h-5"></i>
             </div>
             <div>
@@ -40,7 +40,7 @@
             </div>
         </a>
         <a href="{{ route('aspirations.index') }}" class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all group">
-            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-600 group-hover:!text-white transition-colors">
                 <i data-lucide="message-square-plus" class="w-5 h-5"></i>
             </div>
             <div>
@@ -49,7 +49,7 @@
             </div>
         </a>
         <a href="{{ route('services.rekap') }}" class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-gray-200 hover:border-village-primary hover:shadow-sm transition-all group">
-            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:!text-white transition-colors">
                 <i data-lucide="clipboard-list" class="w-5 h-5"></i>
             </div>
             <div>
