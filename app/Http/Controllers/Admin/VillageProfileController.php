@@ -46,6 +46,7 @@ class VillageProfileController extends Controller
             'potensi_desa'      => 'nullable|string',
             'program_kerja'     => 'nullable|string',
             'nama_kades'        => 'nullable|string|max:150',
+            'periode_kades'     => 'nullable|string|max:100',
             'sambutan_kades'    => 'nullable|string',
             'latitude'          => 'nullable|numeric|between:-90,90',
             'longitude'         => 'nullable|numeric|between:-180,180',

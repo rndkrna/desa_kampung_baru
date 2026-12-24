@@ -34,6 +34,7 @@ class VillageProfile extends Model
         'potensi_desa',
         'program_kerja',
         'nama_kades',
+        'periode_kades',
         'foto_kades',
         'sambutan_kades',
         'alamat_kantor',

@@ -5,18 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', ($villageProfile?->nama_desa ?? 'Desa Kampung Baru') . ' — Website Resmi Pemerintah Desa')</title>
     <link rel="icon" type="image/png" href="{{ isset($villageProfile) && $villageProfile->logo_url ? $villageProfile->logo_url : asset('images/logo-desa.png') }}">
     <link rel="apple-touch-icon" href="{{ isset($villageProfile) && $villageProfile->logo_url ? $villageProfile->logo_url : asset('images/logo-desa.png') }}">
-    <meta name="description" content="@yield('meta_description', 'Portal resmi Pemerintah Desa Kampung Baru. Pusat informasi, transparansi APBDes, statistik kependudukan, dan pelayanan administrasi masyarakat.')">
     <meta name="author" content="Pemerintah Desa Kampung Baru">
 
-    <!-- Open Graph Meta -->
-    <meta property="og:title" content="@yield('title', 'Website Resmi Desa Kampung Baru')">
-    <meta property="og:description" content="@yield('meta_description', 'Portal resmi pelayanan dan informasi publik Pemerintah Desa Kampung Baru.')">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
-    @yield('head')
+    @hasSection('head')
+        @yield('head')
+    @else
+        <title>@yield('title', ($villageProfile?->nama_desa ?? 'Desa Kampung Baru') . ' — Website Resmi Pemerintah Desa')</title>
+        <meta name="description" content="@yield('meta_description', 'Portal resmi Pemerintah Desa Kampung Baru. Pusat informasi, transparansi APBDes, statistik kependudukan, dan pelayanan administrasi masyarakat.')">
+
+        <!-- Open Graph Meta -->
+        <meta property="og:title" content="@yield('title', 'Website Resmi Desa Kampung Baru')">
+        <meta property="og:description" content="@yield('meta_description', 'Portal resmi pelayanan dan informasi publik Pemerintah Desa Kampung Baru.')">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('images/og-default.jpg') }}">
+    @endif
 
     <!-- Google Fonts: Poppins (Heading) & Inter (Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

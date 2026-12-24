@@ -1,9 +1,14 @@
 @extends('layouts.app')
 
 @section('head')
+    @php
+        $shareImage = $news->foto_utama
+            ? asset('storage/' . ltrim($news->foto_utama, '/'))
+            : asset('images/default-news.jpg');
+    @endphp
     <x-seo :title="$news->judul"
             :description="$news->ringkasan ?? Str::limit(strip_tags($news->isi), 160)"
-            :image="$news->foto_utama ? Storage::url($news->foto_utama) : null"
+            :image="$shareImage"
             type="article"/>
 @endsection
 
@@ -70,6 +75,88 @@
     {{-- Content --}}
     <div class="prose prose-lg prose-headings:text-village-primary max-w-none prose-desa">
         {!! \App\Helpers\HtmlSanitizer::clean($news->isi) !!}
+    </div>
+
+    {{-- Tombol Bagikan Berita --}}
+    @php
+        $shareUrl = url()->current();
+        $shareTitle = $news->judul;
+        $shareText = $shareTitle . "\n" . $shareUrl;
+    @endphp
+    <div class="mt-10 p-5 rounded-2xl bg-gray-50 border border-gray-200/80" x-data="{
+        copied: false,
+        canNativeShare: typeof navigator !== 'undefined' && !!navigator.share,
+        copyLink() {
+            const url = @js($shareUrl);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(() => {
+                    this.copied = true;
+                    setTimeout(() => this.copied = false, 2000);
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                this.copied = true;
+                setTimeout(() => this.copied = false, 2000);
+            }
+        },
+        nativeShare() {
+            if (navigator.share) {
+                navigator.share({
+                    title: @js($shareTitle),
+                    text: @js($shareTitle),
+                    url: @js($shareUrl),
+                }).catch(() => {});
+            }
+        }
+    }">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="text-sm font-bold text-gray-900">Bagikan Berita Ini</p>
+                <p class="text-xs text-gray-500 mt-0.5">Sebarkan informasi ini kepada warga lainnya.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="https://wa.me/?text={{ urlencode($shareText) }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-sm">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm">
+                    <i data-lucide="facebook" class="w-4 h-4"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&text={{ urlencode($shareTitle) }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-semibold transition-colors shadow-sm">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>X</span>
+                </a>
+                <a href="https://t.me/share/url?url={{ urlencode($shareUrl) }}&text={{ urlencode($shareTitle) }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition-colors shadow-sm">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Telegram</span>
+                </a>
+                <button type="button" @click="copyLink()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 text-xs font-semibold transition-colors shadow-sm">
+                    <i data-lucide="link" class="w-4 h-4" x-show="!copied"></i>
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600" x-show="copied" style="display: none;"></i>
+                    <span x-text="copied ? 'Tersalin!' : 'Salin Link'">Salin Link</span>
+                </button>
+                <button type="button" x-show="canNativeShare" @click="nativeShare()" style="display: none;"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-village-primary hover:bg-village-secondary text-white text-xs font-semibold transition-colors shadow-sm">
+                    <i data-lucide="share" class="w-4 h-4"></i>
+                    <span>Lainnya</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     {{-- Tags / related --}}

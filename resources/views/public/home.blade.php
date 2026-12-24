@@ -563,7 +563,7 @@
                             Kepala Desa {{ $profile?->nama_desa ?? 'Kampung Baru' }}
                         </p>
                         <p class="text-xs text-village-muted mt-1">
-                            Masa Bakti: 2021 – 2027
+                            Masa Bakti: {{ $profile?->periode_kades ?: '2021 – 2027' }}
                         </p>
                         <div class="mt-4 inline-flex items-center gap-1.5 text-xs text-village-primary bg-village-primary/5 px-3 py-1.5 rounded-lg">
                             <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-village-accent"></i>

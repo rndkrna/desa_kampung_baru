@@ -253,9 +253,15 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
                     <div class="sm:col-span-2 space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-village-dark mb-1">Nama Lengkap Kepala Desa</label>
-                            <input type="text" name="nama_kades" value="{{ old('nama_kades', $profile->nama_kades) }}" placeholder="Contoh: H. Agus Supriyadi, S.Sos." class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-village-dark mb-1">Nama Lengkap Kepala Desa</label>
+                                <input type="text" name="nama_kades" value="{{ old('nama_kades', $profile->nama_kades) }}" placeholder="Contoh: Robi Hari Mukti" class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-village-dark mb-1">Masa Periode / Jabatan</label>
+                                <input type="text" name="periode_kades" value="{{ old('periode_kades', $profile->periode_kades) }}" placeholder="Contoh: 2021 – 2027" class="w-full text-xs rounded-xl border-village-border focus:ring-village-accent focus:border-village-accent">
+                            </div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-village-dark mb-1">Teks Sambutan Kepala Desa</label>
