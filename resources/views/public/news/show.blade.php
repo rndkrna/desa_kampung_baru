@@ -122,25 +122,29 @@
             <div class="flex flex-wrap items-center gap-2">
                 <a href="https://wa.me/?text={{ urlencode($shareText) }}"
                    target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-sm">
+                   style="background-color: #059669; color: #ffffff;"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hover:opacity-90 text-xs font-semibold transition-opacity shadow-sm">
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
                     <span>WhatsApp</span>
                 </a>
                 <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}"
                    target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm">
+                   style="background-color: #1877F2; color: #ffffff;"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hover:opacity-90 text-xs font-semibold transition-opacity shadow-sm">
                     <i data-lucide="facebook" class="w-4 h-4"></i>
                     <span>Facebook</span>
                 </a>
                 <a href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&text={{ urlencode($shareTitle) }}"
                    target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-semibold transition-colors shadow-sm">
+                   style="background-color: #111827; color: #ffffff;"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hover:opacity-90 text-xs font-semibold transition-opacity shadow-sm">
                     <i data-lucide="share-2" class="w-4 h-4"></i>
                     <span>X</span>
                 </a>
                 <a href="https://t.me/share/url?url={{ urlencode($shareUrl) }}&text={{ urlencode($shareTitle) }}"
                    target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition-colors shadow-sm">
+                   style="background-color: #0088cc; color: #ffffff;"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hover:opacity-90 text-xs font-semibold transition-opacity shadow-sm">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span>Telegram</span>
                 </a>
