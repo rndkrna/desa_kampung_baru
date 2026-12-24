@@ -3,7 +3,7 @@
 @section('head')
     @php
         $shareImage = $news->foto_utama
-            ? asset('storage/' . ltrim($news->foto_utama, '/'))
+            ? route('news.og-image', $news->slug) . '?v=' . ($news->updated_at?->timestamp ?? 1)
             : asset('images/default-news.jpg');
     @endphp
     <x-seo :title="$news->judul"

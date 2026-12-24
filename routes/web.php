@@ -48,6 +48,7 @@ Route::get('/pemerintahan', [ProfileController::class, 'officials'])->name('prof
 
 // Warta Berita & Kabar Desa
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
+Route::get('/berita/{slug}/og-image.jpg', [NewsController::class, 'ogImage'])->name('news.og-image');
 Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
 
 // Agenda Kegiatan

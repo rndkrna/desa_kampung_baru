@@ -292,15 +292,19 @@
     @apply text-village-dark leading-relaxed;
 }
 
-.prose-desa h2 { @apply text-village-primary font-heading text-2xl mt-8 mb-4; }
-.prose-desa h3 { @apply text-village-primary font-heading text-xl mt-6 mb-3; }
-.prose-desa p  { @apply mb-4; }
+.prose-desa h1 { @apply text-village-primary font-heading font-bold !text-xl sm:!text-2xl !leading-snug !mt-6 !mb-3; }
+.prose-desa h2 { @apply text-village-primary font-heading font-bold !text-lg sm:!text-xl !leading-snug !mt-6 !mb-3; }
+.prose-desa h3 { @apply text-village-primary font-heading font-semibold !text-base sm:!text-lg !leading-snug !mt-5 !mb-2; }
+.prose-desa h4 { @apply text-village-primary font-heading font-semibold !text-sm sm:!text-base !leading-snug !mt-4 !mb-2; }
+.prose-desa p  { @apply mb-4 leading-relaxed; }
 .prose-desa a  { @apply text-village-secondary underline hover:text-village-primary; }
 .prose-desa ul { @apply list-disc list-inside mb-4 space-y-1; }
 .prose-desa ol { @apply list-decimal list-inside mb-4 space-y-1; }
 .prose-desa blockquote {
     @apply border-l-4 border-village-accent pl-4 italic text-village-muted my-4;
 }
+.prose-desa code { @apply bg-gray-100 text-village-primary px-1.5 py-0.5 rounded text-sm font-mono; }
+.prose-desa hr { @apply my-6 border-gray-200; }
 .prose-desa img { @apply rounded-xl shadow-card my-6 w-full; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
