@@ -14,33 +14,33 @@
 
 <section class="max-w-6xl mx-auto px-4 py-10">
     {{-- Pencarian & Filter Kategori --}}
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-        @if(count($categories))
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('market.index', request()->only('q')) }}"
-               class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors {{ !request('kategori') ? 'bg-village-primary text-white border-village-primary' : 'border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
-                Semua
-            </a>
-            @foreach($categories as $cat)
-            <a href="{{ route('market.index', array_filter(['kategori' => $cat, 'q' => request('q')])) }}"
-               class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors {{ request('kategori') === $cat ? 'bg-village-primary text-white border-village-primary' : 'border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
-                {{ $cat }}
-            </a>
-            @endforeach
-        </div>
-        @endif
-
-        <form method="GET" action="{{ route('market.index') }}" class="flex gap-2 shrink-0 w-full md:w-auto">
+    <div class="flex flex-col gap-4 mb-8">
+        <form method="GET" action="{{ route('market.index') }}" class="flex items-center gap-2 w-full" style="max-width: 480px;">
             @if(request('kategori'))
                 <input type="hidden" name="kategori" value="{{ request('kategori') }}">
             @endif
             <label for="search-market" class="sr-only">Cari produk atau usaha</label>
             <input id="search-market" type="search" name="q" value="{{ request('q') }}" placeholder="Cari produk atau usaha..."
-                   class="flex-1 md:w-56 border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
-            <button type="submit" class="px-4 py-2 bg-village-primary text-white rounded-xl text-sm font-medium hover:bg-village-secondary transition-colors shrink-0">
+                   class="w-full min-w-0 border border-gray-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:ring-2 focus:ring-village-primary focus:border-transparent">
+            <button type="submit" class="px-5 py-2 bg-village-primary text-white rounded-xl text-sm font-medium hover:bg-village-secondary transition-colors whitespace-nowrap shrink-0">
                 Cari
             </button>
         </form>
+
+        @if(count($categories))
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('market.index', request()->only('q')) }}"
+               class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap {{ !request('kategori') ? 'bg-village-primary text-white border-village-primary' : 'bg-white border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
+                Semua
+            </a>
+            @foreach($categories as $cat)
+            <a href="{{ route('market.index', array_filter(['kategori' => $cat, 'q' => request('q')])) }}"
+               class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap {{ request('kategori') === $cat ? 'bg-village-primary text-white border-village-primary' : 'bg-white border-gray-300 text-gray-600 hover:border-village-primary hover:text-village-primary' }}">
+                {{ $cat }}
+            </a>
+            @endforeach
+        </div>
+        @endif
     </div>
 
     @if($markets->count())

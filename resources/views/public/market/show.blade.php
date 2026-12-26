@@ -41,7 +41,7 @@
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {{-- Kolom Kiri: Foto Sampul, Foto Usaha / Toko & Foto Produk (Multi-Foto) --}}
+        {{-- Kolom Kiri: Galeri Foto Usaha / Toko & Foto Produk (Multi-Foto, tanpa Foto Sampul) --}}
         @php
             $galleryPhotos = [];
             foreach ($listing->foto_usaha_list as $idx => $path) {
@@ -52,13 +52,8 @@
                 $label = count($listing->foto_produk_list) > 1 ? 'Foto Produk #' . ($idx + 1) : 'Foto Produk';
                 $galleryPhotos[] = ['url' => Storage::url($path), 'label' => $label, 'group' => 'Produk'];
             }
-            if ($listing->foto) {
-                $galleryPhotos[] = ['url' => Storage::url($listing->foto), 'label' => 'Foto Sampul', 'group' => 'Sampul'];
-            }
-            if (empty($galleryPhotos)) {
-                $galleryPhotos[] = ['url' => asset('images/default-product.jpg'), 'label' => 'Foto Usaha', 'group' => 'Sampul'];
-            }
         @endphp
+        @if(count($galleryPhotos))
         <div class="lg:col-span-7 space-y-5" x-data="{
             activeIdx: 0,
             photos: @js($galleryPhotos)
@@ -95,6 +90,15 @@
             </div>
             @endif
         </div>
+        @else
+        <div class="lg:col-span-7">
+            <div class="bg-white rounded-2xl border border-village-border aspect-[4/3] flex flex-col items-center justify-center text-gray-400 p-6 text-center shadow-sm">
+                <i data-lucide="image" class="w-12 h-12 text-gray-300 mb-3"></i>
+                <p class="text-sm font-medium text-gray-600">Belum ada foto usaha atau foto produk</p>
+                <p class="text-xs text-gray-400 mt-1">Admin dapat menambahkan foto melalui menu Edit Lapak UMKM.</p>
+            </div>
+        </div>
+        @endif
 
         {{-- Kolom Kanan: Info Harga, Deskripsi, Info Produk, Kontak --}}
         <div class="lg:col-span-5 space-y-5">
