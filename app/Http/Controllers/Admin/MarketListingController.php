@@ -36,7 +36,10 @@ class MarketListingController extends Controller
             'alamat'           => 'nullable|string|max:500',
             'jam_buka'         => 'nullable|string|max:100',
             'foto'             => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
-            'foto_usaha'       => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'foto_usaha'       => 'nullable|array|max:10',
+            'foto_usaha.*'     => 'image|mimes:jpeg,jpg,png,webp|max:10240',
+            'foto_produk'      => 'nullable|array|max:10',
+            'foto_produk.*'    => 'image|mimes:jpeg,jpg,png,webp|max:10240',
             'is_published'     => 'nullable|boolean',
             'moderasi_catatan' => 'nullable|string|max:500',
         ], [
@@ -44,10 +47,14 @@ class MarketListingController extends Controller
             'nama_pemilik.required' => 'Nama pemilik usaha wajib diisi.',
             'kategori.required'     => 'Kategori usaha wajib diisi.',
             'kontak_wa.required'    => 'Nomor WhatsApp/kontak wajib diisi.',
-            'foto.mimes'            => 'Format foto harus JPG, PNG, atau WebP.',
-            'foto.max'              => 'Ukuran foto produk maksimal 10MB.',
-            'foto_usaha.mimes'      => 'Format foto usaha harus JPG, PNG, atau WebP.',
-            'foto_usaha.max'        => 'Ukuran foto usaha maksimal 10MB.',
+            'foto.mimes'            => 'Format foto sampul harus JPG, PNG, atau WebP.',
+            'foto.max'              => 'Ukuran foto sampul maksimal 10MB.',
+            'foto_usaha.max'        => 'Maksimal 10 foto usaha sekali unggah.',
+            'foto_usaha.*.mimes'    => 'Format foto usaha harus JPG, PNG, atau WebP.',
+            'foto_usaha.*.max'      => 'Ukuran masing-masing foto usaha maksimal 10MB.',
+            'foto_produk.max'       => 'Maksimal 10 foto produk sekali unggah.',
+            'foto_produk.*.mimes'   => 'Format foto produk harus JPG, PNG, atau WebP.',
+            'foto_produk.*.max'     => 'Ukuran masing-masing foto produk maksimal 10MB.',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published');
@@ -57,7 +64,19 @@ class MarketListingController extends Controller
         }
 
         if ($request->hasFile('foto_usaha')) {
-            $validated['foto_usaha'] = $request->file('foto_usaha')->store('market-listings/usaha', 'public');
+            $usahaPaths = [];
+            foreach ($request->file('foto_usaha') as $file) {
+                $usahaPaths[] = $file->store('market-listings/usaha', 'public');
+            }
+            $validated['foto_usaha'] = json_encode($usahaPaths);
+        }
+
+        if ($request->hasFile('foto_produk')) {
+            $produkPaths = [];
+            foreach ($request->file('foto_produk') as $file) {
+                $produkPaths[] = $file->store('market-listings/produk', 'public');
+            }
+            $validated['foto_produk'] = json_encode($produkPaths);
         }
 
         $listing = MarketListing::create($validated);
@@ -103,12 +122,47 @@ class MarketListingController extends Controller
             $validated['foto'] = $request->file('foto')->store('market-listings', 'public');
         }
 
-        if ($request->hasFile('foto_usaha')) {
-            if ($marketListing->foto_usaha && Storage::disk('public')->exists($marketListing->foto_usaha)) {
-                Storage::disk('public')->delete($marketListing->foto_usaha);
-            }
-            $validated['foto_usaha'] = $request->file('foto_usaha')->store('market-listings/usaha', 'public');
+        // Kelola multi foto usaha (hapus yang dicentang & tambah yang baru)
+        $existingUsaha = $marketListing->foto_usaha_list;
+        $removeUsaha = (array) $request->input('remove_foto_usaha', []);
+        if (!empty($removeUsaha)) {
+            $existingUsaha = array_values(array_filter($existingUsaha, function ($path) use ($removeUsaha) {
+                if (in_array($path, $removeUsaha, true)) {
+                    if (Storage::disk('public')->exists($path)) {
+                        Storage::disk('public')->delete($path);
+                    }
+                    return false;
+                }
+                return true;
+            }));
         }
+        if ($request->hasFile('foto_usaha')) {
+            foreach ($request->file('foto_usaha') as $file) {
+                $existingUsaha[] = $file->store('market-listings/usaha', 'public');
+            }
+        }
+        $validated['foto_usaha'] = !empty($existingUsaha) ? json_encode(array_values($existingUsaha)) : null;
+
+        // Kelola multi foto produk (hapus yang dicentang & tambah yang baru)
+        $existingProduk = $marketListing->foto_produk_list;
+        $removeProduk = (array) $request->input('remove_foto_produk', []);
+        if (!empty($removeProduk)) {
+            $existingProduk = array_values(array_filter($existingProduk, function ($path) use ($removeProduk) {
+                if (in_array($path, $removeProduk, true)) {
+                    if (Storage::disk('public')->exists($path)) {
+                        Storage::disk('public')->delete($path);
+                    }
+                    return false;
+                }
+                return true;
+            }));
+        }
+        if ($request->hasFile('foto_produk')) {
+            foreach ($request->file('foto_produk') as $file) {
+                $existingProduk[] = $file->store('market-listings/produk', 'public');
+            }
+        }
+        $validated['foto_produk'] = !empty($existingProduk) ? json_encode(array_values($existingProduk)) : null;
 
         $marketListing->update($validated);
         AuditLog::record('update', $marketListing, "Memperbarui lapak UMKM: {$marketListing->nama_usaha}");

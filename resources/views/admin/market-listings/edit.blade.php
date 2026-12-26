@@ -74,33 +74,67 @@
                     <input type="text" name="moderasi_catatan" value="{{ old('moderasi_catatan', $marketListing->moderasi_catatan) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Ganti Foto Produk Utama</label>
-                    @if($marketListing->foto)
-                    <div class="mb-3">
-                        <img src="{{ Storage::url($marketListing->foto) }}" alt="Foto produk saat ini"
-                             class="w-24 h-24 object-cover rounded-lg border">
-                        <p class="text-xs text-gray-400 mt-1">Foto produk saat ini</p>
+                <div class="md:col-span-2 space-y-5 pt-2 border-t border-gray-100">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Sampul <span class="text-xs text-gray-400 font-normal">(Tampil di Beranda &amp; Daftar Lapak)</span></label>
+                        @if($marketListing->foto)
+                        <div class="mb-2.5 flex items-center gap-3">
+                            <img src="{{ Storage::url($marketListing->foto) }}" alt="Foto sampul saat ini"
+                                 class="w-24 h-24 object-contain bg-white rounded-lg border p-1">
+                            <p class="text-xs text-gray-500">Foto sampul saat ini. Unggah baru untuk mengganti.</p>
+                        </div>
+                        @endif
+                        <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
+                               class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto') border-red-400 @enderror">
+                        <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 10 MB.</p>
+                        @error('foto') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
-                    @endif
-                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
-                           class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto') border-red-400 @enderror">
-                    <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 10 MB.</p>
-                    @error('foto') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Ganti Foto Usaha / Toko</label>
-                    @if($marketListing->foto_usaha)
-                    <div class="mb-3">
-                        <img src="{{ Storage::url($marketListing->foto_usaha) }}" alt="Foto usaha saat ini"
-                             class="w-24 h-24 object-cover rounded-lg border">
-                        <p class="text-xs text-gray-400 mt-1">Foto usaha saat ini</p>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Usaha / Toko <span class="text-xs text-gray-400 font-normal">(Bisa upload banyak)</span></label>
+                        @if(count($marketListing->foto_usaha_list))
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-3">
+                            @foreach($marketListing->foto_usaha_list as $path)
+                            <div class="border border-gray-200 rounded-lg p-1.5 bg-gray-50 text-center">
+                                <img src="{{ Storage::url($path) }}" alt="Foto usaha"
+                                     class="w-full h-20 object-contain bg-white rounded border border-gray-100">
+                                <label class="inline-flex items-center gap-1 mt-1.5 text-[11px] text-red-600 cursor-pointer">
+                                    <input type="checkbox" name="remove_foto_usaha[]" value="{{ $path }}" class="rounded text-red-600 w-3.5 h-3.5">
+                                    <span>Hapus</span>
+                                </label>
+                            </div>
+                            @endforeach
+                        </div>
+                        @endif
+                        <input type="file" name="foto_usaha[]" multiple accept="image/jpeg,image/png,image/webp"
+                               class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_usaha') border-red-400 @enderror">
+                        <p class="text-xs text-gray-400 mt-1">Tambah 1 atau banyak foto baru (maks. 10 foto/unggah, 10 MB/foto).</p>
+                        @error('foto_usaha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        @error('foto_usaha.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
-                    @endif
-                    <input type="file" name="foto_usaha" accept="image/jpeg,image/png,image/webp"
-                           class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_usaha') border-red-400 @enderror">
-                    <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 10 MB.</p>
-                    @error('foto_usaha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Produk <span class="text-xs text-gray-400 font-normal">(Bisa upload banyak)</span></label>
+                        @if(count($marketListing->foto_produk_list))
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-3">
+                            @foreach($marketListing->foto_produk_list as $path)
+                            <div class="border border-gray-200 rounded-lg p-1.5 bg-gray-50 text-center">
+                                <img src="{{ Storage::url($path) }}" alt="Foto produk"
+                                     class="w-full h-20 object-contain bg-white rounded border border-gray-100">
+                                <label class="inline-flex items-center gap-1 mt-1.5 text-[11px] text-red-600 cursor-pointer">
+                                    <input type="checkbox" name="remove_foto_produk[]" value="{{ $path }}" class="rounded text-red-600 w-3.5 h-3.5">
+                                    <span>Hapus</span>
+                                </label>
+                            </div>
+                            @endforeach
+                        </div>
+                        @endif
+                        <input type="file" name="foto_produk[]" multiple accept="image/jpeg,image/png,image/webp"
+                               class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_produk') border-red-400 @enderror">
+                        <p class="text-xs text-gray-400 mt-1">Tambah 1 atau banyak foto baru (maks. 10 foto/unggah, 10 MB/foto).</p>
+                        @error('foto_produk') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        @error('foto_produk.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
                 </div>
                 <div class="md:col-span-2">
                     <label class="flex items-center gap-2 cursor-pointer">

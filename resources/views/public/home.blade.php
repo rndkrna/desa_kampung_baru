@@ -696,14 +696,14 @@
                 <div class="card overflow-hidden card-hover border border-village-border flex flex-col justify-between group">
                     <div>
                         <!-- Foto Produk -->
-                        <a href="{{ route('market.show', $item->id) }}" class="relative aspect-square w-full overflow-hidden bg-gray-100 block">
-                            @if($item->foto || $item->foto_usaha)
+                        <a href="{{ route('market.show', $item->id) }}" class="relative aspect-square w-full overflow-hidden bg-white flex items-center justify-center p-2 border-b border-gray-50">
+                            @if($item->cover_path)
                                 <img
-                                    src="{{ asset('storage/' . ($item->foto ?: $item->foto_usaha)) }}"
+                                    src="{{ asset('storage/' . $item->cover_path) }}"
                                     alt="{{ $item->nama_usaha }}"
                                     onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
                                     loading="lazy"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-350"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-350"
                                 >
                             @else
                                 <div class="w-full h-full flex flex-col items-center justify-center bg-village-primary/5 text-village-muted">

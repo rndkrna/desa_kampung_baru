@@ -70,19 +70,30 @@
                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('info_produk') }}</textarea>
                     <p class="text-xs text-gray-400 mt-1">Mendukung format poin (- item), **tebal**, *miring*, dan baris baru.</p>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Foto Produk Utama</label>
-                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
-                           class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto') border-red-400 @enderror">
-                    <p class="text-xs text-gray-400 mt-1">Maks. 10 MB, format jpg/png/webp</p>
-                    @error('foto') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Foto Usaha / Toko</label>
-                    <input type="file" name="foto_usaha" accept="image/jpeg,image/png,image/webp"
-                           class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_usaha') border-red-400 @enderror">
-                    <p class="text-xs text-gray-400 mt-1">Maks. 10 MB, format jpg/png/webp</p>
-                    @error('foto_usaha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Sampul</label>
+                        <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
+                               class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto') border-red-400 @enderror">
+                        <p class="text-xs text-gray-400 mt-1">Tampil di Beranda &amp; Daftar Lapak. Maks. 10 MB.</p>
+                        @error('foto') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Usaha / Toko <span class="text-xs text-gray-400 font-normal">(Bisa banyak)</span></label>
+                        <input type="file" name="foto_usaha[]" multiple accept="image/jpeg,image/png,image/webp"
+                               class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_usaha') border-red-400 @enderror">
+                        <p class="text-xs text-gray-400 mt-1">Pilih 1 atau banyak foto (maks. 10 foto, 10 MB/foto).</p>
+                        @error('foto_usaha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        @error('foto_usaha.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Produk <span class="text-xs text-gray-400 font-normal">(Bisa banyak)</span></label>
+                        <input type="file" name="foto_produk[]" multiple accept="image/jpeg,image/png,image/webp"
+                               class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_produk') border-red-400 @enderror">
+                        <p class="text-xs text-gray-400 mt-1">Pilih 1 atau banyak foto (maks. 10 foto, 10 MB/foto).</p>
+                        @error('foto_produk') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        @error('foto_produk.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
                 </div>
                 <div class="md:col-span-2">
                     <label class="flex items-center gap-2 cursor-pointer">

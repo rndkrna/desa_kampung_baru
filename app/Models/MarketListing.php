@@ -22,6 +22,7 @@ class MarketListing extends Model
         'info_produk',
         'foto',
         'foto_usaha',
+        'foto_produk',
         'harga_info',
         'kontak_wa',
         'alamat',
@@ -52,12 +53,54 @@ class MarketListing extends Model
         return asset('images/default-product.jpg');
     }
 
+    public function getFotoUsahaListAttribute(): array
+    {
+        return $this->decodePhotoList($this->foto_usaha);
+    }
+
+    public function getFotoProdukListAttribute(): array
+    {
+        return $this->decodePhotoList($this->foto_produk);
+    }
+
+    public function getCoverPathAttribute(): ?string
+    {
+        if ($this->foto) {
+            return $this->foto;
+        }
+        return $this->foto_usaha_list[0] ?? $this->foto_produk_list[0] ?? null;
+    }
+
     public function getFotoUsahaUrlAttribute(): string
     {
-        if ($this->foto_usaha && Storage::disk('public')->exists($this->foto_usaha)) {
-            return asset('storage/' . ltrim($this->foto_usaha, '/'));
+        $first = $this->foto_usaha_list[0] ?? null;
+        if ($first && Storage::disk('public')->exists($first)) {
+            return asset('storage/' . ltrim($first, '/'));
         }
         return $this->foto_url;
+    }
+
+    public function getFotoProdukUrlAttribute(): string
+    {
+        $first = $this->foto_produk_list[0] ?? null;
+        if ($first && Storage::disk('public')->exists($first)) {
+            return asset('storage/' . ltrim($first, '/'));
+        }
+        return $this->foto_url;
+    }
+
+    private function decodePhotoList(?string $value): array
+    {
+        if ($value === null || trim($value) === '') {
+            return [];
+        }
+
+        $decoded = json_decode($value, true);
+        if (is_array($decoded)) {
+            return array_values(array_filter($decoded, fn ($p) => is_string($p) && trim($p) !== ''));
+        }
+
+        return [trim($value)];
     }
 
     public function getWhatsappUrlAttribute(): string

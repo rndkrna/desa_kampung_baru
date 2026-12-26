@@ -30,14 +30,14 @@
         </div>
         @endif
 
-        <form method="GET" action="{{ route('market.index') }}" class="flex gap-2">
+        <form method="GET" action="{{ route('market.index') }}" class="flex gap-2 shrink-0 w-full md:w-auto">
             @if(request('kategori'))
                 <input type="hidden" name="kategori" value="{{ request('kategori') }}">
             @endif
             <label for="search-market" class="sr-only">Cari produk atau usaha</label>
             <input id="search-market" type="search" name="q" value="{{ request('q') }}" placeholder="Cari produk atau usaha..."
-                   class="border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
-            <button type="submit" class="px-4 py-2 bg-village-primary text-white rounded-xl text-sm font-medium hover:bg-village-secondary transition-colors">
+                   class="flex-1 md:w-56 border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
+            <button type="submit" class="px-4 py-2 bg-village-primary text-white rounded-xl text-sm font-medium hover:bg-village-secondary transition-colors shrink-0">
                 Cari
             </button>
         </form>
@@ -47,12 +47,12 @@
     <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
         @foreach($markets as $listing)
         <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
-            <a href="{{ route('market.show', $listing->id) }}" class="aspect-[4/3] overflow-hidden bg-gray-100 block">
-                @if($listing->foto || $listing->foto_usaha)
-                <img src="{{ Storage::url($listing->foto ?: $listing->foto_usaha) }}" alt="{{ $listing->nama_usaha }}"
+            <a href="{{ route('market.show', $listing->id) }}" class="aspect-[4/3] overflow-hidden bg-white p-2 flex items-center justify-center border-b border-gray-50">
+                @if($listing->cover_path)
+                <img src="{{ Storage::url($listing->cover_path) }}" alt="{{ $listing->nama_usaha }}"
                      onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
                      loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                     class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                 @else
                 <div class="w-full h-full flex items-center justify-center">
                     <svg class="w-12 h-12 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -41,51 +41,57 @@
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {{-- Kolom Kiri: Foto Produk & Foto Usaha --}}
+        {{-- Kolom Kiri: Foto Sampul, Foto Usaha / Toko & Foto Produk (Multi-Foto) --}}
+        @php
+            $galleryPhotos = [];
+            foreach ($listing->foto_usaha_list as $idx => $path) {
+                $label = count($listing->foto_usaha_list) > 1 ? 'Foto Usaha #' . ($idx + 1) : 'Foto Usaha / Toko';
+                $galleryPhotos[] = ['url' => Storage::url($path), 'label' => $label, 'group' => 'Usaha'];
+            }
+            foreach ($listing->foto_produk_list as $idx => $path) {
+                $label = count($listing->foto_produk_list) > 1 ? 'Foto Produk #' . ($idx + 1) : 'Foto Produk';
+                $galleryPhotos[] = ['url' => Storage::url($path), 'label' => $label, 'group' => 'Produk'];
+            }
+            if ($listing->foto) {
+                $galleryPhotos[] = ['url' => Storage::url($listing->foto), 'label' => 'Foto Sampul', 'group' => 'Sampul'];
+            }
+            if (empty($galleryPhotos)) {
+                $galleryPhotos[] = ['url' => asset('images/default-product.jpg'), 'label' => 'Foto Usaha', 'group' => 'Sampul'];
+            }
+        @endphp
         <div class="lg:col-span-7 space-y-5" x-data="{
-            activeImg: @js($listing->foto ? Storage::url($listing->foto) : ($listing->foto_usaha ? Storage::url($listing->foto_usaha) : asset('images/default-product.jpg'))),
-            activeLabel: @js($listing->foto ? 'Foto Produk' : ($listing->foto_usaha ? 'Foto Usaha / Toko' : 'Foto Produk'))
+            activeIdx: 0,
+            photos: @js($galleryPhotos)
         }">
             <div class="bg-white rounded-2xl border border-village-border overflow-hidden shadow-sm">
-                <div class="relative aspect-[4/3] bg-gray-100">
-                    <img :src="activeImg"
+                <div class="relative aspect-[4/3] bg-white flex items-center justify-center p-2">
+                    <img :src="photos[activeIdx].url"
                          alt="{{ $listing->nama_usaha }}"
                          onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
-                         class="w-full h-full object-cover">
+                         class="w-full h-full object-contain rounded-xl">
                     <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-sm"
-                          x-text="activeLabel">
+                          x-text="photos[activeIdx].label">
                     </span>
                 </div>
             </div>
 
-            @if($listing->foto && $listing->foto_usaha)
-            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            @if(count($galleryPhotos) > 1)
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                @foreach($galleryPhotos as $idx => $photo)
                 <button type="button"
-                        @click="activeImg = @js(Storage::url($listing->foto)); activeLabel = 'Foto Produk';"
-                        class="group relative rounded-xl overflow-hidden border-2 transition-all text-left"
-                        :class="activeLabel === 'Foto Produk' ? 'border-village-primary ring-2 ring-village-primary/20' : 'border-gray-200 hover:border-village-primary/50'">
-                    <div class="aspect-[16/10] bg-gray-100">
-                        <img src="{{ Storage::url($listing->foto) }}" alt="Foto Produk {{ $listing->nama_usaha }}"
+                        @click="activeIdx = {{ $idx }}"
+                        class="group relative rounded-xl overflow-hidden border-2 bg-white transition-all text-left"
+                        :class="activeIdx === {{ $idx }} ? 'border-village-primary ring-2 ring-village-primary/20' : 'border-gray-200 hover:border-village-primary/50'">
+                    <div class="aspect-[4/3] bg-white p-1.5 flex items-center justify-center">
+                        <img src="{{ $photo['url'] }}" alt="{{ $photo['label'] }} {{ $listing->nama_usaha }}"
                              onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
-                             class="w-full h-full object-cover">
+                             class="w-full h-full object-contain">
                     </div>
-                    <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[11px] font-medium">
-                        Foto Produk
+                    <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-medium truncate max-w-[90%]">
+                        {{ $photo['label'] }}
                     </span>
                 </button>
-                <button type="button"
-                        @click="activeImg = @js(Storage::url($listing->foto_usaha)); activeLabel = 'Foto Usaha / Toko';"
-                        class="group relative rounded-xl overflow-hidden border-2 transition-all text-left"
-                        :class="activeLabel === 'Foto Usaha / Toko' ? 'border-village-primary ring-2 ring-village-primary/20' : 'border-gray-200 hover:border-village-primary/50'">
-                    <div class="aspect-[16/10] bg-gray-100">
-                        <img src="{{ Storage::url($listing->foto_usaha) }}" alt="Foto Usaha {{ $listing->nama_usaha }}"
-                             onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[11px] font-medium">
-                        Foto Usaha / Toko
-                    </span>
-                </button>
+                @endforeach
             </div>
             @endif
         </div>
@@ -199,11 +205,11 @@
             <a href="{{ route('market.show', $rel->id) }}"
                class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
                 <div class="aspect-[4/3] bg-gray-100 overflow-hidden">
-                    <img src="{{ $rel->foto ? Storage::url($rel->foto) : ($rel->foto_usaha ? Storage::url($rel->foto_usaha) : asset('images/default-product.jpg')) }}"
+                    <img src="{{ $rel->cover_path ? Storage::url($rel->cover_path) : asset('images/default-product.jpg') }}"
                          alt="{{ $rel->nama_usaha }}"
                          onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
                          loading="lazy"
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                         class="w-full h-full object-contain bg-white p-1.5 group-hover:scale-105 transition-transform duration-300">
                 </div>
                 <div class="p-3.5 sm:p-4">
                     <h3 class="font-semibold text-sm text-gray-900 group-hover:text-village-primary line-clamp-1">{{ $rel->nama_usaha }}</h3>
