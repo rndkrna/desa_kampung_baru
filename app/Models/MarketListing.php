@@ -19,10 +19,13 @@ class MarketListing extends Model
         'nama_pemilik',
         'kategori',
         'deskripsi',
+        'info_produk',
         'foto',
+        'foto_usaha',
         'harga_info',
         'kontak_wa',
         'alamat',
+        'jam_buka',
         'is_published',
         'moderasi_catatan',
     ];
@@ -44,9 +47,17 @@ class MarketListing extends Model
     public function getFotoUrlAttribute(): string
     {
         if ($this->foto && Storage::disk('public')->exists($this->foto)) {
-            return Storage::disk('public')->url($this->foto);
+            return asset('storage/' . ltrim($this->foto, '/'));
         }
         return asset('images/default-product.jpg');
+    }
+
+    public function getFotoUsahaUrlAttribute(): string
+    {
+        if ($this->foto_usaha && Storage::disk('public')->exists($this->foto_usaha)) {
+            return asset('storage/' . ltrim($this->foto_usaha, '/'));
+        }
+        return $this->foto_url;
     }
 
     public function getWhatsappUrlAttribute(): string

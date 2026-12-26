@@ -31,7 +31,7 @@ return [
     'integer' => 'Isian :attribute harus berupa bilangan bulat.',
     'max' => [
         'array' => 'Isian :attribute maksimal memiliki :max item.',
-        'file' => 'Ukuran berkas :attribute tidak boleh lebih dari :max KB (maksimal 2 MB).',
+        'file' => 'Ukuran berkas :attribute tidak boleh lebih dari :max KB (maksimal 10 MB).',
         'numeric' => 'Isian :attribute tidak boleh lebih dari :max.',
         'string' => 'Isian :attribute tidak boleh lebih dari :max karakter.',
     ],
@@ -54,7 +54,7 @@ return [
     ],
     'string' => 'Isian :attribute harus berupa teks.',
     'unique' => 'Data :attribute sudah terdaftar.',
-    'uploaded' => 'Berkas :attribute gagal diunggah. Pastikan ukuran file tidak melebihi batas maksimal 2 MB.',
+    'uploaded' => 'Berkas :attribute gagal diunggah. Pastikan ukuran file tidak melebihi batas maksimal 10 MB.',
     'url' => 'Format tautan :attribute tidak valid.',
 
     'attributes' => [

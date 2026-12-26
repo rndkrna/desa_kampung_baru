@@ -54,28 +54,53 @@
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-                    <textarea name="deskripsi" rows="4"
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Jam Operasional / Buka</label>
+                    <input type="text" name="jam_buka" value="{{ old('jam_buka', $marketListing->jam_buka) }}" placeholder="cth: Senin – Sabtu, 08.00 – 17.00 WIB"
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Usaha</label>
+                    <textarea name="deskripsi" rows="3"
                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('deskripsi', $marketListing->deskripsi) }}</textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Info & Daftar Produk</label>
+                    <textarea name="info_produk" rows="4" placeholder="Contoh:&#10;- Ikan Asin Kering: Rp 40.000/kg&#10;- Kerupuk Ikan: Rp 15.000/bungkus"
+                              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">{{ old('info_produk', $marketListing->info_produk) }}</textarea>
+                    <p class="text-xs text-gray-400 mt-1">Mendukung format poin (- item), **tebal**, *miring*, dan baris baru.</p>
                 </div>
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Catatan Moderasi</label>
                     <input type="text" name="moderasi_catatan" value="{{ old('moderasi_catatan', $marketListing->moderasi_catatan) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-village-primary focus:border-transparent">
                 </div>
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Ganti Foto</label>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ganti Foto Produk Utama</label>
                     @if($marketListing->foto)
                     <div class="mb-3">
-                        <img src="{{ Storage::url($marketListing->foto) }}" alt="Foto saat ini"
+                        <img src="{{ Storage::url($marketListing->foto) }}" alt="Foto produk saat ini"
                              class="w-24 h-24 object-cover rounded-lg border">
-                        <p class="text-xs text-gray-400 mt-1">Foto saat ini</p>
+                        <p class="text-xs text-gray-400 mt-1">Foto produk saat ini</p>
                     </div>
                     @endif
                     <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
                            class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto') border-red-400 @enderror">
-                    <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 2 MB.</p>
+                    <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 10 MB.</p>
                     @error('foto') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ganti Foto Usaha / Toko</label>
+                    @if($marketListing->foto_usaha)
+                    <div class="mb-3">
+                        <img src="{{ Storage::url($marketListing->foto_usaha) }}" alt="Foto usaha saat ini"
+                             class="w-24 h-24 object-cover rounded-lg border">
+                        <p class="text-xs text-gray-400 mt-1">Foto usaha saat ini</p>
+                    </div>
+                    @endif
+                    <input type="file" name="foto_usaha" accept="image/jpeg,image/png,image/webp"
+                           class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer @error('foto_usaha') border-red-400 @enderror">
+                    <p class="text-xs text-gray-400 mt-1">Kosongkan jika tidak ingin mengganti. Maks. 10 MB.</p>
+                    @error('foto_usaha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div class="md:col-span-2">
                     <label class="flex items-center gap-2 cursor-pointer">

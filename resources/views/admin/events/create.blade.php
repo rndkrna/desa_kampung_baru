@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Tambah Agenda Baru')
 @section('page_title', 'Tambah Agenda Kegiatan')
@@ -19,7 +19,7 @@
 
     @if($errors->any())
         <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs">
-            <div class="flex items-center gap-2 mb-2 font-bold">
+            <div class="flex items-center gap-10 MB-2 font-bold">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
                 <span>Periksa kembali isian formulir:</span>
             </div>
@@ -143,7 +143,7 @@
             <!-- Unggah Pamflet / Foto Pendukung -->
             <div>
                 <label for="foto" class="block text-xs font-bold text-village-dark mb-1">
-                    Pamflet / Foto Brosur (Maks 2MB, JPG/PNG)
+                    Pamflet / Foto Brosur (Maks 10MB, JPG/PNG)
                 </label>
                 <input type="file" 
                        id="foto" 

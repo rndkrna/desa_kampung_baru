@@ -67,6 +67,7 @@ Route::get('/transparansi/{tahun}', [BudgetController::class, 'show'])->name('bu
 
 // UMKM & Lapak Warga
 Route::get('/lapak', [MarketController::class, 'index'])->name('market.index');
+Route::get('/lapak/{id}', [MarketController::class, 'show'])->whereNumber('id')->name('market.show');
 
 // Layanan Administrasi (Manual, Penduduk Tidak Tetap, Rekap Layanan)
 Route::get('/layanan', [ServiceController::class, 'index'])->name('services.index');

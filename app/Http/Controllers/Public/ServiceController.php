@@ -59,7 +59,7 @@ class ServiceController extends Controller
             'keperluan'        => 'required|string|max:500',
             'tanggal_mulai'    => 'required|date',
             'estimasi_tinggal' => 'required|string|max:50',
-            'foto_ktp'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'foto_ktp'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:10240',
         ], [
             'nama_pemohon.required'    => 'Nama lengkap wajib diisi sesuai KTP.',
             'nik.required'             => 'Nomor Induk Kependudukan (NIK) wajib 16 digit.',
@@ -76,7 +76,7 @@ class ServiceController extends Controller
                 FileUploadValidator::validate(
                     $request->file('foto_ktp'),
                     ['application/pdf', 'image/jpeg', 'image/png'],
-                    2048
+                    10240
                 );
             } catch (InvalidArgumentException $e) {
                 throw ValidationException::withMessages(['foto_ktp' => $e->getMessage()]);
@@ -229,7 +229,7 @@ class ServiceController extends Controller
             'extra'        => 'nullable|array',
             'extra.*'      => 'nullable|string|max:255',
             'files'        => 'nullable|array|max:5',
-            'files.*'      => 'file|mimes:pdf,jpg,jpeg,png|max:5120',
+            'files.*'      => 'file|mimes:pdf,jpg,jpeg,png|max:10240',
         ], [
             'nama_pemohon.required' => 'Nama lengkap wajib diisi.',
             'nik.required'          => 'NIK wajib diisi (16 digit).',
@@ -238,7 +238,7 @@ class ServiceController extends Controller
             'keperluan.required'    => 'Keterangan keperluan wajib diisi.',
             'files.max'             => 'Maksimal 5 berkas lampiran.',
             'files.*.mimes'         => 'Format berkas harus PDF, JPG, atau PNG.',
-            'files.*.max'           => 'Ukuran berkas maksimal 5 MB.',
+            'files.*.max'           => 'Ukuran berkas maksimal 10 MB.',
         ]);
 
         if ($request->hasFile('files')) {
@@ -247,7 +247,7 @@ class ServiceController extends Controller
                     FileUploadValidator::validate(
                         $file,
                         ['application/pdf', 'image/jpeg', 'image/png'],
-                        5120
+                        10240
                     );
                 } catch (InvalidArgumentException $e) {
                     throw ValidationException::withMessages(['files' => $e->getMessage()]);

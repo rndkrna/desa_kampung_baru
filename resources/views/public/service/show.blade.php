@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('head')
     <x-seo :title="$service->nama_layanan"
@@ -479,7 +479,7 @@
                     <label for="files" class="block text-sm font-medium text-gray-700 mb-1">Lampiran Dokumen</label>
                     <input id="files" type="file" name="files[]" multiple accept=".pdf,.jpg,.jpeg,.png"
                            class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer">
-                    <p class="text-xs text-gray-400 mt-1">PDF/JPG/PNG, maks. 5 MB per file (maks. 5 berkas)</p>
+                    <p class="text-xs text-gray-400 mt-1">PDF/JPG/PNG, maks. 10 MB per file (maks. 5 berkas)</p>
                 </div>
                 <button type="submit"
                         class="w-full bg-village-primary hover:bg-village-secondary text-white font-medium py-3 rounded-xl transition-colors">

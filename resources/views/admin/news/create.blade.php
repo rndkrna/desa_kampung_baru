@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Tulis Berita Baru')
 @section('page_title', 'Tulis Berita Baru')
@@ -29,7 +29,7 @@
     <!-- Error Validation Alert -->
     @if($errors->any())
         <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs">
-            <div class="flex items-center gap-2 mb-2 font-bold">
+            <div class="flex items-center gap-10 MB-2 font-bold">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
                 <span>Terdapat kesalahan pengisian formulir:</span>
             </div>
@@ -99,7 +99,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-village-dark mb-1">
-                            Unggah Foto Utama (Max 2 MB: JPG, PNG, WEBP)
+                            Unggah Foto Utama (Max 10 MB: JPG, PNG, WEBP)
                         </label>
                         <div class="mt-2 flex flex-col sm:flex-row items-center gap-4">
                             <!-- Preview Box -->

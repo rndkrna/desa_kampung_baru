@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Edit Berita: ' . $news->judul)
 @section('page_title', 'Perbarui Berita')
@@ -36,7 +36,7 @@
     <!-- Error Validation Alert -->
     @if($errors->any())
         <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs">
-            <div class="flex items-center gap-2 mb-2 font-bold">
+            <div class="flex items-center gap-10 MB-2 font-bold">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
                 <span>Terdapat kesalahan pengisian formulir:</span>
             </div>
@@ -140,7 +140,7 @@
                                        accept="image/jpeg,image/png,image/webp"
                                        @change="handleImageChange"
                                        class="block w-full text-xs text-village-muted file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-village-primary file:text-white hover:file:bg-village-secondary cursor-pointer">
-                                <p class="text-[10px] text-village-muted mt-1.5">Maks 2 MB (JPG, PNG, WEBP). Foto baru akan menggantikan foto lama secara otomatis.</p>
+                                <p class="text-[10px] text-village-muted mt-1.5">Maks 10 MB (JPG, PNG, WEBP). Foto baru akan menggantikan foto lama secara otomatis.</p>
                             </div>
                         </div>
                     </div>

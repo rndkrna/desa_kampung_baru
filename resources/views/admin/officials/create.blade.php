@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Tambah Aparatur Desa Baru')
 @section('page_title', 'Tambah Aparatur Desa')
@@ -19,7 +19,7 @@
 
     @if($errors->any())
         <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs">
-            <div class="flex items-center gap-2 mb-2 font-bold">
+            <div class="flex items-center gap-10 MB-2 font-bold">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
                 <span>Periksa kembali isian formulir:</span>
             </div>
@@ -137,7 +137,7 @@
             <!-- Foto Pejabat -->
             <div>
                 <label for="foto" class="block text-xs font-bold text-village-dark mb-1">
-                    Pas Foto Resmi (Maks 2MB, JPG/PNG, rasio 3:4 disarankan)
+                    Pas Foto Resmi (Maks 10MB, JPG/PNG, rasio 3:4 disarankan)
                 </label>
                 <input type="file" 
                        id="foto" 

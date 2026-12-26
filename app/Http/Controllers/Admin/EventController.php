@@ -63,7 +63,7 @@ class EventController extends Controller
             'jam_mulai'       => 'nullable|string|max:10',
             'jam_selesai'     => 'nullable|string|max:10',
             'penyelenggara'   => 'nullable|string|max:100',
-            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
             'is_published'    => 'nullable|boolean',
         ], [
             'judul.required'                 => 'Judul agenda wajib diisi.',
@@ -71,7 +71,7 @@ class EventController extends Controller
             'tanggal_mulai.required'         => 'Tanggal mulai kegiatan wajib diisi.',
             'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
             'foto.image'                     => 'Berkas foto harus berupa gambar.',
-            'foto.max'                       => 'Ukuran foto maksimal 2MB.',
+            'foto.max'                       => 'Ukuran foto maksimal 10MB.',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published');
@@ -109,7 +109,7 @@ class EventController extends Controller
             'jam_mulai'       => 'nullable|string|max:10',
             'jam_selesai'     => 'nullable|string|max:10',
             'penyelenggara'   => 'nullable|string|max:100',
-            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
             'is_published'    => 'nullable|boolean',
         ], [
             'judul.required'                 => 'Judul agenda wajib diisi.',
@@ -117,7 +117,7 @@ class EventController extends Controller
             'tanggal_mulai.required'         => 'Tanggal mulai kegiatan wajib diisi.',
             'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
             'foto.image'                     => 'Berkas foto harus berupa gambar.',
-            'foto.max'                       => 'Ukuran foto maksimal 2MB.',
+            'foto.max'                       => 'Ukuran foto maksimal 10MB.',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published');

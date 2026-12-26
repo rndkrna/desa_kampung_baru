@@ -35,14 +35,14 @@ class AspirationController extends Controller
             'judul'      => 'required|string|min:10|max:200',
             'isi'        => 'required|string|min:20',
             'is_anonim'  => 'nullable|boolean',
-            'lampiran'   => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'lampiran'   => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:10240',
         ], [
             'kategori.required' => 'Silakan pilih kategori aspirasi.',
             'judul.required'    => 'Judul aspirasi wajib diisi minimal 10 karakter.',
             'judul.min'         => 'Judul aspirasi minimal 10 karakter.',
             'isi.required'      => 'Isi pesan aspirasi wajib diisi.',
             'isi.min'           => 'Isi pesan aspirasi minimal 20 karakter agar jelas bagi petugas.',
-            'lampiran.max'      => 'Ukuran berkas lampiran maksimal 2MB.',
+            'lampiran.max'      => 'Ukuran berkas lampiran maksimal 10MB.',
             'lampiran.mimes'    => 'Lampiran hanya boleh berupa foto (JPG, PNG) atau dokumen PDF.',
         ]);
 

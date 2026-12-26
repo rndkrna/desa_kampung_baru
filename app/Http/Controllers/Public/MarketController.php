@@ -34,4 +34,22 @@ class MarketController extends Controller
 
         return view('public.market.index', compact('markets', 'categories'));
     }
+
+    /**
+     * Halaman Detail UMKM / Lapak Warga
+     */
+    public function show(int $id): View
+    {
+        $listing = MarketListing::published()->findOrFail($id);
+
+        $relatedMarkets = MarketListing::published()
+            ->where('id', '!=', $listing->id)
+            ->when($listing->kategori, function ($q) use ($listing) {
+                $q->where('kategori', $listing->kategori);
+            })
+            ->take(4)
+            ->get();
+
+        return view('public.market.show', compact('listing', 'relatedMarkets'));
+    }
 }

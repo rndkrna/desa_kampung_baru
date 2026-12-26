@@ -51,9 +51,9 @@ class VillageProfileController extends Controller
             'latitude'          => 'nullable|numeric|between:-90,90',
             'longitude'         => 'nullable|numeric|between:-180,180',
             'zoom_level'        => 'nullable|integer|between:1,20',
-            'logo'              => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
-            'foto_kantor'       => 'nullable|image|mimes:jpeg,jpg,png,webp|max:3072',
-            'foto_kades'        => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'logo'              => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'foto_kantor'       => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'foto_kades'        => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
         ], [
             'nama_desa.required'     => 'Nama desa wajib diisi.',
             'kecamatan.required'     => 'Nama kecamatan wajib diisi.',

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('head')
     <x-seo title="Aspirasi & Pengaduan" description="Sampaikan aspirasi, saran, dan pengaduan Anda kepada Pemerintah Desa Kampung Baru."/>
@@ -70,7 +70,7 @@
                     <label for="lampiran" class="block text-sm font-medium text-gray-700 mb-1">Lampiran Foto / Dokumen (Opsional)</label>
                     <input id="lampiran" type="file" name="lampiran" accept=".jpg,.jpeg,.png,.pdf"
                            class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-village-primary/10 file:text-village-primary hover:file:bg-village-primary/20 cursor-pointer">
-                    <p class="text-xs text-gray-400 mt-1">Format JPG, PNG, atau PDF. Maksimal 2 MB.</p>
+                    <p class="text-xs text-gray-400 mt-1">Format JPG, PNG, atau PDF. Maksimal 10 MB.</p>
                 </div>
                 <div>
                     <label for="is_anonim" class="flex items-center gap-2 cursor-pointer">

@@ -30,10 +30,13 @@ class MarketListingController extends Controller
             'nama_pemilik'     => 'required|string|max:150',
             'kategori'         => 'required|string|max:100',
             'deskripsi'        => 'nullable|string',
+            'info_produk'      => 'nullable|string',
             'harga_info'       => 'nullable|string|max:100',
             'kontak_wa'        => 'required|string|max:30',
             'alamat'           => 'nullable|string|max:500',
-            'foto'             => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'jam_buka'         => 'nullable|string|max:100',
+            'foto'             => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
+            'foto_usaha'       => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
             'is_published'     => 'nullable|boolean',
             'moderasi_catatan' => 'nullable|string|max:500',
         ], [
@@ -42,13 +45,19 @@ class MarketListingController extends Controller
             'kategori.required'     => 'Kategori usaha wajib diisi.',
             'kontak_wa.required'    => 'Nomor WhatsApp/kontak wajib diisi.',
             'foto.mimes'            => 'Format foto harus JPG, PNG, atau WebP.',
-            'foto.max'              => 'Ukuran foto maksimal 2MB.',
+            'foto.max'              => 'Ukuran foto produk maksimal 10MB.',
+            'foto_usaha.mimes'      => 'Format foto usaha harus JPG, PNG, atau WebP.',
+            'foto_usaha.max'        => 'Ukuran foto usaha maksimal 10MB.',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('foto')) {
             $validated['foto'] = $request->file('foto')->store('market-listings', 'public');
+        }
+
+        if ($request->hasFile('foto_usaha')) {
+            $validated['foto_usaha'] = $request->file('foto_usaha')->store('market-listings/usaha', 'public');
         }
 
         $listing = MarketListing::create($validated);
@@ -92,6 +101,13 @@ class MarketListingController extends Controller
                 Storage::disk('public')->delete($marketListing->foto);
             }
             $validated['foto'] = $request->file('foto')->store('market-listings', 'public');
+        }
+
+        if ($request->hasFile('foto_usaha')) {
+            if ($marketListing->foto_usaha && Storage::disk('public')->exists($marketListing->foto_usaha)) {
+                Storage::disk('public')->delete($marketListing->foto_usaha);
+            }
+            $validated['foto_usaha'] = $request->file('foto_usaha')->store('market-listings/usaha', 'public');
         }
 
         $marketListing->update($validated);

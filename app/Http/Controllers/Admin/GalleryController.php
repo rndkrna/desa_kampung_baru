@@ -44,12 +44,12 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'nama_album'   => 'required|string|max:150',
             'deskripsi'    => 'nullable|string',
-            'foto_sampul'  => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'foto_sampul'  => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
             'is_published' => 'nullable|boolean',
         ], [
             'nama_album.required' => 'Nama album wajib diisi.',
             'foto_sampul.image'   => 'Foto sampul harus berupa gambar valid.',
-            'foto_sampul.max'     => 'Ukuran foto sampul maksimal 2MB.',
+            'foto_sampul.max'     => 'Ukuran foto sampul maksimal 10MB.',
         ]);
 
         $slug = Str::slug($request->nama_album);
@@ -100,12 +100,12 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'nama_album'   => 'required|string|max:150',
             'deskripsi'    => 'nullable|string',
-            'foto_sampul'  => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'foto_sampul'  => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
             'is_published' => 'nullable|boolean',
         ], [
             'nama_album.required' => 'Nama album wajib diisi.',
             'foto_sampul.image'   => 'Foto sampul harus berupa gambar valid.',
-            'foto_sampul.max'     => 'Ukuran foto sampul maksimal 2MB.',
+            'foto_sampul.max'     => 'Ukuran foto sampul maksimal 10MB.',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published');
@@ -157,12 +157,12 @@ class GalleryController extends Controller
     {
         $request->validate([
             'photos'   => 'required|array|max:10',
-            'photos.*' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'photos.*' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
         ], [
             'photos.required' => 'Pilih minimal satu foto untuk diunggah.',
             'photos.max'      => 'Maksimal 10 foto dalam sekali unggah.',
             'photos.*.image'  => 'Setiap berkas harus berupa gambar valid.',
-            'photos.*.max'    => 'Ukuran masing-masing foto maksimal 2MB.',
+            'photos.*.max'    => 'Ukuran masing-masing foto maksimal 10MB.',
         ]);
 
         $highestOrder = $gallery->items()->max('urutan') ?? 0;

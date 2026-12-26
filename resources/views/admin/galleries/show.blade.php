@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Kelola Foto: ' . $gallery->nama_album)
 @section('page_title', 'Kelola Foto Album')
@@ -40,7 +40,7 @@
 
     @if($errors->any())
         <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs">
-            <div class="flex items-center gap-2 mb-1 font-bold">
+            <div class="flex items-center gap-10 MB-1 font-bold">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
                 <span>Terjadi kendala saat mengunggah foto:</span>
             </div>
@@ -54,12 +54,12 @@
 
     <!-- Card Form Upload Multiple Foto -->
     <div class="bg-white rounded-2xl border border-village-border p-5 shadow-xs" x-data="{ filesCount: 0 }">
-        <h3 class="font-heading font-bold text-sm text-village-primary flex items-center gap-2 mb-1">
+        <h3 class="font-heading font-bold text-sm text-village-primary flex items-center gap-10 MB-1">
             <i data-lucide="upload-cloud" class="w-4 h-4 text-village-secondary"></i>
             <span>Unggah Foto Baru ke Album Ini</span>
         </h3>
         <p class="text-xs text-village-muted mb-4">
-            Anda dapat memilih hingga <strong>10 foto sekaligus</strong>. Format: JPG, PNG, atau WebP (maksimal 2MB per foto).
+            Anda dapat memilih hingga <strong>10 foto sekaligus</strong>. Format: JPG, PNG, atau WebP (Maksimal 10 MB per foto).
         </p>
 
         <form action="{{ route('admin.galleries.upload-photos', $gallery) }}" method="POST" enctype="multipart/form-data" class="flex flex-col sm:flex-row items-center gap-3">

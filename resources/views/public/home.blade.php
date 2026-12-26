@@ -696,10 +696,10 @@
                 <div class="card overflow-hidden card-hover border border-village-border flex flex-col justify-between group">
                     <div>
                         <!-- Foto Produk -->
-                        <div class="relative aspect-square w-full overflow-hidden bg-gray-100">
-                            @if($item->foto)
+                        <a href="{{ route('market.show', $item->id) }}" class="relative aspect-square w-full overflow-hidden bg-gray-100 block">
+                            @if($item->foto || $item->foto_usaha)
                                 <img
-                                    src="{{ asset('storage/' . $item->foto) }}"
+                                    src="{{ asset('storage/' . ($item->foto ?: $item->foto_usaha)) }}"
                                     alt="{{ $item->nama_usaha }}"
                                     onerror="this.onerror=null; this.src='{{ asset('images/default-product.jpg') }}';"
                                     loading="lazy"
@@ -717,12 +717,12 @@
                                     {{ $item->kategori }}
                                 </span>
                             </div>
-                        </div>
+                        </a>
 
                         <!-- Info Usaha -->
                         <div class="p-4">
                             <h3 class="font-heading font-bold text-base text-village-primary group-hover:text-village-secondary transition-colors line-clamp-1">
-                                {{ $item->nama_usaha }}
+                                <a href="{{ route('market.show', $item->id) }}">{{ $item->nama_usaha }}</a>
                             </h3>
                             <div class="text-xs text-village-muted flex items-center gap-1 mt-1">
                                 <i data-lucide="user" class="w-3 h-3 text-village-secondary"></i>
@@ -737,16 +737,14 @@
                         </div>
                     </div>
 
-                    <!-- Tombol WhatsApp Kontak -->
+                    <!-- Tombol Lihat Detail UMKM -->
                     <div class="p-4 pt-0">
                         <a
-                            href="{{ $item->whatsapp_url }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="w-full btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs py-2.5 rounded-xl font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                            href="{{ route('market.show', $item->id) }}"
+                            class="w-full btn bg-village-primary hover:bg-village-secondary text-white text-xs py-2.5 rounded-xl font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all"
                         >
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Hubungi Penjual</span>
+                            <i data-lucide="store" class="w-4 h-4"></i>
+                            <span>Lihat Detail UMKM</span>
                         </a>
                     </div>
                 </div>

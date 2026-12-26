@@ -60,13 +60,13 @@ class OfficialController extends Controller
             'periode_selesai' => 'nullable|string|max:10',
             'urutan_tampil'   => 'nullable|integer',
             'is_active'       => 'nullable|boolean',
-            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
         ], [
             'nama.required'     => 'Nama pejabat/perangkat wajib diisi.',
             'jabatan.required'  => 'Nama jabatan wajib diisi.',
             'kategori.required' => 'Pilih kelompok lembaga/perangkat.',
             'foto.image'        => 'Berkas foto harus berupa gambar valid.',
-            'foto.max'          => 'Ukuran foto maksimal 2MB.',
+            'foto.max'          => 'Ukuran foto maksimal 10MB.',
         ]);
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -105,13 +105,13 @@ class OfficialController extends Controller
             'periode_selesai' => 'nullable|string|max:10',
             'urutan_tampil'   => 'nullable|integer',
             'is_active'       => 'nullable|boolean',
-            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'foto'            => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
         ], [
             'nama.required'     => 'Nama pejabat/perangkat wajib diisi.',
             'jabatan.required'  => 'Nama jabatan wajib diisi.',
             'kategori.required' => 'Pilih kelompok lembaga/perangkat.',
             'foto.image'        => 'Berkas foto harus berupa gambar valid.',
-            'foto.max'          => 'Ukuran foto maksimal 2MB.',
+            'foto.max'          => 'Ukuran foto maksimal 10MB.',
         ]);
 
         $validated['is_active'] = $request->boolean('is_active');

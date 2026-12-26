@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('head')
     <x-seo title="Layanan Penduduk Tidak Tetap" description="Layanan pelaporan diri, pendaftaran, dan penerbitan Surat Keterangan Penduduk Tidak Tetap / Pendatang di Desa Kampung Baru."/>
@@ -138,7 +138,7 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Unggah Foto KTP Asal (Opsional)</label>
                     <input type="file" name="foto_ktp" accept=".jpg,.jpeg,.png,.pdf"
                            class="w-full text-xs text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-village-primary/10 file:text-village-primary hover:file:bg-village-primary/20 cursor-pointer">
-                    <p class="text-[11px] text-gray-400 mt-1">Maksimal 2MB (Format: JPG, PNG, atau PDF). Disimpan secara privat dan aman.</p>
+                    <p class="text-[11px] text-gray-400 mt-1">Maksimal 10 MB (Format: JPG, PNG, atau PDF). Disimpan secara privat dan aman.</p>
                     @error('foto_ktp') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
